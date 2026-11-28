@@ -11,6 +11,7 @@
     nixos = {
       lib,
       config,
+      host,
       ...
     }: let
       hm =
@@ -27,16 +28,16 @@
         enable = cfg.enable;
         greeter-args = "";
         settings = {
-          keyboard.layout = "us";
-          appearance.hide_logo = true;
           cursor = hm.stylix.cursor;
+          keyboard =
+            host.settings.desktop.keyboard
+            |> lib.filterAttrs (_: v: v != "");
           idle.timeout = cfg.settings.idle.behavior.lock.timeout;
+          appearance.hide_logo = true;
         };
       };
 
-      programs.gpu-screen-recorder.enable =
-        cfg.enable
-        && (lib.elem "noctalia/screen_recorder" cfg.settings.plugins.enabled);
+      programs.gpu-screen-recorder.enable = cfg.enable && (lib.elem "noctalia/screen_recorder" cfg.settings.plugins.enabled);
     };
 
     homeManager = {

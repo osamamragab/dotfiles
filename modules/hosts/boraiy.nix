@@ -3,6 +3,7 @@
     class = "nixos";
     system = "x86_64-linux";
     users.x = {};
+    settings.desktop.keyboard.layout = "us,ara";
   };
 
   den.aspects.boraiy = {

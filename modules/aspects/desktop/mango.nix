@@ -15,6 +15,7 @@
     homeManager = {
       pkgs,
       lib,
+      host,
       config,
       osConfig ? null,
       ...
@@ -186,10 +187,9 @@
             delay = 200;
           };
           numlock_on = 0;
-          xkb_rules = {
-            layout = "us,ara";
-            options = "grp:alt_space_toggle,grp_led:caps";
-          };
+          xkb_rules =
+            host.settings.desktop.keyboard
+            |> lib.filterAttrs (_: v: v != "");
 
           # Trackpad
           # need relogin to make it apply
