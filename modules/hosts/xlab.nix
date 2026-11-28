@@ -48,6 +48,13 @@
           "usbhid"
           "sd_mod"
         ];
+        zswap = {
+          enable = true;
+          compressor = "zstd";
+          maxPoolPercent = 50;
+          shrinkerEnabled = true;
+          acceptThresholdPercent = 90;
+        };
       };
 
       hardware = {
@@ -140,13 +147,6 @@
       fileSystems = {
         "/var/log".neededForBoot = true;
         "/var/swap".neededForBoot = true;
-      };
-
-      zramSwap = {
-        enable = true;
-        algorithm = "zstd";
-        priority = 5;
-        memoryPercent = 30;
       };
 
       services.btrfs.autoScrub = {
