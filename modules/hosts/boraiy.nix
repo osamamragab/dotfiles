@@ -8,7 +8,6 @@
 
   den.aspects.boraiy = {
     den.aspects.boraiy.includes = with den.aspects; [
-      base
       shell
       tools
       desktop
@@ -89,7 +88,7 @@
                   "/swap" = {
                     mountpoint = "/var/swap";
                     mountOptions = ["noatime" "nodatacow" "compress=no"];
-                    swap.swapfile.size = "18G";
+                    swap.swapfile.size = "8G";
                   };
                 };
               };

@@ -2,17 +2,24 @@
   lib,
   den,
   ...
-}: let
-  sshKeys =
-    den.hosts
-    |> lib.concatMapAttrs (
-      _: hosts:
-        hosts
-        |> lib.mapAttrs (_: h: h.sshKey or "")
-        |> lib.filterAttrs (_: key: key != "")
-    );
-in {
+}: {
   den.aspects.base = {
+    settings.sshKeys = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      description = "SSH public keys authorized for this user";
+    };
+
+    user = {host, ...}: {
+      openssh.authorizedKeys.keys =
+        den.hosts
+        |> lib.attrValues
+        |> lib.concatMap lib.attrValues
+        |> lib.filter (h: h.hostName != host.hostName)
+        |> lib.concatMap (h: lib.attrValues (h.users or {}))
+        |> lib.concatMap (u: u.settings.base.sshKeys or []);
+    };
+
     nixos = {
       lib,
       config,
@@ -63,13 +70,6 @@ in {
         enable = true;
         openFirewall = lib.mkDefault false;
         enableRecommendedAlgorithms = true;
-        knownHosts =
-          sshKeys
-          |> lib.mapAttrs' (hostName: sshKey:
-            lib.nameValuePair hostName {
-              hostNames = [hostName];
-              publicKey = sshKey;
-            });
         settings = {
           PubkeyAuthentication = true;
           PasswordAuthentication = false;
@@ -80,10 +80,6 @@ in {
           PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
         };
       };
-
-      users.users = lib.genAttrs userNames (_: {
-        openssh.authorizedKeys.keys = lib.attrValues sshKeys;
-      });
 
       services.tailscale.enable = true;
       systemd.services.tailscaled.serviceConfig.Environment = lib.optional (

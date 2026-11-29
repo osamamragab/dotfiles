@@ -2,13 +2,12 @@
   den.hosts.xlab = {
     class = "nixos";
     system = "x86_64-linux";
-    users.osama.settings.sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILIgsbWIOfq9autOqHLrP8PCoTrAOG50BPDSbWjoCQzC";
+    users.osama.settings.base.sshKeys = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILIgsbWIOfq9autOqHLrP8PCoTrAOG50BPDSbWjoCQzC"];
     settings.desktop.keyboard.layout = "us,ara";
   };
 
   den.aspects.xlab = {
     includes = with den.aspects; [
-      base
       shell
       tools
       desktop

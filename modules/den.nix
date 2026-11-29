@@ -79,36 +79,38 @@
 in {
   imports = [inputs.den.flakeModule];
 
-  den.reservedKeys = ["settings"];
-
-  den.schema.host.imports = [
-    {
-      options.settings = lib.mkOption {
-        type = settingsType;
-        default = {};
-        description = "Per-aspect typed host settings";
-      };
-    }
-  ];
-
-  den.schema.user = {
-    classes = lib.mkDefault ["homeManager"];
-    includes = [den.batteries.host-aspects];
-    imports = [
-      {
-        options.settings = lib.mkOption {
-          type = settingsType;
-          default = {};
-          description = "Per-aspect typed user settings";
-        };
-      }
+  den = {
+    reservedKeys = ["settings"];
+    default.includes = [
+      den.aspects.base
+      den.batteries.self'
+      den.batteries.inputs'
+      den.batteries.hostname
+      den.batteries.define-user
     ];
+    schema = {
+      host.imports = [
+        {
+          options.settings = lib.mkOption {
+            type = settingsType;
+            default = {};
+            description = "Per-aspect typed host settings";
+          };
+        }
+      ];
+      user = {
+        classes = lib.mkDefault ["homeManager"];
+        includes = [den.batteries.host-aspects];
+        imports = [
+          {
+            options.settings = lib.mkOption {
+              type = settingsType;
+              default = {};
+              description = "Per-aspect typed user settings";
+            };
+          }
+        ];
+      };
+    };
   };
-
-  den.default.includes = [
-    den.batteries.self'
-    den.batteries.inputs'
-    den.batteries.hostname
-    den.batteries.define-user
-  ];
 }
