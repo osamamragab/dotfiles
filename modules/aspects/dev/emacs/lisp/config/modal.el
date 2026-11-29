@@ -92,6 +92,7 @@
     "o t"   '(term-scratch :which-key "Scratch Terminal")
     "o d"   '(dirvish :which-key "Dirvish")
     "o p"   '(pass :which-key "Pass")
+    "o f"   '(elfeed :which-key "Elfeed")
     "C"     '(org-capture :which-key "Org Capture")
     "n r i" '(org-roam-capture :which-key "Org Roam Capture")
     "n r f" '(org-roam-node-find :which-key "Org Roam Find")
