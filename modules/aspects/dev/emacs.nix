@@ -22,16 +22,10 @@
           package = pkgs.emacs-unstable-pgtk;
           config = configPath + "/init.el";
           alwaysEnsure = true;
-          extraEmacsPackages = epkgs: [
-            pkgs.shellcheck
-            pkgs.libtool
-            pkgs.vips
-            pkgs.ffmpegthumbnailer
-            pkgs.poppler-utils
-            pkgs.mediainfo
-            (pkgs.aspellWithDicts (d: [d.en]))
-            epkgs.treesit-grammars.with-all-grammars
-          ];
+          extraEmacsPackages = epkgs:
+            with epkgs; [
+              treesit-grammars.with-all-grammars
+            ];
         };
       };
 
@@ -52,19 +46,36 @@
         startWithUserSession = !config.services.emacs.socketActivation.enable;
       };
 
-      home.file.".config/emacs" = lib.mkIf cfg.enable {
-        source = configPath;
-        recursive = true;
-      };
+      home = {
+        packages = lib.optionals cfg.enable (
+          with pkgs; [
+            shellcheck
+            (aspellWithDicts (d: [d.en]))
 
-      home.shellAliases = lib.mkIf scfg.enable (
-        {
-          emacs = "emacsclient -cna emacs";
-        }
-        // lib.optionalAttrs scfg.defaultEditor {
-          e = "emacs";
-        }
-      );
+            # dirvish previews
+            vips
+            p7zip
+            libtool
+            mediainfo
+            imagemagick
+            poppler-utils
+            epub-thumbnailer
+            ffmpegthumbnailer
+          ]
+        );
+        shellAliases = lib.mkIf scfg.enable (
+          {
+            emacs = "emacsclient -cna emacs";
+          }
+          // lib.optionalAttrs scfg.defaultEditor {
+            e = "emacs";
+          }
+        );
+        file.".config/emacs" = lib.mkIf cfg.enable {
+          source = configPath;
+          recursive = true;
+        };
+      };
 
       xdg.mimeApps.defaultApplications = lib.mkIf (cfg.enable && scfg.defaultEditor) (
         lib.genAttrs [
