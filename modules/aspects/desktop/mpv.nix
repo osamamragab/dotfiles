@@ -36,7 +36,7 @@
 
       home.file."${config.xdg.binHome}/webcam" = lib.mkIf cfg.enable {
         source = pkgs.writeShellScript "mpv-webcam" ''
-          exec "${cfg.package}/bin/mpv" \
+          exec "${lib.getExe cfg.package}" \
             --untimed \
             --profile=low-latency \
             --framedrop=no \

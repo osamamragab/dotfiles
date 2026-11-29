@@ -7,32 +7,33 @@
       ...
     }: let
       cfg = config.programs.imv;
+      notifyBin = lib.getExe pkgs.libnotify;
       # using scripts because imv cannot parse long lines (sigh).
       wallpaperScript = pkgs.writeShellScript "imv-wallpaper" ''
         set -eu
-        ${config.programs.noctalia.package}/bin/noctalia msg wallpaper-set "$imv_current_file"
+        ${lib.getExe config.programs.noctalia.package} msg wallpaper-set "$imv_current_file"
       '';
       infoScript = pkgs.writeShellScript "imv-info" ''
         set -eu
-        info="$(${pkgs.mediainfo}/bin/mediainfo "$imv_current_file")"
-        ${pkgs.libnotify}/bin/notify-send -a imv "$info"
+        info="$(${lib.getExe pkgs.mediainfo} "$imv_current_file")"
+        ${notifyBin} -a imv "$info"
       '';
       copyScript = pkgs.writeShellScript "imv-copy" ''
         set -eu
-        ${pkgs.wl-clipboard}/bin/wl-copy <"$imv_current_file"
-        ${pkgs.libnotify}/bin/notify-send -a imv "$imv_current_file copied to clipboard"
+        ${lib.getExe' pkgs.wl-clipboard "wl-copy"} <"$imv_current_file"
+        ${notifyBin} -a imv "$imv_current_file copied to clipboard"
       '';
       dragScript = pkgs.writeShellScript "imv-drag" ''
         set -eu
-        setsid -f ${pkgs.dragon-drop}/bin/dragon-drop -x "$imv_current_file"
+        setsid -f ${lib.getExe pkgs.dragon-drop} -x "$imv_current_file"
       '';
       flipScript = pkgs.writeShellScript "imv-flip" ''
         set -eu
-        ${pkgs.imagemagick}/bin/magick mogrify -flop "$imv_current_file"
+        ${lib.getExe pkgs.imagemagick} mogrify -flop "$imv_current_file"
       '';
       rotateScript = pkgs.writeShellScript "imv-rotate" ''
         set -eu
-        ${pkgs.imagemagick}/bin/magick mogrify -rotate "$1" "$imv_current_file"
+        ${lib.getExe pkgs.imagemagick} mogrify -rotate "$1" "$imv_current_file"
       '';
       deleteScript = pkgs.writeShellScript "imv-delete" ''
         set -eu
@@ -40,8 +41,8 @@
           [ "$(printf "no\nyes" | menu -p "delete $imv_current_file?")" = "yes" ] ||
           exit 1
         rm "$imv_current_file"
-        ${pkgs.libnotify}/bin/notify-send -a imv "$imv_current_file deleted"
-        ${cfg.package}/bin/imv-msg "$imv_pid" close
+        ${notifyBin} -a imv "$imv_current_file deleted"
+        ${lib.getExe' cfg.package "imv-msg"} "$imv_pid" close
       '';
     in {
       programs.imv = {

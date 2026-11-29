@@ -7,8 +7,7 @@
       ...
     }: let
       cfg = config.programs.tmux;
-      fzfBin = "${config.programs.fzf.package}/bin/fzf";
-      tmuxBin = "${cfg.package}/bin/tmux";
+      tmuxBin = lib.getExe cfg.package;
     in {
       programs.tmux = {
         enable = true;
@@ -53,7 +52,7 @@
             find "$PRODJECTS_DIR" -mindepth 2 -maxdepth 2 -type d -printf "%T@ %P\n" |
               sort -nr |
               cut -d " " -f 2- |
-              ${fzfBin}
+              ${lib.getExe config.programs.fzf.package}
           }
 
           case "''${1:--}" in

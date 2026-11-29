@@ -1,9 +1,8 @@
 {
   den.aspects.tools = {
-    homeManager = {pkgs, ...}: {
+    homeManager = {
       programs.ripgrep = {
         enable = true;
-        package = pkgs.ripgrep;
         arguments = [
           "--vimgrep"
           "--smart-case"

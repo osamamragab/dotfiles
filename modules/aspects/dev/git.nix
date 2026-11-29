@@ -7,7 +7,7 @@
       ...
     }: let
       cfg = config.programs.git;
-      gitBin = "${cfg.package}/bin/git";
+      gitBin = lib.getExe cfg.package;
       primaryAccount =
         config.accounts.email.accounts
         |> lib.attrValues
@@ -32,7 +32,7 @@
           };
           core = {
             editor = lib.toString config.home.sessionVariables.EDITOR;
-            pager = "${config.programs.delta.package}/bin/delta";
+            pager = lib.getExe config.programs.delta.package;
           };
           user = lib.mkIf (primaryAccount != null) {
             name = primaryAccount.realName;
@@ -41,8 +41,8 @@
           };
           gpg = {
             format = "openpgp";
-            openpgp.program = "${config.programs.gpg.package}/bin/gpg";
-            x509.program = "${config.programs.gpg.package}/bin/gpgsm";
+            openpgp.program = lib.getExe config.programs.gpg.package;
+            x509.program = lib.getExe' config.programs.gpg.package "gpgsm";
             ssh.program = lib.toString (
               pkgs.writeShellScript "ssh-signkey" ''
                 # A workaround to stop git from being annoying when using ssh signing keys.

@@ -8,9 +8,7 @@
     }: let
       cfg = config.programs.password-store;
       menuBin = "${config.xdg.binHome}/menu";
-      passBin = "${cfg.package}/bin/pass";
-      wlCopyBin = "${pkgs.wl-clipboard}/bin/wl-copy";
-      notifySendBin = "${pkgs.libnotify}/bin/notify-send";
+      passBin = lib.getExe cfg.package;
     in {
       programs.password-store = {
         enable = true;
@@ -69,7 +67,7 @@
             content="$(${passBin} "$sel")" || {
               ec=$?
               echo "$app: pass command failed" >&2
-              ${notifySendBin} -a "$app" -u critical error "pass command failed"
+              notify-send -a "$app" -u critical error "pass command failed"
               exit $ec
             }
             field="$(
@@ -83,8 +81,8 @@
             *) pass="$(echo "$content" | sed -n "s/^$field\s\+\?:\s\+\?\(.*\)/\1/p")" ;;
             esac
 
-            printf "%s" "$pass" | ${wlCopyBin} --sensitive --type text/plain --foreground --trim-newline
-            ${notifySendBin} -a "$app" "$sel" "$field copied to clipboard"
+            printf "%s" "$pass" | wl-copy --sensitive --type text/plain --foreground --trim-newline
+            notify-send -a "$app" "$sel" "$field copied to clipboard"
           '';
         });
       };

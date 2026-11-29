@@ -1,9 +1,8 @@
 {
   den.aspects.tools = {
-    homeManager = {pkgs, ...}: {
+    homeManager = {
       programs.bat = {
         enable = true;
-        package = pkgs.bat;
         config = {
           map-syntax = "*.hurl:HTTP Request and Response";
         };

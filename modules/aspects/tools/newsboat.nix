@@ -2,12 +2,13 @@
   den.aspects.tools = {
     homeManager = {
       pkgs,
+      lib,
       config,
       ...
     }: {
       programs.newsboat = {
         enable = true;
-        browser = "${pkgs.xdg-utils}/bin/xdg-open";
+        browser = lib.getExe' pkgs.xdg-utils "xdg-open";
         maxItems = 0;
         reloadTime = 60; # mins
         reloadThreads = 5;

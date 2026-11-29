@@ -22,18 +22,17 @@
     }: let
       cfg = config.wayland.windowManager.mango;
       hexColor = c: "0x${c}${lib.optionalString (lib.stringLength c == 6) "ff"}";
-      mmsgBin = "${cfg.package}/bin/mmsg";
-      noctaliaBin = "${config.programs.noctalia.package}/bin/noctalia";
+      noctaliaBin = lib.getExe config.programs.noctalia.package;
       terminalBin =
         if config.home.sessionVariables ? TERMINAL
         then config.home.sessionVariables.TERMINAL
         else if config.xdg.terminal-exec.enable
-        then "${config.xdg.terminal-exec.package}/bin/xdg-terminal-exec"
+        then lib.getExe config.xdg.terminal-exec.package
         else throw "No terminal emulator found";
       zoomerScript = pkgs.writeShellScript "zoomer-script" ''
         set -eu
-        mon="$(${mmsgBin} get last_open_surface | ${pkgs.jq}/bin/jq -r ".monitor")"
-        ${pkgs.woomer}/bin/woomer --monitor "$mon"
+        mon="$(${lib.getExe' cfg.package "mmsg"} get last_open_surface | ${lib.getExe pkgs.jq} -r ".monitor")"
+        ${lib.getExe pkgs.woomer} --monitor "$mon"
       '';
     in {
       imports = [inputs.mangowm.hmModules.mango];
@@ -360,10 +359,10 @@
             ++ lib.optional config.programs.emacs.enable (
               let
                 pkg = config.programs.emacs.finalPackage;
-                bin = "${pkg}/bin/emacs";
+                bin = lib.getExe pkg;
                 cmd =
                   if config.services.emacs.enable
-                  then "${pkg}/bin/emacsclient -nca ${bin}"
+                  then "${lib.getExe' pkg "emacsclient"} -nca ${bin}"
                   else bin;
               in "SUPER,E,spawn,${cmd}"
             );
@@ -446,8 +445,8 @@
               "systemctl --user reset-failed"
               "systemctl --user restart mango-session.target"
             ]
-            ++ lib.optional (osConfig.services.keyd.enable or false) "${pkgs.keyd}/bin/keyd-application-mapper"
-            ++ lib.optional (config.programs.noctalia.enable or false) "${config.programs.noctalia.package}/bin/noctalia";
+            ++ lib.optional (osConfig.services.keyd.enable or false) (lib.getExe' pkgs.keyd "keyd-application-mapper")
+            ++ lib.optional (config.programs.noctalia.enable or false) (lib.getExe config.programs.noctalia.package);
         };
       };
 
@@ -482,7 +481,7 @@
             screencast = {
               max_fps = 60;
               chooser_type = "simple";
-              chooser_cmd = "${pkgs.slurp}/bin/slurp -or -f 'Monitor: %o'";
+              chooser_cmd = "${lib.getExe pkgs.slurp} -or -f 'Monitor: %o'";
             };
           };
         };

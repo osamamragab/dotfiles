@@ -1,22 +1,26 @@
 {
   den.aspects.desktop = {
-    nixos = {pkgs, ...}: {
-      services.udisks2 = {
-        enable = true;
-        package = pkgs.udisks;
-      };
+    nixos = {
+      services.udisks2.enable = true;
     };
 
-    homeManager = {pkgs, ...}: {
+    homeManager = {
+      pkgs,
+      lib,
+      config,
+      ...
+    }: {
       services.udiskie = {
         enable = true;
-        package = pkgs.udiskie;
         settings = {
           program_options = {
             tray = "auto";
             notify = true;
-            terminal = "${pkgs.xdg-terminal-exec}/bin/xdg-terminal-exec";
-            file_manager = "${pkgs.xdg-utils}/bin/xdg-open";
+            file_manager = lib.getExe' pkgs.xdg-utils "xdg-open";
+            terminal =
+              if config.xdg.terminal-exec.enable
+              then lib.getExe config.xdg.terminal-exec.package
+              else config.home.sessionVariables.TERMINAL;
           };
         };
       };
