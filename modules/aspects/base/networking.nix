@@ -48,6 +48,7 @@
           logRefusedConnections = true;
           logRefusedPackets = false;
           rejectPackets = false; # drop packets instead of rejecting them
+          checkReversePath = "loose";
           trustedInterfaces = lib.optional config.services.tailscale.enable config.services.tailscale.interfaceName;
           allowedUDPPorts = lib.optional config.services.tailscale.enable config.services.tailscale.port;
         };
@@ -63,7 +64,16 @@
       services.avahi = {
         enable = true;
         nssmdns4 = true;
+        nssmdns6 = true;
         openFirewall = lib.mkDefault true;
+        settings = {
+          publish = {
+            publish-hinfo = true;
+            publish-domain = true;
+            publish-addresses = true;
+            publish-workstation = true;
+          };
+        };
       };
 
       services.openssh = {
@@ -82,9 +92,12 @@
       };
 
       services.tailscale.enable = true;
-      systemd.services.tailscaled.serviceConfig.Environment = lib.optional (
-        config.services.tailscale.enable && config.networking.nftables.enable
-      ) "TS_DEBUG_FIREWALL_MODE=nftables";
+      systemd.services.tailscaled.serviceConfig = {
+        Restart = "always";
+        Environment = lib.optional (
+          config.services.tailscale.enable && config.networking.nftables.enable
+        ) "TS_DEBUG_FIREWALL_MODE=nftables";
+      };
     };
 
     homeManager = {pkgs, ...}: {
