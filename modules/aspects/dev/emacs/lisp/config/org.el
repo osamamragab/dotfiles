@@ -90,19 +90,4 @@
   (with-eval-after-load 'org
     (add-to-list 'org-export-backends 'typst)))
 
-(with-eval-after-load 'org
-  (add-hook 'org-mode-hook
-    (lambda ()
-      (setq-local completion-at-point-functions
-        (list #'yasnippet-capf
-          #'cape-dabbrev
-          #'cape-file
-          #'pcomplete-completions-at-point
-          #'ispell-completion-at-point))
-      (setq-local electric-pair-inhibit-predicate
-        (lambda (c)
-          (if (char-equal c ?<)
-            t
-            (electric-pair-conservative-inhibit c)))))))
-
 (provide 'config/org)
