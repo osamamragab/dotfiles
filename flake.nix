@@ -42,10 +42,17 @@
       };
     };
     nixpkgs = {url = "github:NixOS/nixpkgs/nixos-26.11";};
-    noctalia = {url = "github:noctalia-dev/noctalia/cachix";};
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    noctalia-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
     };
     nur = {
       url = "github:nix-community/NUR";

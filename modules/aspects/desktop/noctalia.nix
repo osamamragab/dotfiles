@@ -1,10 +1,11 @@
 {inputs, ...}: {
   flake-file.inputs = {
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix";
-      inputs.nixpkgs.autoFollow = false;
-    };
+    noctalia.url = "github:noctalia-dev/noctalia";
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
+    noctalia-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
+    };
   };
 
   den.aspects.desktop = {
@@ -152,13 +153,12 @@
     in {
       imports = [inputs.noctalia.homeModules.default];
 
-      home.packages =
-        lib.optional cfg.settings.brightness.enable_ddcutil pkgs.ddcutil
-        ++ lib.optional (lib.elem "noctalia/bongocat" plugins) pkgs.evtest
-        ++ lib.optional (lib.elem "oldirtty/color_picker" plugins) pkgs.hyprpicker;
-
       programs.noctalia = {
         enable = true;
+        extraPackages =
+          lib.optional cfg.settings.brightness.enable_ddcutil pkgs.ddcutil
+          ++ lib.optional (lib.elem "noctalia/bongocat" plugins) pkgs.evtest
+          ++ lib.optional (lib.elem "noctalia/screen_recorder" plugins) pkgs.gpu-screen-recorder;
         settings = {
           desktop_widgets.enabled = false;
           nightlight.enabled = true;
@@ -233,9 +233,7 @@
               sort_by_usage = true;
               provider_prefix = "/";
               fetch_exchange_rates = false;
-              providers = {
-                calculator.prefix = "=";
-              };
+              providers.calculator.prefix = "=";
               dmenu.entry = {
                 passmenu = lib.mkIf config.programs.password-store.enable {
                   label = "Passwords";
@@ -278,9 +276,7 @@
               };
             };
           };
-          osd = {
-            position_vertical = "top_right";
-          };
+          osd.position_vertical = "top_right";
           wallpaper = {
             enabled = true;
             fill_mode = "stretch";
@@ -288,34 +284,13 @@
             directory = "${config.xdg.userDirs.pictures}/wallpapers";
           };
           keybinds = {
-            cancel = [
-              "Escape"
-              "Ctrl+c"
-            ];
-            down = [
-              "Down"
-              "Ctrl+j"
-            ];
-            left = [
-              "Left"
-              "Ctrl+h"
-            ];
-            right = [
-              "Right"
-              "Ctrl+l"
-            ];
-            tab_next = [
-              "Tab"
-              "Ctrl+n"
-            ];
-            tab_previous = [
-              "Shift+ISO_Left_Tab"
-              "Ctrl+p"
-            ];
-            up = [
-              "Up"
-              "Ctrl+k"
-            ];
+            cancel = ["Escape" "Ctrl+c"];
+            down = ["Down" "Ctrl+j"];
+            left = ["Left" "Ctrl+h"];
+            right = ["Right" "Ctrl+l"];
+            tab_next = ["Tab" "Ctrl+n"];
+            tab_previous = ["Shift+ISO_Left_Tab" "Ctrl+p"];
+            up = ["Up" "Ctrl+k"];
           };
           idle = {
             pre_action_fade_seconds = 10;
@@ -338,9 +313,7 @@
               };
             };
           };
-          battery = {
-            warning_threshold = 20;
-          };
+          battery.warning_threshold = 20;
           brightness = {
             enable_ddcutil = true;
             sync_all_monitors = true;
@@ -377,15 +350,8 @@
               hide_inactive = true;
               active_color = "error";
             };
-            recorder = {
-              type = "noctalia/screen_recorder:recorder";
-            };
-            color-picker = {
-              type = "oldirtty/color_picker:widget";
-            };
-            tray = {
-              drawer = true;
-            };
+            tray.drawer = true;
+            recorder.type = "noctalia/screen_recorder:recorder";
             workspaces = {
               capsule_radius = 4;
               capsule_padding = 6;
@@ -402,21 +368,14 @@
             source = [
               {
                 enabled = true;
-                kind = "git";
-                location = "https://github.com/noctalia-dev/official-plugins";
                 name = "official";
-              }
-              {
-                enabled = true;
-                kind = "git";
-                location = "https://github.com/noctalia-dev/community-plugins";
-                name = "community";
+                kind = "path";
+                location = inputs.noctalia-plugins;
               }
             ];
             enabled = [
               "noctalia/bongocat"
               "noctalia/screen_recorder"
-              "oldirtty/color_picker"
             ];
           };
           plugin_settings = {
@@ -424,9 +383,6 @@
               directory = "${config.xdg.userDirs.videos}/recordings";
               filename_pattern = "recording_%Y%m%d_%H%M%S";
               hide_inactive = false;
-            };
-            "oldirtty/color_picker" = {
-              hyprpicker-lowercase = true;
             };
           };
           bar.default = {
@@ -456,7 +412,6 @@
                 id = "g1";
                 members = [
                   "clipboard"
-                  "color-picker"
                   "screenshot"
                   "recorder"
                   "control-center"

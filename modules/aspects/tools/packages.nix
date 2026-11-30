@@ -15,6 +15,7 @@
             atool
             unzip
             fribidi
+            hyprpicker
             dragon-drop
             ffmpeg
             imagemagick
