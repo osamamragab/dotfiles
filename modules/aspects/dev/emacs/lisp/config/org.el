@@ -4,18 +4,21 @@
   :ensure nil
   :hook
   (org-mode . display-line-numbers-mode)
-  :init
-  (setopt org-directory "~/docs/notes/org")
+  :custom
+  (org-directory "~/src/notes")
+  (org-agenda-files (list (expand-file-name "agenda.org" org-directory)))
+  (org-log-done 'time)
+  (org-startup-indented t)
+  (org-hide-leading-stars t)
+  (org-return-follows-link t)
+  (org-edit-src-content-indentation 0)
   :config
-  (setopt org-edit-src-content-indentation 0
-    org-hide-leading-stars           t
-    org-indent-mode                  t
-    org-return-follows-link          t)
   (require 'org-tempo)
-  (add-to-list 'org-structure-template-alist '("el" . "src emacs-lisp"))
-  (add-to-list 'org-structure-template-alist '("go" . "src go"))
-  (add-to-list 'org-structure-template-alist '("sh" . "src sh"))
-  (add-to-list 'org-structure-template-alist '("py" . "src python"))
+  (dolist (entry '(("el" . "src emacs-lisp")
+                    ("go" . "src go")
+                    ("sh" . "src sh")
+                    ("py" . "src python")))
+    (add-to-list 'org-structure-template-alist entry))
   (require 'ob-shell)
   (require 'ob-python)
   (require 'ob-C)
@@ -61,12 +64,12 @@
 			  org-roam-buffer-toggle
 			  org-roam-db-sync
 			  org-roam-capture)
-  :init
-  (setopt org-roam-directory "~/docs/notes/org/roam"
-    org-roam-database-connector 'sqlite-builtin
-    org-roam-completion-everywhere t
-    org-roam-db-location (expand-file-name "org-roam.db" org-roam-directory)
-    org-roam-v2-ack t)
+  :custom
+  (org-roam-directory (expand-file-name "roam" org-directory))
+  (org-roam-db-location (expand-file-name "org-roam.db" org-roam-directory))
+  (org-roam-completion-everywhere t)
+  (org-roam-database-connector 'sqlite-builtin)
+  (org-roam-v2-ack t)
   :config
   (unless (file-exists-p org-roam-directory)
 	(make-directory org-roam-directory t)))

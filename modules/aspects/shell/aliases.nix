@@ -1,11 +1,6 @@
 {
   den.aspects.shell = {
-    homeManager = {
-      pkgs,
-      lib,
-      config,
-      ...
-    }: {
+    homeManager = {lib, ...}: {
       home = {
         shellAliases = {
           e = lib.mkDefault "\${EDITOR:-vi}";

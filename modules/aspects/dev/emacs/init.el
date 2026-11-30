@@ -71,10 +71,6 @@
                                (region-beginning)
                                (region-end))))
 
-(setopt auth-source-pass-filename
-  (or (getenv "PASSWORD_STORE_DIR")
-    (expand-file-name "password-store" (or (getenv "XDG_DATA_HOME")))))
-
 (use-package gcmh
   :init
   (setopt native-comp-jit-compilation t
@@ -84,7 +80,7 @@
   :hook (after-init . gcmh-mode)
   :custom
   (gcmh-idle-delay 5)
-   (gcmh-high-cons-threshold (* 16 1024 1024)))
+  (gcmh-high-cons-threshold (* 16 1024 1024)))
 
 (use-package no-littering
   :demand t
