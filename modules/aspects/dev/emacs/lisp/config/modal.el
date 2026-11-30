@@ -177,11 +177,11 @@
   (undo-fu-allow-undo-in-region nil))
 
 (use-package undo-fu-session
+  :init
+  (undo-fu-session-global-mode 1)
   :custom
   (undo-fu-session-directory
-    (expand-file-name "undo-fu-session" user-emacs-directory))
-  :config
-  (undo-fu-session-global-mode 1))
+    (expand-file-name "undo-fu-session" user-emacs-directory)))
 
 (keymap-global-set "C-=" #'text-scale-increase)
 (keymap-global-set "C--" #'text-scale-decrease)
