@@ -1,8 +1,4 @@
-{
-  inputs,
-  lib,
-  ...
-}: {
+{inputs, ...}: {
   imports = [inputs.flake-file.flakeModules.default];
 
   flake.inputs = inputs;
@@ -13,7 +9,7 @@
     formatter = pkgs: pkgs.alejandra;
     outputs = "dendritic";
     inputs = {
-      nixpkgs.url = lib.mkDefault "github:NixOS/nixpkgs/nixos-unstable";
+      nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
       den.url = "github:denful/den/v0.20.0";
       flake-file.url = "github:denful/flake-file";
       import-tree.url = "github:denful/import-tree";
