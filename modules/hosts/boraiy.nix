@@ -7,7 +7,7 @@
   };
 
   den.aspects.boraiy = {
-    den.aspects.boraiy.includes = with den.aspects; [
+    includes = with den.aspects; [
       shell
       tools
       desktop

@@ -8,6 +8,7 @@
 | Host   | OS    | Arch   |
 | ------ | ----- | ------ |
 | xlab   | NixOS | x86_64 |
+| homie  | NixOS | x86_64 |
 | boraiy | NixOS | x86_64 |
 
 
