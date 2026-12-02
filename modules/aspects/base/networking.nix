@@ -122,12 +122,13 @@
           termshark
           netcat-openbsd
           macchanger
+          wrk
           nmap
+          iperf3
           aircrack-ng
           proxychains-ng
           dnsproxy
           mosh
-          wrk
           tor
           torsocks
           transmission_4
