@@ -9,8 +9,8 @@
             show-actions = true;
             fields = "name,filename,generic,keywords,categories,comment,exec";
             layer = "overlay";
-            lines = 15;
-            width = 40;
+            lines = 10;
+            width = 60;
             inner-pad = 15;
             vertical-pad = 20;
             horizontal-pad = 20;
