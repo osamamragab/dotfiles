@@ -8,10 +8,7 @@
   };
 
   den.aspects.desktop = {
-    homeManager = {
-      pkgs,
-      ...
-    }: {
+    homeManager = {pkgs, ...}: {
       imports = [inputs.stylix.homeModules.default];
 
       home.packages = with pkgs; [
@@ -35,6 +32,12 @@
         image = ../../../assets/wallpaper.png;
         imageScalingMode = "stretch";
         fonts = {
+          sizes = {
+            popups = 12;
+            desktop = 12;
+            terminal = 12;
+            applications = 12;
+          };
           serif = {
             package = pkgs.dejavu_fonts;
             name = "DejaVu Serif";
