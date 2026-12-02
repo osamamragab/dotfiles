@@ -75,7 +75,6 @@
     "p s"   '(project-switch-project :which-key "Switch Project")
     "p r"   '(project-find-regexp :which-key "Project Regexp")
     "p R"   '(project-query-replace-regexp :which-key "Project Replace Regexp")
-    "p t"   '(ghostel-project :which-key "Project Terminal")
     "b m"   '(bookmark-set :which-key "Bookmark")
     "b D"   '(bookmark-delete :which-key "Delete Bookmark")
     "b k"   '(kill-current-buffer :which-key "Kill Buffer")
