@@ -54,11 +54,11 @@
             # a bug (?) where it clears all bindings (including user-defined)
             # set before suppress_default_binds option; disabling it for now.
             # suppress_default_binds = true;
-            background = "2e3440";
+            background = config.lib.stylix.colors.base00-hex;
             overlay = "true";
-            overlay_font = "monospace:14";
-            overlay_text_color = "eceff4";
-            overlay_background_color = "2e3440";
+            overlay_font = "${config.stylix.fonts.monospace.name}:14";
+            overlay_text_color = config.lib.stylix.colors.base06-hex;
+            overlay_background_color = config.lib.stylix.colors.base00-hex;
             overlay_background_alpha = "ff";
             overlay_position_bottom = true;
           };

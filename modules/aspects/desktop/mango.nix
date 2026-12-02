@@ -86,7 +86,7 @@
             x = 0;
             y = 0;
           };
-          shadows_color = config.lib.stylix.colors.base00;
+          shadows_color = config.lib.stylix.colors.base00-hex;
 
           border_radius = 0;
           no_radius_when_single = 0;
@@ -218,16 +218,16 @@
           border_px = 2;
           cursor_size = config.stylix.cursor.size;
           cursor_theme = config.stylix.cursor.name;
-          root_color = hexColor config.lib.stylix.colors.base00;
-          border_color = hexColor config.lib.stylix.colors.base03;
-          drop_color = hexColor (config.lib.stylix.colors.base03 + "55");
-          split_color = hexColor config.lib.stylix.colors.base15;
-          focus_color = hexColor config.lib.stylix.colors.base0F;
-          maximized_screen_color = hexColor config.lib.stylix.colors.base0B;
-          urgent_color = hexColor config.lib.stylix.colors.base08;
-          scratchpad_color = hexColor config.lib.stylix.colors.base0F;
-          global_color = hexColor config.lib.stylix.colors.base0C;
-          overlay_color = hexColor config.lib.stylix.colors.base0E;
+          root_color = hexColor config.lib.stylix.colors.base00-hex;
+          border_color = hexColor config.lib.stylix.colors.base03-hex;
+          drop_color = hexColor (config.lib.stylix.colors.base03-hex + "55");
+          split_color = hexColor config.lib.stylix.colors.base15-hex;
+          focus_color = hexColor config.lib.stylix.colors.base0F-hex;
+          maximized_screen_color = hexColor config.lib.stylix.colors.base0B-hex;
+          urgent_color = hexColor config.lib.stylix.colors.base08-hex;
+          scratchpad_color = hexColor config.lib.stylix.colors.base0F-hex;
+          global_color = hexColor config.lib.stylix.colors.base0C-hex;
+          overlay_color = hexColor config.lib.stylix.colors.base0E-hex;
 
           # layout support:
           # tile,scroller,grid,deck,monocle,center_tile,vertical_tile,vertical_scroller
