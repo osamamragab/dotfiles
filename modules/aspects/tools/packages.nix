@@ -33,7 +33,10 @@
             duf
             entr
           ]
-          ++ lib.optional (osConfig.hardware.graphics.enable or false) nvtopPackages.full;
+          ++ lib.optionals (osConfig.hardware.graphics.enable or false) [
+            mesa-demos
+            nvtopPackages.full
+          ];
         shellAliases = {
           bc = "bc -ql";
           drag = "dragon-drop -a -x";
