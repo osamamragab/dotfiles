@@ -29,6 +29,7 @@ in {
       imports = [inputs.nur.modules.nixos.default];
 
       system.stateVersion = lib.mkDefault "26.11";
+      nixpkgs.config.allowUnfree = true;
 
       nix = {
         checkConfig = true;

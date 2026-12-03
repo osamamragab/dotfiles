@@ -14,16 +14,6 @@
         inputs.disko.nixosModules.disko
       ];
 
-      nixpkgs.config.allowUnfreePackages =
-        lib.optionals config.hardware.enableAllFirmware
-        [
-          "broadcom-bt-firmware"
-          "b43-firmware"
-          "xone-dongle-firmware"
-          "facetimehd-firmware"
-          "facetimehd-calibration"
-        ];
-
       hardware = {
         enableAllFirmware = lib.mkDefault true;
         enableRedistributableFirmware = lib.mkDefault config.hardware.enableAllFirmware;
