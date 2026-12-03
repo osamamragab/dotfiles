@@ -4,8 +4,9 @@
     system = "x86_64-linux";
     users.x = {};
   };
+
   den.aspects.homie = {
-    den.aspects.boraiy.includes = with den.aspects; [
+    includes = with den.aspects; [
       shell
       tools
       virtualisation
@@ -147,6 +148,7 @@
                   extraArgs = ["-f"];
                   mountpoint = "/media";
                   mountOptions = ["noatime" "compress=zstd"];
+                  postMountHook = "chown root:wheel /media && chmod 0770 /media";
                 };
               };
             };
