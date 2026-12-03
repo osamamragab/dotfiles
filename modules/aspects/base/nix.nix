@@ -22,11 +22,17 @@ in {
       allow-import-from-derivation = false;
     };
 
-  flake-file.inputs.nur.url = "github:nix-community/NUR";
+  flake-file.inputs = {
+    nur.url = "github:nix-community/NUR";
+    nix-index-database.url = "github:nix-community/nix-index-database";
+  };
 
   den.aspects.base = {
     nixos = {lib, ...}: {
-      imports = [inputs.nur.modules.nixos.default];
+      imports = [
+        inputs.nur.modules.nixos.default
+        inputs.nix-index-database.nixosModules.default
+      ];
 
       system.stateVersion = lib.mkDefault "26.11";
       nixpkgs.config.allowUnfree = true;
@@ -60,6 +66,10 @@ in {
 
       programs.nix-ld.enable = true;
       programs.nix-index.enable = true;
+      programs.nix-index-database = {
+        enable = true;
+        comma.enable = true;
+      };
 
       home-manager = {
         useGlobalPkgs = lib.mkDefault true;
