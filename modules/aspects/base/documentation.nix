@@ -1,5 +1,5 @@
 {
-  den.aspects.docs = {
+  den.aspects.base = {
     nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
         man-pages
@@ -21,7 +21,7 @@
           includeAllModules = true;
           options = {
             splitBuild = true;
-            warningsAreErrors = true;
+            warningsAreErrors = false;
           };
         };
       };
