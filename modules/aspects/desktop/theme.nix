@@ -1,6 +1,6 @@
 {inputs, ...}: {
   flake-file.inputs = {
-    stylix.url = "github:nix-community/stylix";
+    stylix.url = "github:nix-community/stylix/release-26.11";
     tinted-schemes = {
       url = "github:tinted-theming/schemes";
       flake = false;
@@ -73,7 +73,6 @@
           terminal = 0.95;
         };
         targets = {
-          rofi.enable = false;
           emacs.enable = false;
           neovim.enable = false;
         };

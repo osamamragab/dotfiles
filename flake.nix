@@ -30,7 +30,7 @@
     flake-file = {url = "github:denful/flake-file";};
     flake-parts = {url = "github:hercules-ci/flake-parts";};
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree = {url = "github:denful/import-tree";};
@@ -70,7 +70,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
-      url = "github:nix-community/stylix";
+      url = "github:nix-community/stylix/release-26.11";
       inputs = {
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
