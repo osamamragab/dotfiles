@@ -22,6 +22,7 @@
           "/target/"
           "/wheels/"
           "/.venv/"
+          "/.direnv/"
           "*.py[oc]"
           "*.egg-info"
         ];
