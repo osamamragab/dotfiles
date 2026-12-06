@@ -27,5 +27,12 @@
         smartmontools
       ];
     };
+
+    homeManager = {lib, ...}: {
+      home.sessionVariables = {
+        EDITOR = lib.mkDefault "vis";
+        VISUAL = lib.mkDefault "vis";
+      };
+    };
   };
 }
