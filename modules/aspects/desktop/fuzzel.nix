@@ -1,20 +1,28 @@
 {
   den.aspects.desktop = {
     homeManager = {
+      lib,
+      config,
+      ...
+    }: let
+      inherit (config.stylix) fonts;
+    in {
       programs.fuzzel = {
         enable = true;
         settings = {
           main = {
-            dpi-aware = "no";
-            show-actions = true;
-            fields = "name,filename,generic,keywords,categories,comment,exec";
+            font = lib.mkForce "${fonts.monospace.name}:size=${lib.toString fonts.sizes.terminal}";
             layer = "overlay";
-            lines = 10;
+            fields = "name,filename,generic,keywords,categories,comment,exec";
+            dpi-aware = "no";
+            use-bold = true;
+            show-actions = true;
             width = 60;
+            lines = 10;
+            line-height = 35;
             inner-pad = 15;
             vertical-pad = 20;
             horizontal-pad = 20;
-            line-height = "45px";
           };
           key-bindings = {
             clipboard-paste = "Control+Shift+p";
