@@ -34,17 +34,21 @@
         ];
       };
 
-      home.file."${config.xdg.binHome}/webcam" = lib.mkIf cfg.enable {
-        source = pkgs.writeShellScript "mpv-webcam" ''
-          exec "${lib.getExe cfg.package}" \
-            --untimed \
-            --profile=low-latency \
-            --framedrop=no \
-            --demuxer-lavf-o=video_size=640x480,input_format=mjpeg \
-            --wayland-app-id=terminal-floating \
-            av://v4l2:/dev/video0
-        '';
-      };
+      home.packages = lib.mkIf cfg.enable [
+        (pkgs.writeShellApplication {
+          name = "webcam";
+          runtimeInputs = [cfg.package];
+          text = ''
+            exec mpv \
+              --untimed \
+              --profile=low-latency \
+              --framedrop=no \
+              --demuxer-lavf-o=video_size=640x480,input_format=mjpeg \
+              --wayland-app-id=terminal-floating \
+              av://v4l2:/dev/video0
+          '';
+        })
+      ];
 
       xdg.mimeApps.defaultApplications = lib.mkIf cfg.enable (
         lib.genAttrs [

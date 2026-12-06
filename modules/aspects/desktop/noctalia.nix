@@ -52,7 +52,6 @@
       plugins = cfg.settings.plugins.enabled;
       ppcBin = lib.getExe' pkgs.power-profiles-daemon "powerprofilesctl";
       bukuBin = lib.getExe pkgs.buku;
-      passmenuBin = "${config.xdg.binHome}/passmenu";
       kanshiBin = lib.getExe' config.services.kanshi.package "kanshictl";
       kanshiOutputs =
         config.services.kanshi.settings
@@ -241,8 +240,8 @@
                   prefix = "pass";
                   global = false;
                   freeform = false;
-                  command = "${passmenuBin} -l";
-                  exec = "${passmenuBin} {selection}";
+                  command = " pass menu -l";
+                  exec = "pass menu {selection}";
                 };
                 bookmarks = {
                   label = "Bookmarks";

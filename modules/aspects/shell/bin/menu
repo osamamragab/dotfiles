@@ -9,17 +9,9 @@ usage() {
 prompt=""
 while getopts "hp:" opt; do
 	case "$opt" in
-	h)
-		usage
-		exit 0
-		;;
-	p)
-		prompt="$OPTARG"
-		;;
-	*)
-		usage
-		exit 1
-		;;
+	p) prompt="$OPTARG" ;;
+	h) usage; exit 0 ;;
+	*) usage; exit 1 ;;
 	esac
 done
 
@@ -30,5 +22,5 @@ command -v noctalia >/dev/null 2>&1 &&
 command -v fuzzel >/dev/null 2>&1 &&
 	exec fuzzel --dmenu --no-run-if-empty --no-sort ${prompt:+-p "$prompt> "}
 
-echo "$(basename "$0"): no dmenu-compatible program found" >&2
+echo "$(basename "$0"): no supported dmenu-compatible program found" >&2
 exit 1

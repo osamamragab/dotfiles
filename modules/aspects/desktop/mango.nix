@@ -56,13 +56,8 @@
             "systemctl --user restart mango-session.target"
           ];
         };
-        topPrefixes = [
-          "source"
-        ];
-        bottomPrefixes = [
-          "exec"
-          "exec_once"
-        ];
+        topPrefixes = ["source"];
+        bottomPrefixes = ["exec" "exec_once"];
         settings = {
           # Window effect
           blur = 1;

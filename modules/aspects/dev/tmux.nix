@@ -7,7 +7,6 @@
       ...
     }: let
       cfg = config.programs.tmux;
-      tmuxBin = lib.getExe cfg.package;
     in {
       programs.tmux = {
         enable = true;
@@ -42,52 +41,50 @@
         '';
       };
 
-      home.file."${config.xdg.binHome}/tmuxx" = lib.mkIf cfg.enable {
-        source = pkgs.writeShellScript "tmuxx" ''
-          set -eu
+      home.packages = lib.mkIf cfg.enable [
+        (pkgs.writeShellApplication {
+          name = "tmuxx";
+          runtimeInputs = with pkgs; [
+            cfg.package
+            coreutils
+            findutils
+            fzf
+          ];
+          runtimeEnv = {
+            PROJECTS_DIR = config.xdg.userDirs.projects;
+          };
+          text = ''
+            dirsel() {
+              find "$PROJECTS_DIR" -mindepth 2 -maxdepth 2 -type d -printf "%T@ %P\n" |
+                sort -nr |
+                cut -d " " -f 2- |
+                fzf
+            }
 
-          PROJECTS_DIR="${config.xdg.userDirs.projects}"
+            case "''${1:--}" in
+            .) dir="$(pwd)"; shift ;;
+            -) dir="$PROJECTS_DIR/$(dirsel)" || exit $?; [ $# -gt 0 ] && shift ;;
+            *) dir="$(readlink -f "$1")"; shift ;;
+            esac
 
-          dirsel() {
-            find "$PRODJECTS_DIR" -mindepth 2 -maxdepth 2 -type d -printf "%T@ %P\n" |
-              sort -nr |
-              cut -d " " -f 2- |
-              ${lib.getExe config.programs.fzf.package}
-          }
+            [ -d "$dir" ] || {
+              echo "$(basename "$0"): '$dir' is not a diretory" >&2
+              exit 1
+            }
+            name="$(basename "$dir")"
 
-          case "''${1:--}" in
-          .)
-            dir="$(pwd)"
-            shift
-            ;;
-          -)
-            dir="$PRODJECTS_DIR/$(dirsel)" || exit $?
-            [ $# -gt 0 ] && shift
-            ;;
-          *)
-            dir="$(readlink -f "$1")"
-            shift
-            ;;
-          esac
+            [ $# -gt 1 ] && {
+              tmux new -d -c "$dir" -s "$name" -n "$1"
+              shift
+            }
 
-          [ -d "$dir" ] || {
-            echo "$(basename "$0"): '$dir' is not a diretory" >&2
-            exit 1
-          }
-          name="$(basename "$dir")"
-
-          [ $# -gt 1 ] && {
-            ${tmuxBin} new -d -c "$dir" -s "$name" -n "$1"
-            shift
-          }
-
-          for win; do
-            ${tmuxBin} new-window -d -t "$name" -c "$dir" -n "$win"
-          done
-
-          exec ${tmuxBin} new -A -c "$dir" -s "$name"
-        '';
-      };
+            for win; do
+              tmux new-window -d -t "$name" -c "$dir" -n "$win"
+            done
+            exec tmux new -A -c "$dir" -s "$name"
+          '';
+        })
+      ];
     };
   };
 }

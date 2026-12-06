@@ -6,6 +6,7 @@
       config,
       ...
     }: let
+      inherit (config.stylix) fonts;
       cfg = config.programs.imv;
       notifyBin = lib.getExe pkgs.libnotify;
       # using scripts because imv cannot parse long lines (sigh).
@@ -56,7 +57,7 @@
             # suppress_default_binds = true;
             background = config.lib.stylix.colors.base00-hex;
             overlay = "true";
-            overlay_font = "${config.stylix.fonts.monospace.name}:14";
+            overlay_font = "${fonts.monospace.name}:${lib.toString fonts.sizes.terminal}";
             overlay_text_color = config.lib.stylix.colors.base06-hex;
             overlay_background_color = config.lib.stylix.colors.base00-hex;
             overlay_background_alpha = "ff";

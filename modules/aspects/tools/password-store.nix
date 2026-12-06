@@ -7,8 +7,7 @@
       ...
     }: let
       cfg = config.programs.password-store;
-      menuBin = "${config.xdg.binHome}/menu";
-      passBin = lib.getExe cfg.package;
+      passDir = "${config.xdg.dataHome}/password-store";
     in {
       programs.password-store = {
         enable = true;
@@ -16,39 +15,28 @@
           exts.pass-otp
         ]);
         settings = {
-          PASSWORD_STORE_DIR = "${config.xdg.dataHome}/password-store";
+          PASSWORD_STORE_DIR = passDir;
           PASSWORD_STORE_GPG_OPTS = "--no-throw-keyids";
+          PASSWORD_STORE_ENABLE_EXTENSIONS = "true";
+          PASSWORD_STORE_EXTENSIONS_DIR = "${passDir}/.extensions";
         };
       };
 
-      home.shellAliases = lib.mkIf cfg.enable {
-        pass = ''
-          _pass() {
-            ed="''${EDITOR:-vi}"
-            case "$ed" in
-            vim | nvim) ed="$ed --noplugin" ;;
-            esac
-            env EDITOR="$ed" pass "$@"
-            unset ed
-          }; _pass \
-        '';
-      };
-
-      home.file."${config.xdg.binHome}/passmenu" = lib.mkIf cfg.enable {
+      home.file."${cfg.settings.PASSWORD_STORE_EXTENSIONS_DIR}/menu.bash" = lib.mkIf cfg.enable {
         source = lib.getExe (pkgs.writeShellApplication {
-          name = "passmenu";
+          name = "pass-menu";
           runtimeInputs = with pkgs; [
+            cfg.package
+            coreutils
             findutils
             gnused
-            coreutils
             wl-clipboard
             libnotify
-            cfg.package
           ];
-          bashOptions = ["errexit" "nounset"];
+          runtimeEnv = {inherit (cfg.settings) PASSWORD_STORE_DIR;};
           text = ''
             pass_list() {
-              find "${cfg.settings.PASSWORD_STORE_DIR}" \
+              find "$PASSWORD_STORE_DIR" \
                 -type f \
                 -name "*.gpg" \
                 -printf "%P\n" |
@@ -63,8 +51,8 @@
             esac
 
             app="$(basename "$0")"
-            sel="''${1:-$(pass_list | ${menuBin} -p "Passwords> ")}" || exit 1
-            content="$(${passBin} "$sel")" || {
+            sel="''${1:-$(pass_list | menu -p "Passwords")}" || exit 1
+            content="$(pass "$sel")" || {
               ec=$?
               echo "$app: pass command failed" >&2
               notify-send -a "$app" -u critical error "pass command failed"
@@ -73,11 +61,11 @@
             field="$(
               echo "$content" |
               sed "1s/.*/password/;s/otpauth:\/\/.*/otp/;s/^\([^:]*\)\s*:\s*.*/\1/" |
-              ${menuBin} -p "Password Fields: $sel> "
+              menu -p "Password Fields: $sel"
             )" || exit $?
             case "$field" in
             password) pass="$(echo "$content" | sed 1q)" ;;
-            otp) pass="$(${passBin} otp code "$sel")" ;;
+            otp) pass="$(menu otp code "$sel")" ;;
             *) pass="$(echo "$content" | sed -n "s/^$field\s\+\?:\s\+\?\(.*\)/\1/p")" ;;
             esac
 

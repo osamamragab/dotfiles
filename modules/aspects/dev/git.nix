@@ -7,7 +7,6 @@
       ...
     }: let
       cfg = config.programs.git;
-      gitBin = lib.getExe cfg.package;
       primaryAccount =
         config.accounts.email.accounts
         |> lib.attrValues
@@ -109,8 +108,6 @@
         };
       };
 
-      home.packages = [pkgs.git-bug];
-
       home.shellAliases = lib.mkIf cfg.enable {
         g = "git";
         gst = "git status -sb";
@@ -119,26 +116,25 @@
         gdf = "git diff";
       };
 
-      home.file."${config.xdg.binHome}/gac" = lib.mkIf cfg.enable {
-        source = pkgs.writeShellScript "gac" ''
-          set -eu
-
-          [ $# -lt 2 ] && {
-            printf "usage:\n  %s files... message\n" "$(basename "$0")"
-            exit 1
-          }
-
-          for msg; do :; done
-
-          for f; do
-            [ "$f" = "$msg" ] && break
-            [ -n "''${files:-}" ] && files="$files $f" || files="$f"
-          done
-
-          # shellcheck disable=SC2086
-          ${gitBin} add $files && ${gitBin} commit -m "$msg"
-        '';
-      };
+      home.packages = lib.mkIf cfg.enable [
+        pkgs.git-bug
+        (pkgs.writeShellApplication {
+          name = "gac";
+          runtimeInputs = [
+            cfg.package
+            pkgs.coreutils
+          ];
+          text = ''
+            if [ "$#" -lt 2 ]; then
+              printf 'usage:\n\t%s files... message\n' "$(basename "$0")" >&2
+              exit 1
+            fi
+            msg="''${!#}"
+            files=("''${@:1:$#-1}")
+            git add -- "''${files[@]}" && git commit -m "$msg"
+          '';
+        })
+      ];
     };
   };
 }
