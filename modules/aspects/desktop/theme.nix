@@ -12,6 +12,7 @@
       imports = [inputs.stylix.homeModules.default];
 
       home.packages = with pkgs; [
+        dejavu_fonts
         noto-fonts
         noto-fonts-cjk-sans
         noto-fonts-cjk-serif
@@ -33,22 +34,22 @@
         imageScalingMode = "stretch";
         fonts = {
           sizes = {
-            popups = 12;
-            desktop = 12;
-            terminal = 12;
+            popups = 11;
+            desktop = 11;
+            terminal = 14;
             applications = 12;
           };
           serif = {
-            package = pkgs.dejavu_fonts;
-            name = "DejaVu Serif";
+            package = pkgs.iosevka-bin.override {variant = "Etoile";};
+            name = "Iosevka Etoile";
           };
           sansSerif = {
-            package = pkgs.dejavu_fonts;
-            name = "DejaVu Sans";
+            package = pkgs.iosevka-bin.override {variant = "Aile";};
+            name = "Iosevka Aile";
           };
           monospace = {
-            package = pkgs.nerd-fonts.hack;
-            name = "Hack Nerd Font";
+            package = pkgs.iosevka-bin;
+            name = "Iosevka";
           };
           emoji = {
             package = pkgs.noto-fonts-color-emoji;
