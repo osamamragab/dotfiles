@@ -169,6 +169,7 @@
 (require 'config/tramp)
 (require 'config/modes)
 (require 'config/format)
+(require 'config/treesitter)
 (require 'config/feed)
 (require 'config/llms)
 
