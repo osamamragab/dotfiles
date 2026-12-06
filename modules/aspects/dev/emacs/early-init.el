@@ -46,7 +46,7 @@
 (prefer-coding-system 'utf-8)
 ; (set-default-toplevel-value 'lexical-binding t)
 
-(set-face-attribute 'default nil :family "monospace" :height 120)
+(set-face-attribute 'default nil :family "monospace" :height 130)
 (set-face-attribute 'fixed-pitch nil :family "monospace")
 (set-face-attribute 'variable-pitch nil :family "sans-serif")
 (set-face-attribute 'font-lock-comment-face nil :slant 'italic)

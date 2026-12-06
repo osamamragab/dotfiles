@@ -36,7 +36,7 @@
           sizes = {
             popups = 11;
             desktop = 11;
-            terminal = 14;
+            terminal = 13;
             applications = 12;
           };
           serif = {
@@ -68,10 +68,10 @@
           size = 24;
         };
         opacity = {
-          applications = 1.0;
-          desktop = 1.0;
           popups = 0.95;
+          desktop = 1.0;
           terminal = 0.95;
+          applications = 1.0;
         };
         targets = {
           emacs.enable = false;
