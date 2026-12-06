@@ -174,7 +174,6 @@
           enable_floating_snap = 0;
           snap_distance = 30;
           drag_tile_to_tile = 1;
-          drag_tile_small = 1;
           scratchpad_cross_monitor = 1;
           single_scratchpad = 1;
           xwayland_persistence = 1;
