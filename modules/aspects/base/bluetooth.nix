@@ -1,25 +1,11 @@
 {
   den.aspects.base = {
-    nixos = {
-      hardware.bluetooth = {
-        enable = true;
-        powerOnBoot = true;
-        settings = {
-          General = {
-            ControllerMode = "bredr";
-            Experimental = true;
-            FastConnectable = true;
-            ClassicBondedOnly = true;
-          };
-          Policy = {
-            AutoEnable = true;
-          };
-        };
-      };
+    nixos.hardware.bluetooth = {
+      enable = true;
+      powerOnBoot = true;
+      settings.General.Experimental = true;
     };
 
-    homeManager = {
-      services.mpris-proxy.enable = true;
-    };
+    homeManager.services.mpris-proxy.enable = true;
   };
 }
