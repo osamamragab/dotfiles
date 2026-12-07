@@ -58,7 +58,7 @@
   use-short-answers t
   native-comp-async-report-warnings-errors 'silent)
 
-(setopt trusted-content '("~/src/"))
+(add-to-list 'trusted-content (file-truename (expand-file-name "~/src/")))
 
 (setopt select-enable-primary t
   select-enable-clipboard nil)
