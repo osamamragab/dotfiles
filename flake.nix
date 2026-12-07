@@ -7,10 +7,11 @@
 
   nixConfig = {
     abort-on-warn = true;
+    accept-flake-config = true;
     allow-import-from-derivation = false;
     experimental-features = ["nix-command" "flakes" "pipe-operators"];
-    substituters = ["https://cache.nixos.org" "https://nix-community.cachix.org"];
-    trusted-public-keys = ["cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=" "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="];
+    extra-substituters = ["https://noctalia.cachix.org" "https://nix-community.cachix.org"];
+    extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="];
   };
 
   inputs = {
@@ -46,14 +47,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs = {url = "github:NixOS/nixpkgs/nixos-26.11";};
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    noctalia = {url = "github:noctalia-dev/noctalia/cachix";};
+    noctalia-greeter = {url = "github:noctalia-dev/noctalia-greeter/cachix";};
     noctalia-plugins = {
       url = "github:noctalia-dev/official-plugins";
       flake = false;

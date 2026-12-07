@@ -1,10 +1,22 @@
 {inputs, ...}: {
-  flake-file.inputs = {
-    noctalia.url = "github:noctalia-dev/noctalia";
-    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
-    noctalia-plugins = {
-      url = "github:noctalia-dev/official-plugins";
-      flake = false;
+  flake-file = {
+    inputs = {
+      noctalia = {
+        url = "github:noctalia-dev/noctalia/cachix";
+        inputs.nixpkgs.autoFollow = false;
+      };
+      noctalia-greeter = {
+        url = "github:noctalia-dev/noctalia-greeter/cachix";
+        inputs.nixpkgs.autoFollow = false;
+      };
+      noctalia-plugins = {
+        url = "github:noctalia-dev/official-plugins";
+        flake = false;
+      };
+    };
+    nixConfig = {
+      extra-substituters = ["https://noctalia.cachix.org"];
+      extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
     };
   };
 
