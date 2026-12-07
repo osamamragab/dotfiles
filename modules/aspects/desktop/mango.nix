@@ -440,7 +440,7 @@
               "systemctl --user restart mango-session.target"
             ]
             ++ lib.optional (osConfig.services.keyd.enable or false) (lib.getExe' pkgs.keyd "keyd-application-mapper")
-            ++ lib.optional (config.programs.noctalia.enable or false) (lib.getExe config.programs.noctalia.package);
+            ++ lib.optional (config.programs.noctalia.enable or false) noctaliaBin;
         };
       };
 

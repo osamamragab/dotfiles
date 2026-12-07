@@ -8,6 +8,7 @@
       config,
       ...
     }: let
+      inherit (config.lib.stylix) colors;
       cfg = config.programs.firefox;
       addonPackages = with pkgs.nur.repos.rycee.firefox-addons; [
         multi-account-containers
@@ -152,23 +153,22 @@
         enable = true;
         arkenfox.enable = true;
         profiles =
-          lib.foldl' (
+          profiles
+          |> lib.foldl' (
             acc: profile:
               acc
               // {
                 ${profile.name} =
-                  {
-                    inherit (profile) id name isDefault;
-                  }
+                  {inherit (profile) id name isDefault;}
                   // defaultProfileOptions;
               }
-          ) {}
-          profiles;
+          ) {};
       };
 
       stylix.targets.firefox = lib.mkIf cfg.enable {
+        profileNames = profiles |> lib.map (p: p.name);
         colorTheme.enable = true;
-        profileNames = lib.map (p: p.name) profiles;
+        colors.override = colors.override {base04 = colors.base02;};
       };
 
       home.sessionVariables = lib.mkIf cfg.enable {
