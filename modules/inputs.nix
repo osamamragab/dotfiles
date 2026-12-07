@@ -5,6 +5,7 @@
 
   flake-file = {
     description = "Osama's NixOS configuration";
+    prune-lock.enable = true;
     auto-follow.enable = true;
     formatter = pkgs: pkgs.alejandra;
     outputs = "dendritic";
