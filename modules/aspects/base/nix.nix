@@ -1,30 +1,27 @@
 {inputs, ...}: let
+  stateVersion = "26.11";
   nixConfig = {
     experimental-features = [
       "nix-command"
       "flakes"
       "pipe-operators"
     ];
-    substituters = [
-      "https://cache.nixos.org"
-      "https://nix-community.cachix.org"
-    ];
-    trusted-public-keys = [
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-    ];
+    substituters = ["https://nix-community.cachix.org"];
+    trusted-public-keys = ["nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="];
   };
 in {
-  flake-file.nixConfig =
-    nixConfig
-    // {
-      abort-on-warn = true;
-      allow-import-from-derivation = false;
+  flake-file = {
+    inputs = {
+      nur.url = "github:nix-community/NUR";
+      nix-index-database.url = "github:nix-community/nix-index-database";
     };
-
-  flake-file.inputs = {
-    nur.url = "github:nix-community/NUR";
-    nix-index-database.url = "github:nix-community/nix-index-database";
+    nixConfig =
+      nixConfig
+      // {
+        abort-on-warn = true;
+        accept-flake-config = true;
+        allow-import-from-derivation = false;
+      };
   };
 
   den.aspects.base = {
@@ -34,7 +31,7 @@ in {
         inputs.nix-index-database.nixosModules.default
       ];
 
-      system.stateVersion = lib.mkDefault "26.11";
+      system.stateVersion = lib.mkDefault stateVersion;
       nixpkgs.config.allowUnfree = true;
 
       nix = {
@@ -47,20 +44,17 @@ in {
         settings =
           nixConfig
           // {
-            trusted-users = [
-              "root"
-              "@wheel"
-            ];
-            use-xdg-base-directories = true;
+            trusted-users = ["root" "@wheel"];
             cores = 0; # use all cores
             max-jobs = "auto";
-            sandbox = true;
             http-connections = 25;
-            auto-optimise-store = true;
-            substitute = true;
             max-substitution-jobs = 16;
+            sandbox = true;
+            substitute = true;
             keep-outputs = true;
             keep-derivations = true;
+            auto-optimise-store = true;
+            use-xdg-base-directories = true;
           };
       };
 
@@ -78,7 +72,7 @@ in {
     };
 
     homeManager = {lib, ...}: {
-      home.stateVersion = lib.mkDefault "26.11";
+      home.stateVersion = lib.mkDefault stateVersion;
     };
   };
 }
