@@ -4,8 +4,6 @@
       roles.default
       roles.desktop
 
-      hardware.performance
-
       applications.security.gpg
       applications.security.utils
       applications.security.password-store

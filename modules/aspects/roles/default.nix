@@ -11,6 +11,7 @@
       core.security
 
       hardware.firmware
+      hardware.performance
 
       disk.utils
 

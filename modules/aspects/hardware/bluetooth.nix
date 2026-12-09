@@ -1,7 +1,7 @@
 {
   den.aspects.hardware.bluetooth = {
     nixos = {pkgs, ...}: {
-      boot.kernelParams = ["btusb"];
+      boot.kernelModules = ["btusb"];
 
       hardware.bluetooth = {
         enable = true;

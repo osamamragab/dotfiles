@@ -16,13 +16,19 @@
         enable = true;
         extraRules = ''
           ACTION=="add|change", KERNEL=="sd[a-z]*", ENV{DEVTYPE}=="disk", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
-          ACTION=="add|change", KERNEL=="sd[a-z]*|mmcblk[0-9]*", ENV{DEVTYPE}=="disk", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="bfq"
+          ACTION=="add|change", KERNEL=="sd[a-z]*|mmcblk[0-9]*", ENV{DEVTYPE}=="disk", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
           ACTION=="add|change", KERNEL=="nvme[0-9]*", ENV{DEVTYPE}=="disk", ATTR{queue/scheduler}="none"
         '';
       };
 
       boot = {
-        kernelModules = ["tcp_bbr"];
+        kernelParams = [
+          #"mitigations=off"
+        ];
+        kernelModules = [
+          "bfq"
+          "tcp_bbr"
+        ];
         kernel.sysctl = let
           fastSwap = (host.hasAspect den.aspects.hardware.zram) || (host.hasAspect den.aspects.hardware.zswap);
           swappiness =
@@ -34,7 +40,7 @@
             then 0
             else 3;
         in {
-          "kernel.unprivileged_userns_clone" = 1;
+          #"kernel.unprivileged_userns_clone" = 1;
 
           "fs.file-max" = 2000000;
           "fs.inotify.max_user_watches" = 1048576;

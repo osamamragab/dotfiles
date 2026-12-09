@@ -3,8 +3,6 @@
     includes = with den.aspects; [
       roles.default
 
-      hardware.performance
-
       applications.security.gpg
       applications.security.password-store
       applications.security.utils

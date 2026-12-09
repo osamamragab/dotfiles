@@ -20,7 +20,7 @@
             terminal =
               if config.xdg.terminal-exec.enable
               then lib.getExe config.xdg.terminal-exec.package
-              else config.home.sessionVariables.TERMINAL;
+              else config.home.sessionVariables.TERMINAL or null;
           };
         };
       };

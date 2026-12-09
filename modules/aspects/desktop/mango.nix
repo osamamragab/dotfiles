@@ -17,6 +17,7 @@
       osConfig ? null,
       ...
     }: let
+      inherit (config.lib.stylix) colors;
       cfg = config.wayland.windowManager.mango;
       hexColor = c: "0x${c}${lib.optionalString (lib.stringLength c == 6) "ff"}";
       noctaliaBin = lib.getExe config.programs.noctalia.package;
@@ -78,7 +79,7 @@
             x = 0;
             y = 0;
           };
-          shadows_color = config.lib.stylix.colors.base00-hex;
+          shadows_color = hexColor colors.base00-hex;
 
           border_radius = 0;
           no_radius_when_single = 0;
@@ -209,16 +210,16 @@
           border_px = 2;
           cursor_size = config.stylix.cursor.size;
           cursor_theme = config.stylix.cursor.name;
-          root_color = hexColor config.lib.stylix.colors.base00-hex;
-          border_color = hexColor config.lib.stylix.colors.base03-hex;
-          drop_color = hexColor (config.lib.stylix.colors.base03-hex + "55");
-          split_color = hexColor config.lib.stylix.colors.base15-hex;
-          focus_color = hexColor config.lib.stylix.colors.base0F-hex;
-          maximized_screen_color = hexColor config.lib.stylix.colors.base0B-hex;
-          urgent_color = hexColor config.lib.stylix.colors.base08-hex;
-          scratchpad_color = hexColor config.lib.stylix.colors.base0F-hex;
-          global_color = hexColor config.lib.stylix.colors.base0C-hex;
-          overlay_color = hexColor config.lib.stylix.colors.base0E-hex;
+          root_color = hexColor colors.base00-hex;
+          border_color = hexColor colors.base03-hex;
+          drop_color = hexColor (colors.base03-hex + "55");
+          split_color = hexColor colors.base15-hex;
+          focus_color = hexColor colors.base0F-hex;
+          maximized_screen_color = hexColor colors.base0B-hex;
+          urgent_color = hexColor colors.base08-hex;
+          scratchpad_color = hexColor colors.base0F-hex;
+          global_color = hexColor colors.base0C-hex;
+          overlay_color = hexColor colors.base0E-hex;
 
           # layout support:
           # tile,scroller,grid,deck,monocle,center_tile,vertical_tile,vertical_scroller
@@ -425,8 +426,8 @@
             "ELM_DISPLAY,wl"
             "MOZ_ENABLE_WAYLAND,1"
             "NO_AT_BRIDGE,1"
+            "AWT_TOOLKIT,MToolkit"
             "_JAVA_AWT_WM_NONREPARENTING,1"
-            "AWT_TOOLKIT,MToolkit wmname LG3D"
           ];
 
           exec_once =

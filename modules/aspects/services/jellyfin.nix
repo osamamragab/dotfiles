@@ -6,9 +6,11 @@
         openFirewall = false;
         dataDir = "/srv/jellyfin";
         cacheDir = "/srv/jellyfin/cache";
+        forceEncodingConfig = true;
         hardwareAcceleration = {
           enable = true;
           device = "/dev/dri/renderD128";
+          type = "vaapi";
         };
       };
 

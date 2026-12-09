@@ -8,7 +8,6 @@
           cleanOnBoot = lib.mkDefault true;
         };
         kernelParams = [
-          "mitigations=off"
           "boot.shell_on_fail"
         ];
         blacklistedKernelModules = ["pcspkr" "snd_pcsp"];
