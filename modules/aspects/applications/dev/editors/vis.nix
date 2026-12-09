@@ -7,15 +7,11 @@
     };
 
     homeManager = {lib, ...}: {
-      home = {
-        shellAliases = {
-          e = lib.mkDefault "vis";
-        };
-        sessionVariables = {
-          EDITOR = lib.mkDefault "vis";
-          VISUAL = lib.mkDefault "vis";
-        };
+      home.sessionVariables = {
+        EDITOR = lib.mkDefault "vis";
+        VISUAL = lib.mkDefault "vis";
       };
+
       xdg.configFile."vis" = {
         source = ./vis;
         recursive = true;

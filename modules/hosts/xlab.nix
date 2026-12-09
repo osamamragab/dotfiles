@@ -9,9 +9,14 @@
       sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILIgsbWIOfq9autOqHLrP8PCoTrAOG50BPDSbWjoCQzC";
     };
     settings = {
-      disk.btrfs-luks = {
-        device = "/dev/disk/by-id/nvme-KXG50ZNV512G_TOSHIBA_Z8DF717FF6GS";
-        swapSize = "18G";
+      disk.btrfs = {
+        firmware = "efi";
+        disks.root = {
+          boot = true;
+          luks = true;
+          device = "/dev/disk/by-id/nvme-KXG50ZNV512G_TOSHIBA_Z8DF717FF6GS";
+          swapSize = "18G";
+        };
       };
       desktop = {
         keyboard.layout = "us,ara";
@@ -62,19 +67,14 @@
       roles.laptop
       roles.desktop
       roles.workstation
+      disk.btrfs
+      hardware.zswap
       hardware.cpu.intel
       hardware.gpu.intel
       hardware.gpu.amd
-      hardware.zswap
-      disk.btrfs-luks
     ];
 
-    nixos = {
-      pkgs,
-      lib,
-      config,
-      ...
-    }: {
+    nixos = {pkgs, ...}: {
       boot = {
         kernelPackages = pkgs.linuxPackages_zen;
         initrd.availableKernelModules = [
@@ -85,8 +85,6 @@
           "sd_mod"
         ];
       };
-
-      sops.secrets."luks_root".key = "luks/root";
     };
   };
 }

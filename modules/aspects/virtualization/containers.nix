@@ -17,7 +17,7 @@
         containers = {
           enable = true;
           storage.settings.storage =
-            if (host.hasAspect den.aspects.disk.btrfs) || (host.hasAspect den.aspects.disk.btrfs-luks)
+            if host.hasAspect den.aspects.disk.btrfs
             then {driver = "btrfs";}
             else {
               driver = "overlay";
