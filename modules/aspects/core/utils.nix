@@ -24,18 +24,12 @@
       ];
     };
 
-    homeManager = {
-      lib,
-      config,
-      ...
-    }: {
+    homeManager = {config, ...}: {
       home = {
         shellAliases = {
           bc = "bc -ql";
         };
         sessionVariables = {
-          EDITOR = lib.mkDefault "vis";
-          VISUAL = lib.mkDefault "vis";
           WGETRC =
             if config.xdg.enable
             then "${config.xdg.configHome}/wget/wgetrc"

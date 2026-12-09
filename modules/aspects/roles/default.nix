@@ -35,6 +35,9 @@
       applications.shell.fastfetch
       applications.shell.search
       applications.shell.utils
+
+      den.aspects.applications.dev.git
+      den.aspects.applications.dev.editors.vis
     ];
   };
 }

@@ -31,9 +31,6 @@
           pkgs.usql
           pkgs.shellcheck
         ];
-        sessionVariables = {
-          DO_NOT_TRACK = "true";
-        };
       };
     };
   };

@@ -20,21 +20,23 @@
         withPython3 = false;
       };
 
-      home.file.".config/nvim" = lib.mkIf cfg.enable {
-        source = ./neovim;
-        recursive = true;
-      };
-
-      home.shellAliases = lib.mkIf cfg.enable {
+      home.shellAliases = {
         vi = "nvim --noplugin";
       };
-      xdg.mimeApps.defaultApplications = lib.mkIf (cfg.enable && cfg.defaultEditor) (
-        lib.genAttrs [
-          "text/plain"
-          "text/x-c"
-          "text/x-shellscript"
-        ] (_: ["nvim.desktop"])
-      );
+
+      xdg = {
+        configFile."nvim" = {
+          source = ./neovim;
+          recursive = true;
+        };
+        mimeApps.defaultApplications = lib.mkIf cfg.defaultEditor (
+          lib.genAttrs [
+            "text/plain"
+            "text/x-c"
+            "text/x-shellscript"
+          ] (_: ["nvim.desktop"])
+        );
+      };
     };
   };
 }
