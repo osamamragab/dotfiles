@@ -4,10 +4,14 @@
     system = "x86_64-linux";
     users.x = {};
     settings = {
-      desktop.keyboard.layout = "us,ara";
       disk.btrfs = {
         device = "/dev/disk/by-id/ata-WDC_WD5000LPLX-08ZNTT0_WD-WX61A79EKRZR";
         swapSize = "8G";
+      };
+
+      desktop = {
+        keyboard.layout = "us,ara";
+        kanshi.outputs."LVDS-1".mode = "1366x768";
       };
     };
   };

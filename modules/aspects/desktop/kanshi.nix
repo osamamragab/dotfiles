@@ -1,142 +1,81 @@
-{
+{lib, ...}: {
   den.aspects.desktop.kanshi = {
+    settings = {
+      outputs = lib.mkOption {
+        type = lib.types.attrsOf (lib.types.submodule {
+          options = {
+            mode = lib.mkOption {
+              type = lib.types.str;
+              description = "Output resolution, e.g. 1920x1080";
+            };
+            scale = lib.mkOption {
+              type = lib.types.float;
+              default = 1.0;
+              description = "Output scale factor";
+            };
+            position = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = null;
+              description = "`X,Y`, or the criteria of the output this one sits to the right of";
+            };
+          };
+        });
+        default = {};
+        description = "Kanshi outputs, keyed by connector criteria";
+      };
+      profiles = lib.mkOption {
+        type = lib.types.attrsOf (lib.types.attrsOf (lib.types.enum ["enable" "disable"]));
+        default = {};
+        description = "Kanshi profiles: name -> criteria -> enable or disable";
+      };
+    };
+
     homeManager = {
-      lib,
       config,
+      host,
+      lib,
       ...
     }: let
-      cfg = config.services.kanshi;
-      nextTo = criteria: let
-        output =
-          cfg.settings
-          |> lib.map (e: e.output or null)
-          |> lib.findFirst (e: (e.criteria or null) == criteria) null;
-        scale = output.scale or 1.0;
-        dims = output.mode or "0x0" |> lib.splitString "x";
-        pos = output.position or "0,0" |> lib.splitString ",";
-        posX = lib.elemAt pos 0 |> lib.toInt;
-        width = lib.elemAt dims 0 |> lib.toInt;
-        scaledWidth = lib.floor (width / scale);
-        x = lib.toString (posX + scaledWidth);
-        y = lib.elemAt pos 1;
-      in "${x},${y}";
+      cfg = host.settings.desktop.kanshi;
+
+      positionOf = criteria: let
+        output = cfg.outputs.${criteria};
+        left = output.position;
+      in
+        if left == null
+        then "0,0"
+        else if lib.hasInfix "," left
+        then left
+        else let
+          base = positionOf left |> lib.splitString ",";
+          baseX = lib.elemAt base 0 |> lib.toInt;
+          baseWidth = lib.elemAt (lib.splitString "x" cfg.outputs.${left}.mode) 0 |> lib.toInt;
+          x = baseX + lib.floor (baseWidth / cfg.outputs.${left}.scale);
+        in "${lib.toString x},${lib.last base}";
+
+      outputs =
+        cfg.outputs
+        |> lib.mapAttrsToList (criteria: spec: {
+          output = {
+            inherit criteria;
+            inherit (spec) mode scale;
+            position = positionOf criteria;
+          };
+        });
+
+      profiles =
+        cfg.profiles
+        |> lib.mapAttrsToList (name: members: {
+          profile = {
+            inherit name;
+            outputs = members |> lib.mapAttrsToList (criteria: status: {inherit criteria status;});
+          };
+        });
     in {
       services.kanshi = {
-        enable = true;
+        enable = cfg.outputs != {};
         systemdTarget = config.wayland.systemd.target;
-        settings = [
-          {
-            output = {
-              criteria = "eDP-1";
-              mode = "1920x1080";
-              position = "0,0";
-              scale = 1.25;
-            };
-          }
-          {
-            output = {
-              criteria = "HDMI-A-1";
-              mode = "1920x1200";
-              position = nextTo "eDP-1";
-              scale = 1.0;
-            };
-          }
-          {
-            output = {
-              criteria = "DP-2";
-              mode = "1680x1050";
-              position = nextTo "HDMI-A-1";
-              scale = 1.0;
-            };
-          }
-          {
-            output = {
-              criteria = "LVDS-1";
-              mode = "1366x768";
-              position = "0,0";
-              scale = 1.0;
-            };
-          }
-          {
-            profile = {
-              name = "laptop";
-              outputs = [
-                {
-                  criteria = "eDP-1";
-                  status = "enable";
-                }
-              ];
-            };
-          }
-          {
-            profile = {
-              name = "monitor";
-              outputs = [
-                {
-                  criteria = "eDP-1";
-                  status = "disable";
-                }
-                {
-                  criteria = "HDMI-A-1";
-                  status = "enable";
-                }
-              ];
-            };
-          }
-          {
-            profile = {
-              name = "monitor-laptop";
-              outputs = [
-                {
-                  criteria = "eDP-1";
-                  status = "enable";
-                }
-                {
-                  criteria = "HDMI-A-1";
-                  status = "enable";
-                }
-              ];
-            };
-          }
-          {
-            profile = {
-              name = "dock";
-              outputs = [
-                {
-                  criteria = "eDP-1";
-                  status = "disable";
-                }
-                {
-                  criteria = "HDMI-A-1";
-                  status = "enable";
-                }
-                {
-                  criteria = "DP-2";
-                  status = "enable";
-                }
-              ];
-            };
-          }
-          {
-            profile = {
-              name = "dock-laptop";
-              outputs = [
-                {
-                  criteria = "eDP-1";
-                  status = "enable";
-                }
-                {
-                  criteria = "HDMI-A-1";
-                  status = "enable";
-                }
-                {
-                  criteria = "DP-2";
-                  status = "enable";
-                }
-              ];
-            };
-          }
-        ];
+        settings = outputs ++ profiles;
       };
     };
   };

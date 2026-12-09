@@ -9,10 +9,49 @@
       sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILIgsbWIOfq9autOqHLrP8PCoTrAOG50BPDSbWjoCQzC";
     };
     settings = {
-      desktop.keyboard.layout = "us,ara";
       disk.btrfs-luks = {
         device = "/dev/disk/by-id/nvme-KXG50ZNV512G_TOSHIBA_Z8DF717FF6GS";
         swapSize = "18G";
+      };
+      desktop = {
+        keyboard.layout = "us,ara";
+        kanshi = {
+          outputs = {
+            "eDP-1" = {
+              mode = "1920x1080";
+              scale = 1.25;
+            };
+            "HDMI-A-1" = {
+              mode = "1920x1200";
+              position = "eDP-1";
+            };
+            "DP-2" = {
+              mode = "1680x1050";
+              position = "HDMI-A-1";
+            };
+          };
+          profiles = {
+            laptop."eDP-1" = "enable";
+            monitor = {
+              "eDP-1" = "disable";
+              "HDMI-A-1" = "enable";
+            };
+            monitor-laptop = {
+              "eDP-1" = "enable";
+              "HDMI-A-1" = "enable";
+            };
+            dock = {
+              "eDP-1" = "disable";
+              "HDMI-A-1" = "enable";
+              "DP-2" = "enable";
+            };
+            dock-laptop = {
+              "eDP-1" = "enable";
+              "HDMI-A-1" = "enable";
+              "DP-2" = "enable";
+            };
+          };
+        };
       };
     };
   };
