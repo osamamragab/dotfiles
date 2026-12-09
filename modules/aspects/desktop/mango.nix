@@ -1,15 +1,12 @@
 {inputs, ...}: {
   flake-file.inputs.mangowm.url = "github:mangowm/mango";
 
-  den.aspects.desktop = {
+  den.aspects.desktop.mango = {
     nixos = {lib, ...}: {
       programs.mango.enable = true;
       programs.dconf.enable = true;
       services.gnome.gnome-keyring.enable = true;
-      services.logind.settings.Login = {
-        HandlePowerKey = lib.mkDefault "ignore";
-        HandleLidSwitchDocked = lib.mkDefault "ignore";
-      };
+      services.logind.settings.Login.HandlePowerKey = "ignore";
     };
 
     homeManager = {

@@ -82,11 +82,11 @@ in {
   den = {
     reservedKeys = ["settings"];
     default.includes = [
-      den.aspects.base
       den.batteries.self'
       den.batteries.inputs'
       den.batteries.hostname
       den.batteries.define-user
+      den.aspects.roles.default
     ];
     schema = {
       host.imports = [
@@ -109,6 +109,36 @@ in {
               description = "Per-aspect typed user settings";
             };
           }
+          ({config, ...}: {
+            options.identity = lib.mkOption {
+              type = lib.types.submodule {
+                options = {
+                  name = lib.mkOption {
+                    type = lib.types.str;
+                    default = config.name;
+                    description = "User's full/display name";
+                  };
+                  email = lib.mkOption {
+                    type = lib.types.nullOr lib.types.str;
+                    default = null;
+                    description = "User's primary email address";
+                  };
+                  gpgKey = lib.mkOption {
+                    type = lib.types.nullOr lib.types.str;
+                    default = null;
+                    description = "User's GPG key ID";
+                  };
+                  sshKey = lib.mkOption {
+                    type = lib.types.nullOr lib.types.str;
+                    default = null;
+                    description = "User's SSH public key";
+                  };
+                };
+              };
+              default = {};
+              description = "User identity information";
+            };
+          })
         ];
       };
     };

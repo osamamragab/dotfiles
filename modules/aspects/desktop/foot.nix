@@ -1,5 +1,5 @@
 {
-  den.aspects.desktop = {
+  den.aspects.desktop.foot = {
     homeManager = {
       lib,
       config,

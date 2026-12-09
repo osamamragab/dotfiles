@@ -20,7 +20,7 @@
     };
   };
 
-  den.aspects.desktop = {
+  den.aspects.desktop.noctalia = {
     nixos = {
       lib,
       config,

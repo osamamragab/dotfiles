@@ -7,7 +7,7 @@
     };
   };
 
-  den.aspects.desktop = {
+  den.aspects.desktop.theme = {
     homeManager = {pkgs, ...}: {
       imports = [inputs.stylix.homeModules.default];
 

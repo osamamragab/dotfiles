@@ -1,5 +1,5 @@
 {
-  den.aspects.desktop = {
+  den.aspects.desktop.appimage = {
     nixos = {pkgs, ...}: let
       mountOptions = [
         "ro"
@@ -9,7 +9,9 @@
     in {
       fonts.fontDir.enable = true;
 
-      system.fsPackages = [pkgs.bindfs];
+      system.fsPackages = [
+        pkgs.bindfs
+      ];
 
       fileSystems."/usr/share/fonts" = {
         device = "/run/current-system/sw/share/X11/fonts";
