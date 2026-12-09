@@ -44,11 +44,11 @@
       home.packages = lib.mkIf cfg.enable [
         (pkgs.writeShellApplication {
           name = "tmuxx";
-          runtimeInputs = with pkgs; [
+          runtimeInputs = [
             cfg.package
-            coreutils
-            findutils
-            fzf
+            pkgs.coreutils
+            pkgs.findutils
+            pkgs.fzf
           ];
           runtimeEnv = {
             PROJECTS_DIR = config.xdg.userDirs.projects;

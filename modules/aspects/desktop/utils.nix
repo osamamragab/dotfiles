@@ -1,18 +1,18 @@
 {
   den.aspects.desktop.utils = {
     homeManager = {pkgs, ...}: {
-      home.packages = with pkgs; [
-        wl-clipboard
-        wl-mirror
-        wlr-randr
-        wdisplays
-        wayvnc
-        waypipe
-        wev
-        lswt
-        libnotify
-        hyprpicker
-        dragon-drop
+      home.packages = [
+        pkgs.wl-clipboard
+        pkgs.wl-mirror
+        pkgs.wlr-randr
+        pkgs.wdisplays
+        pkgs.wayvnc
+        pkgs.waypipe
+        pkgs.wev
+        pkgs.lswt
+        pkgs.libnotify
+        pkgs.hyprpicker
+        pkgs.dragon-drop
       ];
     };
   };

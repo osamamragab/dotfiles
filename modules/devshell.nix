@@ -2,14 +2,14 @@
   perSystem = {pkgs, ...}: {
     formatter = pkgs.alejandra;
     devShells.default = pkgs.mkShell {
-      packages = with pkgs; [
-        git
-        nix
-        nixos-rebuild
-        home-manager
-        sops
-        nixd
-        alejandra
+      packages = [
+        pkgs.git
+        pkgs.nix
+        pkgs.nixos-rebuild
+        pkgs.home-manager
+        pkgs.sops
+        pkgs.nixd
+        pkgs.alejandra
       ];
     };
   };

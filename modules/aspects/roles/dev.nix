@@ -19,6 +19,7 @@
       applications.dev.git.github
       applications.dev.git.jujutsu
 
+      applications.dev.networking.utils
       applications.dev.networking.wireshark
 
       applications.dev.lang.c

@@ -11,13 +11,13 @@
     homeManager = {pkgs, ...}: {
       imports = [inputs.stylix.homeModules.default];
 
-      home.packages = with pkgs; [
-        dejavu_fonts
-        noto-fonts
-        noto-fonts-cjk-sans
-        noto-fonts-cjk-serif
-        noto-fonts-color-emoji
-        nerd-fonts.symbols-only
+      home.packages = [
+        pkgs.dejavu_fonts
+        pkgs.noto-fonts
+        pkgs.noto-fonts-cjk-sans
+        pkgs.noto-fonts-cjk-serif
+        pkgs.noto-fonts-color-emoji
+        pkgs.nerd-fonts.symbols-only
       ];
 
       home.pointerCursor.enable = true;

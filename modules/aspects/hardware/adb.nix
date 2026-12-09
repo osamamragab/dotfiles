@@ -6,9 +6,9 @@
       host,
       ...
     }: {
-      environment.systemPackages = with pkgs; [
-        android-tools
-        android-file-transfer
+      environment.systemPackages = [
+        pkgs.android-tools
+        pkgs.android-file-transfer
       ];
 
       users.groups.adbusers.members = host.users |> lib.mapAttrsToList (_: u: u.userName);

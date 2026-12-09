@@ -1,24 +1,25 @@
 {
   den.aspects.network.utils = {
     nixos = {pkgs, ...}: {
-      environment.systemPackages = with pkgs; [
-        lsof
-        curl
-        wget
-        rsync
-        netcat
-        tcpdump
-        ethtool
-        dnsutils
-        inetutils
-        traceroute
+      environment.systemPackages = [
+        pkgs.lsof
+        pkgs.curl
+        pkgs.wget
+        pkgs.rsync
+        pkgs.netcat
+        pkgs.tcpdump
+        pkgs.ethtool
+        pkgs.dnsutils
+        pkgs.inetutils
+        pkgs.traceroute
+        pkgs.speedtest-cli
       ];
     };
 
     homeManager = {pkgs, ...}: {
       home = {
-        packages = with pkgs; [
-          croc
+        packages = [
+          pkgs.croc
         ];
         shellAliases = {
           rsync = "rsync -vrPlu";

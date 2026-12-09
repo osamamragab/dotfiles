@@ -12,10 +12,10 @@
     in {
       services.printing = {
         enable = true;
-        drivers = with pkgs; [
-          gutenprint
-          hplip
-          splix
+        drivers = [
+          pkgs.gutenprint
+          pkgs.hplip
+          pkgs.splix
         ];
       };
 

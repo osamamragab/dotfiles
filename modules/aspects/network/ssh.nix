@@ -45,12 +45,6 @@
           };
         };
       };
-
-      home.packages = with pkgs; [
-        mitmproxy
-        bettercap
-        speedtest-cli
-      ];
     };
   };
 }

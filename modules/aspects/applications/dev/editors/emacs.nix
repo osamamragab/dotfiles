@@ -22,10 +22,9 @@
           package = pkgs.emacs-unstable-pgtk;
           config = configPath + "/init.el";
           alwaysEnsure = true;
-          extraEmacsPackages = epkgs:
-            with epkgs; [
-              treesit-grammars.with-all-grammars
-            ];
+          extraEmacsPackages = epkgs: [
+            epkgs.treesit-grammars.with-all-grammars
+          ];
         };
       };
 
@@ -47,30 +46,27 @@
       };
 
       home = {
-        packages = lib.optionals cfg.enable (
-          with pkgs; [
-            shellcheck
-            (aspellWithDicts (d: [d.en]))
+        packages = [
+          pkgs.shellcheck
+          (pkgs.aspellWithDicts (d: [d.en]))
 
-            # dirvish previews
-            vips
-            p7zip
-            libtool
-            mediainfo
-            imagemagick
-            poppler-utils
-            epub-thumbnailer
-            ffmpegthumbnailer
-          ]
-        );
-        shellAliases = lib.mkIf scfg.enable (
+          # dirvish previews
+          pkgs.vips
+          pkgs.p7zip
+          pkgs.libtool
+          pkgs.mediainfo
+          pkgs.imagemagick
+          pkgs.poppler-utils
+          pkgs.epub-thumbnailer
+          pkgs.ffmpegthumbnailer
+        ];
+        shellAliases =
           {
             emacs = "emacsclient -cna emacs";
           }
           // lib.optionalAttrs scfg.defaultEditor {
             e = "emacs";
-          }
-        );
+          };
         file.".config/emacs" = lib.mkIf cfg.enable {
           source = configPath;
           recursive = true;

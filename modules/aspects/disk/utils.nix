@@ -1,12 +1,12 @@
 {
   den.aspects.disk.utils = {
     nixos = {pkgs, ...}: {
-      environment.systemPackages = with pkgs; [
-        dysk
-        dust
-        parted
-        fdupes
-        smartmontools
+      environment.systemPackages = [
+        pkgs.dysk
+        pkgs.dust
+        pkgs.parted
+        pkgs.fdupes
+        pkgs.smartmontools
       ];
     };
   };

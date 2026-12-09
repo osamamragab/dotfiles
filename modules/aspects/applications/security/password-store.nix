@@ -25,13 +25,13 @@
       home.file."${cfg.settings.PASSWORD_STORE_EXTENSIONS_DIR}/menu.bash" = lib.mkIf cfg.enable {
         source = lib.getExe (pkgs.writeShellApplication {
           name = "pass-menu";
-          runtimeInputs = with pkgs; [
+          runtimeInputs = [
             cfg.package
-            coreutils
-            findutils
-            gnused
-            wl-clipboard
-            libnotify
+            pkgs.coreutils
+            pkgs.findutils
+            pkgs.gnused
+            pkgs.wl-clipboard
+            pkgs.libnotify
           ];
           runtimeEnv = {inherit (cfg.settings) PASSWORD_STORE_DIR;};
           text = ''

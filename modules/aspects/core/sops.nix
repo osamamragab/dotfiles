@@ -32,9 +32,9 @@
     homeManager = {pkgs, ...}: {
       imports = [inputs.sops-nix.homeManagerModules.sops];
 
-      home.packages = with pkgs; [
-        age
-        sops
+      home.packages = [
+        pkgs.age
+        pkgs.sops
       ];
     };
   };

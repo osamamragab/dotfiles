@@ -171,30 +171,31 @@
         colors.override = colors.override {base04 = colors.base02;};
       };
 
-      home.sessionVariables = lib.mkIf cfg.enable {
-        BROWSER = "firefox";
+      home = {
+        packages = [
+          (pkgs.writeShellApplication {
+            name = "fftabs";
+            runtimeInputs =[
+              cfg.package
+              pkgs.jq
+              pkgs.gnused
+              pkgs.dejsonlz4
+            ];
+            runtimeEnv = {
+              FIREFOX_DIR = "${config.home.homeDirectory}/${cfg.configPath}";
+            };
+            text = ''
+              sed -n "s/Path=\(.*\)/\1/p" "$FIREFOX_DIR/profiles.ini" | while IFS= read -r p; do
+                dejsonlz4 "$FIREFOX_DIR/$p/sessionstore-backups/recovery.jsonlz4" |
+                  jq -r '.windows[].tabs[] | .entries[.index-1] | "\(.title) (\(.url))"'
+              done
+            '';
+          })
+        ];
+        sessionVariables = {
+          BROWSER = "firefox";
+        };
       };
-
-      home.packages = lib.mkIf cfg.enable [
-        (pkgs.writeShellApplication {
-          name = "fftabs";
-          runtimeInputs = with pkgs; [
-            cfg.package
-            jq
-            gnused
-            dejsonlz4
-          ];
-          runtimeEnv = {
-            FIREFOX_DIR = "${config.home.homeDirectory}/${cfg.configPath}";
-          };
-          text = ''
-            sed -n "s/Path=\(.*\)/\1/p" "$FIREFOX_DIR/profiles.ini" | while IFS= read -r p; do
-              dejsonlz4 "$FIREFOX_DIR/$p/sessionstore-backups/recovery.jsonlz4" |
-                jq -r '.windows[].tabs[] | .entries[.index-1] | "\(.title) (\(.url))"'
-            done
-          '';
-        })
-      ];
 
       xdg.mimeApps.defaultApplications = lib.mkIf cfg.enable (
         lib.genAttrs [

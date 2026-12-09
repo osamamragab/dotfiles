@@ -1,26 +1,26 @@
 {
   den.aspects.core.utils = {
     nixos = {pkgs, ...}: {
-      environment.systemPackages = with pkgs; [
-        coreutils
-        findutils
-        git
-        vis
-        file
-        tree
-        which
-        gawk
-        gnused
-        gnutar
-        bc
-        lsof
-        btop
-        iotop
-        iftop
-        psmisc
-        pciutils
-        usbutils
-        lm_sensors
+      environment.systemPackages = [
+        pkgs.coreutils
+        pkgs.findutils
+        pkgs.git
+        pkgs.vis
+        pkgs.file
+        pkgs.tree
+        pkgs.which
+        pkgs.gawk
+        pkgs.gnused
+        pkgs.gnutar
+        pkgs.bc
+        pkgs.lsof
+        pkgs.btop
+        pkgs.iotop
+        pkgs.iftop
+        pkgs.psmisc
+        pkgs.pciutils
+        pkgs.usbutils
+        pkgs.lm_sensors
       ];
     };
 

@@ -1,13 +1,13 @@
 {
   den.aspects.applications.security.utils = {
     nixos = {pkgs, ...}: {
-      environment.systemPackages = with pkgs; [
-        openssl
-        hashcat
-        signify
-        minisign
-        firejail
-        bubblewrap
+      environment.systemPackages = [
+        pkgs.openssl
+        pkgs.hashcat
+        pkgs.signify
+        pkgs.minisign
+        pkgs.firejail
+        pkgs.bubblewrap
       ];
     };
   };
