@@ -16,9 +16,9 @@
     includes = with den.aspects; [
       roles.laptop
       roles.desktop
-      hardware.zram
       hardware.cpu.intel
       hardware.gpu.intel
+      hardware.zram
       disk.btrfs
     ];
 

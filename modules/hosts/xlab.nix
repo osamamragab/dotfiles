@@ -23,10 +23,10 @@
       roles.laptop
       roles.desktop
       roles.workstation
-      hardware.zswap
       hardware.cpu.intel
       hardware.gpu.intel
       hardware.gpu.amd
+      hardware.zswap
       disk.btrfs-luks
     ];
 

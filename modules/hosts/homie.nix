@@ -12,11 +12,11 @@
   den.aspects.homie = {
     includes = with den.aspects; [
       roles.server
-      hardware.zram
-      hardware.audio
-      hardware.bluetooth
       hardware.cpu.intel
       hardware.gpu.intel
+      hardware.bluetooth
+      hardware.audio
+      hardware.zram
       disk.btrfs
       services.tor
       services.immich
