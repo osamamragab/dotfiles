@@ -165,16 +165,6 @@
         };
       };
 
-      home.file."${cfg.dotDir}/completions/_notes" = lib.mkIf cfg.enableCompletion {
-        text = ''
-          #compdef notes
-          _notes() {
-            _files -W "''${NOTESDIR:-$(xdg-user-dir DOCUMENTS)/notes}"
-          }
-          compdef _notes notes
-        '';
-      };
-
       home.sessionVariables._Z_DATA =
         lib.mkIf (lib.any (p: p.src == pkgs.zsh-z) cfg.plugins)
         "${config.xdg.stateHome}/zdata";
