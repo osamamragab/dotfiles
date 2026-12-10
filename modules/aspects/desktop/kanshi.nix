@@ -31,7 +31,6 @@
     };
 
     homeManager = {
-      config,
       host,
       lib,
       ...
@@ -73,8 +72,7 @@
         });
     in {
       services.kanshi = {
-        enable = cfg.outputs != {};
-        systemdTarget = config.wayland.systemd.target;
+        enable = cfg.outputs != {} || cfg.profiles != {};
         settings = outputs ++ profiles;
       };
     };

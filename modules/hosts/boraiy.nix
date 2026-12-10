@@ -14,7 +14,10 @@
       };
       desktop = {
         keyboard.layout = "us,ara";
-        kanshi.outputs."LVDS-1".mode = "1366x768";
+        kanshi = {
+          outputs."LVDS-1".mode = "1366x768";
+          profiles.default."LVDS-1" = "enable";
+        };
       };
     };
   };
