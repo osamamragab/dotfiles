@@ -31,6 +31,7 @@
       applications.media.archives
       applications.media.graphics
       applications.media.libreoffice
+      applications.media.jellyfin-client
 
       applications.browsers.firefox
       applications.browsers.chromium

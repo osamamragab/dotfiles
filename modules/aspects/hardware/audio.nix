@@ -30,15 +30,13 @@
       lib,
       host,
       ...
-    }: let
-      hasDesktop = host.hasAspect den.aspects.roles.desktop;
-    in {
+    }: {
       home.packages =
         [
           pkgs.wiremix
           pkgs.playerctl
         ]
-        ++ lib.optional hasDesktop pkgs.helvum;
+        ++ lib.optional (host.hasAspect den.aspects.roles.desktop) pkgs.helvum;
 
       services.pipewire = {
         enable = true;
