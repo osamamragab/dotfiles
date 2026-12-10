@@ -112,8 +112,7 @@
             };
           };
         }
-        else if cfg.firmware == "bios"
-        then {
+        else {
           bios = {
             label = "bios";
             size = "1M";
@@ -128,8 +127,7 @@
               mountpoint = "/boot";
             };
           };
-        }
-        else throw "unknown firmware: ${cfg.firmware}";
+        };
 
       bootDiskConfig = disk: {
         type = "disk";
@@ -189,6 +187,10 @@
         {
           assertion = lib.all (disk: !disk.boot || disk.mountpoint == null) disks;
           message = "disk.btrfs: the boot disk mounts its own subvolumes and takes no mountpoint";
+        }
+        {
+          assertion = lib.all (disk: disk.boot || disk.swapSize == null) disks;
+          message = "disk.btrfs: swapSize only applies to the boot disk";
         }
       ];
 
