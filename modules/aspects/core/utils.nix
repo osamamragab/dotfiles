@@ -5,7 +5,7 @@
         pkgs.coreutils
         pkgs.findutils
         pkgs.git
-        pkgs.vis
+        pkgs.nvi
         pkgs.file
         pkgs.tree
         pkgs.which
