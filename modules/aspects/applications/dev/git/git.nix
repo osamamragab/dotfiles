@@ -10,6 +10,10 @@
         config.accounts.email.accounts
         |> lib.attrValues
         |> lib.findFirst (acc: acc.primary == true) null;
+      signingKey =
+        if primaryAccount == null
+        then null
+        else primaryAccount.gpg.key;
       sshSignKeyScript = pkgs.writeShellScript "ssh-signkey" ''
         # A workaround to stop git from being annoying when using ssh signing keys.
         # By default, git uses ssh-keygen to sign commits. ssh-keygen does not honor
@@ -45,35 +49,29 @@
           "*.egg-info"
         ];
         settings = {
-          init = {
-            defaultBranch = "main";
-          };
-          core = {
-            editor = lib.toString config.home.sessionVariables.EDITOR;
-            pager = lib.getExe config.programs.delta.package;
-          };
-          user = lib.mkIf (primaryAccount != null) {
-            name = primaryAccount.realName;
-            email = primaryAccount.address;
-            signingKey = primaryAccount.gpg.key;
-          };
+          init.defaultBranch = "main";
+          core.editor = lib.toString config.home.sessionVariables.EDITOR;
+          user = lib.mkIf (primaryAccount != null) (
+            {
+              name = primaryAccount.realName;
+              email = primaryAccount.address;
+            }
+            // lib.optionalAttrs (signingKey != null) {inherit signingKey;}
+          );
           gpg = {
             format = "openpgp";
             openpgp.program = lib.getExe config.programs.gpg.package;
             x509.program = lib.getExe' config.programs.gpg.package "gpgsm";
             ssh.program = lib.toString sshSignKeyScript;
           };
-          commit = {
-            gpgSign = true;
-          };
-          push = {
-            default = "simple";
-            autoSetupRemote = true;
-            gpgSign = "if-asked";
-          };
-          tag = {
-            gpgSign = true;
-          };
+          commit = lib.mkIf (signingKey != null) {gpgSign = true;};
+          push =
+            {
+              default = "simple";
+              autoSetupRemote = true;
+            }
+            // lib.optionalAttrs (signingKey != null) {gpgSign = "if-asked";};
+          tag = lib.mkIf (signingKey != null) {gpgSign = true;};
           pull = {
             rebase = true;
           };
