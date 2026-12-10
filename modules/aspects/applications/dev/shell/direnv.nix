@@ -4,9 +4,9 @@
       programs.direnv = {
         enable = true;
         silent = false;
-        enableGitIntegration = config.programs.git.enable;
-        nix-direnv.enable = config.programs.direnv.enable;
+        nix-direnv.enable = true;
         mise.enable = config.programs.mise.enable;
+        enableGitIntegration = config.programs.git.enable;
       };
     };
   };

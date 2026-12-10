@@ -4,9 +4,7 @@
       pkgs,
       config,
       ...
-    }: let
-      cfg = config.programs.yt-dlp;
-    in {
+    }: {
       programs.yt-dlp = {
         enable = true;
         settings = {
@@ -26,7 +24,7 @@
         (pkgs.writeShellApplication {
           name = "dl";
           runtimeInputs = [
-            cfg.package
+            config.programs.yt-dlp.package
             pkgs.coreutils
           ];
           text = ''

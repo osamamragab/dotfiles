@@ -7,7 +7,6 @@
       ...
     }: let
       inherit (config.stylix) fonts;
-      cfg = config.programs.imv;
       notifyBin = lib.getExe pkgs.libnotify;
       # using scripts because imv cannot parse long lines (sigh).
       wallpaperScript = pkgs.writeShellScript "imv-wallpaper" ''
@@ -43,7 +42,7 @@
           exit 1
         rm "$imv_current_file"
         ${notifyBin} -a imv "$imv_current_file deleted"
-        ${lib.getExe' cfg.package "imv-msg"} "$imv_pid" close
+        ${lib.getExe' config.programs.imv.package "imv-msg"} "$imv_pid" close
       '';
     in {
       programs.imv = {

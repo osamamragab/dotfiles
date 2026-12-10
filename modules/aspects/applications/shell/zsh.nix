@@ -22,9 +22,7 @@
       lib,
       config,
       ...
-    }: let
-      cfg = config.programs.zsh;
-    in {
+    }: {
       programs.zsh = {
         enable = true;
         dotDir =
@@ -43,9 +41,9 @@
             "completion"
           ];
         };
-        history = {
+        history = rec {
           size = 32 * 1024;
-          save = cfg.history.size;
+          save = size;
           path = "${config.xdg.stateHome}/history";
           share = false;
           append = true;
@@ -82,7 +80,7 @@
             file = "share/zsh-z/zsh-z.plugin.zsh";
           }
         ];
-        completionInit = lib.mkIf cfg.enableCompletion ''
+        completionInit = ''
           fpath+=("$ZDOTDIR/completions")
           _comp_options+=(globdots)
           autoload -Uz compinit
@@ -157,7 +155,7 @@
         ];
       };
 
-      xdg.configFile."fsh/overlay.ini" = lib.mkIf cfg.fastSyntaxHighlighting.enable {
+      xdg.configFile."fsh/overlay.ini" = {
         source = (pkgs.formats.ini {}).generate "overlay.ini" {
           base = {
             comment = 8;
@@ -165,9 +163,7 @@
         };
       };
 
-      home.sessionVariables._Z_DATA =
-        lib.mkIf (lib.any (p: p.src == pkgs.zsh-z) cfg.plugins)
-        "${config.xdg.stateHome}/zdata";
+      home.sessionVariables._Z_DATA = "${config.xdg.stateHome}/zdata";
     };
   };
 }

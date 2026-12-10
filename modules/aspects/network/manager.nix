@@ -2,17 +2,13 @@
   den.aspects.network.manager = {
     nixos = {
       lib,
-      config,
       host,
       ...
     }: {
       networking.networkmanager = {
         enable = true;
         dhcp = "internal";
-        dns =
-          if config.services.resolved.enable
-          then "systemd-resolved"
-          else "default";
+        dns = "systemd-resolved";
         settings = {
           connectivity.enabled = false;
         };

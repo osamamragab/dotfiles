@@ -5,9 +5,7 @@
       lib,
       config,
       ...
-    }: let
-      cfg = config.programs.neovim;
-    in {
+    }: {
       programs.neovim = {
         enable = true;
         defaultEditor = lib.mkDefault false;
@@ -29,7 +27,7 @@
           source = ./neovim;
           recursive = true;
         };
-        mimeApps.defaultApplications = lib.mkIf cfg.defaultEditor (
+        mimeApps.defaultApplications = lib.mkIf config.programs.neovim.defaultEditor (
           lib.genAttrs [
             "text/plain"
             "text/x-c"

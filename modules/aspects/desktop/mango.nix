@@ -442,15 +442,22 @@
         };
       };
 
+      services.gpg-agent.pinentry = {
+        package = pkgs.pinentry-gnome3;
+        program = "pinentry-gnome3";
+      };
+
+      services.gnome-keyring = {
+        enable = true;
+        components = [];
+      };
+
       xdg.portal = {
         enable = true;
         config = {
           common = {
             default = ["gtk"];
-            "org.freedesktop.impl.portal.Secret" =
-              if config.services.gnome-keyring.enable
-              then "gnome-keyring"
-              else "none";
+            "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
             "org.freedesktop.impl.portal.Inhibit" = "none";
           };
           mango = {
@@ -465,27 +472,14 @@
       };
 
       # TODO: select window
-      xdg.configFile."xdg-desktop-portal-wlr/config" = let
-        iniFormat = pkgs.formats.ini {};
-      in
-        lib.mkIf config.xdg.portal.enable {
-          source = iniFormat.generate "xdg-desktop-portal-wlr-config.ini" {
-            screencast = {
-              max_fps = 60;
-              chooser_type = "simple";
-              chooser_cmd = "${lib.getExe pkgs.slurp} -or -f 'Monitor: %o'";
-            };
+      xdg.configFile."xdg-desktop-portal-wlr/config" = {
+        source = (pkgs.formats.ini {}).generate "xdg-desktop-portal-wlr-config.ini" {
+          screencast = {
+            max_fps = 60;
+            chooser_type = "simple";
+            chooser_cmd = "${lib.getExe pkgs.slurp} -or -f 'Monitor: %o'";
           };
         };
-
-      services.gpg-agent.pinentry = {
-        package = pkgs.pinentry-gnome3;
-        program = "pinentry-gnome3";
-      };
-
-      services.gnome-keyring = {
-        enable = true;
-        components = [];
       };
     };
   };

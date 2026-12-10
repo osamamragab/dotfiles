@@ -2,7 +2,6 @@
   den.aspects.virtualization.docker = {
     nixos = {
       pkgs,
-      lib,
       config,
       ...
     }: {
