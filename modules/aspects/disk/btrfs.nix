@@ -90,7 +90,9 @@
                 mountpoint = disk.mountpoint;
                 mountOptions = disk.mountOptions;
               }
-              // lib.optionalAttrs (disk.postMountHook != null) {postMountHook = disk.postMountHook;});
+              // lib.optionalAttrs (disk.postMountHook != null) {
+                postMountHook = disk.postMountHook;
+              });
           };
         };
       };
@@ -218,11 +220,15 @@
         (dataDisks
           |> lib.map (disk: lib.nameValuePair disk.name (dataDisk disk))
           |> lib.listToAttrs)
-        // lib.optionalAttrs (bootDisk != null) {${bootDisk.name} = bootDiskConfig bootDisk;};
+        // lib.optionalAttrs (bootDisk != null) {
+          ${bootDisk.name} = bootDiskConfig bootDisk;
+        };
 
       fileSystems = lib.mkIf (bootDisk != null) (
         {"/var/log".neededForBoot = true;}
-        // lib.optionalAttrs (bootDisk.swapSize != null) {"/var/swap".neededForBoot = true;}
+        // lib.optionalAttrs (bootDisk.swapSize != null) {
+          "/var/swap".neededForBoot = true;
+        }
       );
 
       services.btrfs.autoScrub = {

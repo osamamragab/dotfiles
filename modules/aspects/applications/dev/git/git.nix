@@ -6,7 +6,6 @@
       config,
       ...
     }: let
-      cfg = config.programs.git;
       primaryAccount =
         config.accounts.email.accounts
         |> lib.attrValues
@@ -108,7 +107,7 @@
         };
       };
 
-      home.shellAliases = lib.mkIf cfg.enable {
+      home.shellAliases = {
         g = "git";
         gst = "git status -sb";
         gph = "git push";
@@ -116,12 +115,12 @@
         gdf = "git diff";
       };
 
-      home.packages = lib.mkIf cfg.enable [
+      home.packages = [
         pkgs.git-bug
         (pkgs.writeShellApplication {
           name = "gac";
           runtimeInputs = [
-            cfg.package
+            config.programs.git.package
             pkgs.coreutils
           ];
           text = ''

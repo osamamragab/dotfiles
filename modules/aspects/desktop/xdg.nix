@@ -1,10 +1,6 @@
 {
   den.aspects.desktop.xdg = {
-    homeManager = {
-      lib,
-      config,
-      ...
-    }: let
+    homeManager = {config, ...}: let
       homeDir = config.home.homeDirectory;
     in {
       xdg = {
@@ -35,7 +31,7 @@
 
       home = {
         preferXdgDirectories = config.xdg.enable;
-        shellAliases = lib.mkIf config.xdg.enable {
+        shellAliases = {
           open = "xdg-open";
         };
       };

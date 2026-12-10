@@ -2,12 +2,9 @@
   den.aspects.applications.dev.shell.tmux = {
     homeManager = {
       pkgs,
-      lib,
       config,
       ...
-    }: let
-      cfg = config.programs.tmux;
-    in {
+    }: {
       programs.tmux = {
         enable = true;
         aggressiveResize = false;
@@ -41,11 +38,11 @@
         '';
       };
 
-      home.packages = lib.mkIf cfg.enable [
+      home.packages = [
         (pkgs.writeShellApplication {
           name = "tmuxx";
           runtimeInputs = [
-            cfg.package
+            config.programs.tmux.package
             pkgs.coreutils
             pkgs.findutils
             pkgs.fzf

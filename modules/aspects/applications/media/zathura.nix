@@ -1,12 +1,6 @@
 {
   den.aspects.applications.media.zathura = {
-    homeManager = {
-      lib,
-      config,
-      ...
-    }: let
-      cfg = config.programs.zathura;
-    in {
+    homeManager = {lib, ...}: {
       programs.zathura = {
         enable = true;
         options = {
@@ -38,15 +32,13 @@
         };
       };
 
-      xdg.mimeApps.defaultApplications = lib.mkIf cfg.enable (
-        lib.genAttrs [
-          "image/vnd.djvu"
-          "application/pdf"
-          "application/epub+zip"
-          "application/postscript"
-          "application/x-mobipocket-ebook"
-        ] (_: ["org.pwmt.zathura.desktop"])
-      );
+      xdg.mimeApps.defaultApplications = lib.genAttrs [
+        "image/vnd.djvu"
+        "application/pdf"
+        "application/epub+zip"
+        "application/postscript"
+        "application/x-mobipocket-ebook"
+      ] (_: ["org.pwmt.zathura.desktop"]);
     };
   };
 }

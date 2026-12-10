@@ -61,19 +61,15 @@
           pkgs.ffmpegthumbnailer
         ];
         shellAliases =
-          {
-            emacs = "emacsclient -cna emacs";
-          }
-          // lib.optionalAttrs scfg.defaultEditor {
-            e = "emacs";
-          };
-        file.".config/emacs" = lib.mkIf cfg.enable {
+          {emacs = "emacsclient -cna emacs";}
+          // lib.optionalAttrs scfg.defaultEditor {e = "emacs";};
+        file.".config/emacs" = {
           source = configPath;
           recursive = true;
         };
       };
 
-      xdg.mimeApps.defaultApplications = lib.mkIf (cfg.enable && scfg.defaultEditor) (
+      xdg.mimeApps.defaultApplications = lib.mkIf scfg.defaultEditor (
         lib.genAttrs [
           "text/plain"
           "text/x-c"

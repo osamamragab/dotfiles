@@ -8,7 +8,6 @@
     }: let
       name = "Osama Ragab";
       gpgKey = "4F5D73863FBDBED9";
-      aerc = config.programs.aerc;
       email = config.accounts.email;
       iniFormat = pkgs.formats.iniWithGlobalSection {};
       passBin = lib.getExe config.programs.password-store.package;
@@ -360,7 +359,7 @@
         };
       };
 
-      xdg.configFile."aerc/folder-map.conf" = lib.mkIf aerc.enable {
+      xdg.configFile."aerc/folder-map.conf" = {
         source = iniFormat.generate "aerc-folder-map.conf" {
           globalSection = {
             All = "not tag:archived and not tag:deleted and not tag:spam";
@@ -373,7 +372,7 @@
         };
       };
 
-      xdg.configFile."aerc/folder-map-gmail.conf" = lib.mkIf aerc.enable {
+      xdg.configFile."aerc/folder-map-gmail.conf" = {
         source = iniFormat.generate "aerc-folder-map-gmail.conf" {
           globalSection = {
             Inbox = "INBOX";
@@ -388,9 +387,7 @@
 
       programs.mbsync.enable = true;
 
-      xdg.mimeApps.defaultApplications = lib.mkIf aerc.enable (
-        lib.genAttrs ["x-scheme-handler/mailto"] (_: ["aerc.desktop"])
-      );
+      xdg.mimeApps.defaultApplications = lib.genAttrs ["x-scheme-handler/mailto"] (_: ["aerc.desktop"]);
     };
   };
 }

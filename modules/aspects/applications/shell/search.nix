@@ -1,10 +1,6 @@
 {
   den.aspects.applications.shell.search = {
-    homeManager = {
-      lib,
-      config,
-      ...
-    }: {
+    homeManager = {config, ...}: {
       programs = {
         fd = {
           enable = true;
@@ -30,7 +26,7 @@
         };
         fzf = {
           enable = true;
-          defaultCommand = lib.mkIf config.programs.fd.enable "fd --type f --type symlink --hidden --strip-cwd-prefix";
+          defaultCommand = "fd --type f --type symlink --hidden --strip-cwd-prefix";
           defaultOptions = [
             "--tiebreak=begin"
             "--layout reverse"
@@ -41,7 +37,7 @@
             "--bind=ctrl-y:accept"
           ];
           fileWidget.command = config.programs.fzf.defaultCommand;
-          changeDirWidget.command = lib.mkIf config.programs.fd.enable "fd --type d --hidden --strip-cwd-prefix";
+          changeDirWidget.command = "fd --type d --hidden --strip-cwd-prefix";
           historyWidget.options = [
             "--sort"
             "--exact"

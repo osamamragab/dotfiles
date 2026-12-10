@@ -5,9 +5,7 @@
       lib,
       config,
       ...
-    }: let
-      cfg = config.programs.mpv;
-    in {
+    }: {
       programs.mpv = {
         enable = true;
         config = {
@@ -34,10 +32,10 @@
         ];
       };
 
-      home.packages = lib.mkIf cfg.enable [
+      home.packages = [
         (pkgs.writeShellApplication {
           name = "webcam";
-          runtimeInputs = [cfg.package];
+          runtimeInputs = [config.programs.mpv.package];
           text = ''
             exec mpv \
               --untimed \
@@ -50,21 +48,19 @@
         })
       ];
 
-      xdg.mimeApps.defaultApplications = lib.mkIf cfg.enable (
-        lib.genAttrs [
-          "video/mp4"
-          "video/mpeg"
-          "video/x-matroska"
-          "video/webm"
-          "video/quicktime"
-          "audio/ogg"
-          "audio/flac"
-          "audio/mpeg"
-          "audio/x-m4a"
-          "audio/x-wav"
-          "application/octet-stream"
-        ] (_: ["mpv.desktop"])
-      );
+      xdg.mimeApps.defaultApplications = lib.genAttrs [
+        "video/mp4"
+        "video/mpeg"
+        "video/x-matroska"
+        "video/webm"
+        "video/quicktime"
+        "audio/ogg"
+        "audio/flac"
+        "audio/mpeg"
+        "audio/x-m4a"
+        "audio/x-wav"
+        "application/octet-stream"
+      ] (_: ["mpv.desktop"]);
     };
   };
 }

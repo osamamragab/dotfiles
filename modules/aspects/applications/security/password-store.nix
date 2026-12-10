@@ -22,7 +22,7 @@
         };
       };
 
-      home.file."${cfg.settings.PASSWORD_STORE_EXTENSIONS_DIR}/menu.bash" = lib.mkIf cfg.enable {
+      home.file."${cfg.settings.PASSWORD_STORE_EXTENSIONS_DIR}/menu.bash" = {
         source = lib.getExe (pkgs.writeShellApplication {
           name = "pass-menu";
           runtimeInputs = [

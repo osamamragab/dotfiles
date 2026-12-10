@@ -2,7 +2,7 @@
   flake-file.inputs.mangowm.url = "github:mangowm/mango";
 
   den.aspects.desktop.mango = {
-    nixos = {lib, ...}: {
+    nixos = {
       programs.mango.enable = true;
       programs.dconf.enable = true;
       services.gnome.gnome-keyring.enable = true;
@@ -18,8 +18,8 @@
       ...
     }: let
       inherit (config.lib.stylix) colors;
-      cfg = config.wayland.windowManager.mango;
       hexColor = c: "0x${c}${lib.optionalString (lib.stringLength c == 6) "ff"}";
+      mmsgBin = lib.getExe' config.wayland.windowManager.mango.package "mmsg";
       noctaliaBin = lib.getExe config.programs.noctalia.package;
       terminalBin =
         if config.home.sessionVariables ? TERMINAL
@@ -29,7 +29,7 @@
         else throw "No terminal emulator found";
       zoomerScript = pkgs.writeShellScript "zoomer-script" ''
         set -eu
-        mon="$(${lib.getExe' cfg.package "mmsg"} get last_open_surface | ${lib.getExe pkgs.jq} -r ".monitor")"
+        mon="$(${mmsgBin} get last_open_surface | ${lib.getExe pkgs.jq} -r ".monitor")"
         ${lib.getExe pkgs.woomer} --monitor "$mon"
       '';
     in {
@@ -453,7 +453,7 @@
               else "none";
             "org.freedesktop.impl.portal.Inhibit" = "none";
           };
-          mango = lib.mkIf cfg.enable {
+          mango = {
             "org.freedesktop.impl.portal.ScreenCast" = "wlr";
             "org.freedesktop.impl.portal.Screenshot" = "wlr";
           };

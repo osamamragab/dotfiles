@@ -46,7 +46,7 @@
         };
       };
 
-      home.sessionVariables = lib.mkIf cfg.enable {
+      home.sessionVariables = {
         TERMINAL = let
           exe = lib.getExe' cfg.package;
         in
@@ -55,11 +55,10 @@
           else exe "foot";
       };
 
-      xdg.terminal-exec.settings.default = lib.mkIf cfg.enable (
+      xdg.terminal-exec.settings.default =
         if cfg.server.enable
         then ["footclient.desktop" "foot.desktop"]
-        else ["foot.desktop"]
-      );
+        else ["foot.desktop"];
     };
   };
 }

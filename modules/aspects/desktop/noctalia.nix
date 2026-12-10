@@ -38,10 +38,14 @@
       imports = [inputs.noctalia-greeter.nixosModules.default];
 
       services.displayManager.noctalia-greeter = {
-        enable = cfg.enable;
+        enable = true;
         greeter-args = "";
         settings = {
-          cursor = hm.stylix.cursor;
+          cursor = lib.mkIf (hm.stylix.cursor != null) {
+            path = lib.toString hm.stylix.cursor.package;
+            size = hm.stylix.cursor.size;
+            theme = hm.stylix.cursor.name;
+          };
           keyboard =
             host.settings.desktop.keyboard
             |> lib.filterAttrs (_: v: v != "");
@@ -50,7 +54,9 @@
         };
       };
 
-      programs.gpu-screen-recorder.enable = cfg.enable && (lib.elem "noctalia/screen_recorder" cfg.settings.plugins.enabled);
+      programs.gpu-screen-recorder.enable =
+        cfg.settings.plugins.enabled
+        |> lib.elem "noctalia/screen_recorder";
     };
 
     homeManager = {
@@ -264,17 +270,15 @@
                   command = "${bukuBin} --nostdin -p -f 4 | sed 's/\t/ /g'";
                   exec = "echo '{selection}' | cut -d ' ' -f 1 | xargs -r buku --nostdin -o";
                 };
-                power-profiles =
-                  lib.mkIf (config.submoduleSupport.enable && (osConfig.services.power-profiles-daemon.enable or false))
-                  {
-                    label = "Power Profiles";
-                    glyph = "bolt";
-                    prefix = "power";
-                    global = false;
-                    freeform = false;
-                    command = "${ppcBin} list | sed -n 's/^\\(\\s\\|\\*\\)\\s\\(.*\\):$/\\2/p'";
-                    exec = "${ppcBin} set '{selection}'";
-                  };
+                power-profiles = lib.mkIf (osConfig.services.power-profiles-daemon.enable or false) {
+                  label = "Power Profiles";
+                  glyph = "bolt";
+                  prefix = "power";
+                  global = false;
+                  freeform = false;
+                  command = "${ppcBin} list | sed -n 's/^\\(\\s\\|\\*\\)\\s\\(.*\\):$/\\2/p'";
+                  exec = "${ppcBin} set '{selection}'";
+                };
                 display-profiles = lib.mkIf config.services.kanshi.enable {
                   label = "Display Profiles";
                   glyph = "device-desktop";
@@ -460,10 +464,10 @@
               visible = true;
             };
             widget =
-              lib.foldl' (
+              kanshiOutputs
+              |> lib.foldl' (
                 acc: output: acc // (mkWidgetsForOutput output)
-              ) {}
-              kanshiOutputs;
+              ) {};
           };
         };
       };

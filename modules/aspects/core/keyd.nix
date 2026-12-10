@@ -7,11 +7,9 @@
       host,
       ...
     }: let
-      cfg = config.services.keyd;
       userNames = host.users |> lib.mapAttrsToList (_: u: u.userName);
-      iniFormat = pkgs.formats.ini {};
       mkSettings = settings:
-        settings |> lib.recursiveUpdate (cfg.keyboards.default.settings or {});
+        settings |> lib.recursiveUpdate (config.services.keyd.keyboards.default.settings or {});
     in {
       services.keyd = {
         enable = true;
@@ -35,13 +33,13 @@
         };
       };
 
-      systemd.services.keyd.serviceConfig.CapabilityBoundingSet = lib.optional cfg.enable "CAP_SETGID";
+      systemd.services.keyd.serviceConfig.CapabilityBoundingSet = "CAP_SETGID";
 
-      users.groups.keyd.members = lib.optionals cfg.enable userNames;
-      users.groups.input.members = lib.optionals cfg.enable userNames;
+      users.groups.keyd.members = userNames;
+      users.groups.input.members = userNames;
 
-      environment.etc."libinput/local-overrides.quirks" = lib.mkIf cfg.enable {
-        source = iniFormat.generate "libinput-local-overrides.quirks" {
+      environment.etc."libinput/local-overrides.quirks" = {
+        source = (pkgs.formats.ini {}).generate "libinput-local-overrides.quirks" {
           "Serial Keyboards" = {
             MatchUdevType = "keyboard";
             MatchName = "keyd virtual keyboard";
@@ -54,27 +52,23 @@
     homeManager = {
       pkgs,
       lib,
-      osConfig ? null,
       ...
-    }: let
-      cfg = osConfig.services.keyd or {enable = false;};
-      iniFormat = pkgs.formats.ini {};
-    in {
-      home.packages = lib.optional cfg.enable pkgs.keyd;
+    }: {
+      home.packages = [
+        pkgs.keyd
+      ];
 
-      xdg.configFile."keyd/app.conf".source = lib.mkIf cfg.enable (
-        iniFormat.generate "app.conf" (
-          lib.genAttrs [
-            "firefox"
-            "org-mozilla-firefox"
-            "chromium"
-            "org-chromium-chromium"
-          ]
-          (_: {
-            "control.y" = "C-c";
-            "control.p" = "C-v";
-          })
-        )
+      xdg.configFile."keyd/app.conf".source = (pkgs.formats.ini {}).generate "app.conf" (
+        lib.genAttrs [
+          "firefox"
+          "org-mozilla-firefox"
+          "chromium"
+          "org-chromium-chromium"
+        ]
+        (_: {
+          "control.y" = "C-c";
+          "control.p" = "C-v";
+        })
       );
     };
   };

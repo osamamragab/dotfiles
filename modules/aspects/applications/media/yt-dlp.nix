@@ -2,7 +2,6 @@
   den.aspects.applications.media.yt-dlp = {
     homeManager = {
       pkgs,
-      lib,
       config,
       ...
     }: let
@@ -23,7 +22,7 @@
         };
       };
 
-      home.packages = lib.mkIf cfg.enable [
+      home.packages = [
         (pkgs.writeShellApplication {
           name = "dl";
           runtimeInputs = [

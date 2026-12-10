@@ -111,14 +111,12 @@
         };
       };
 
-      xdg.mimeApps.defaultApplications = lib.mkIf cfg.enable (
-        lib.genAttrs [
-          "image/png"
-          "image/jpeg"
-          "image/webp"
-          "image/gif"
-        ] (_: ["imv.desktop"])
-      );
+      xdg.mimeApps.defaultApplications = lib.genAttrs [
+        "image/png"
+        "image/jpeg"
+        "image/webp"
+        "image/gif"
+      ] (_: ["imv.desktop"]);
     };
   };
 }

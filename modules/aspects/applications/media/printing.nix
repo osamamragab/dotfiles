@@ -3,11 +3,9 @@
     nixos = {
       pkgs,
       lib,
-      config,
       host,
       ...
     }: let
-      cfg = config.services.printing;
       userNames = host.users |> lib.mapAttrsToList (_: u: u.userName);
     in {
       services.printing = {
@@ -19,8 +17,8 @@
         ];
       };
 
-      users.groups.lp.members = lib.optionals cfg.enable userNames;
-      users.groups.lpadmin.members = lib.optionals cfg.enable userNames;
+      users.groups.lp.members = userNames;
+      users.groups.lpadmin.members = userNames;
     };
   };
 }

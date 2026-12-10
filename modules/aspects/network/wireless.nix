@@ -1,10 +1,6 @@
 {
   den.aspects.network.wireless = {
-    nixos = {
-      lib,
-      config,
-      ...
-    }: {
+    nixos = {config, ...}: {
       boot.extraModprobeConfig = ''
         options iwlwifi power_save=1
         options iwlwifi power_level=1
@@ -16,9 +12,9 @@
           backend = "wpa_supplicant";
           powersave = true;
         };
-        wireless = lib.mkIf (!config.networking.networkmanager.enable) {
+        wireless = {
           enable = true;
-          userControlled = true;
+          userControlled = !config.networking.networkmanager.enable;
           enableHardening = true;
           scanOnLowSignal = true;
         };
@@ -28,11 +24,14 @@
     homeManager = {
       pkgs,
       lib,
-      osConfig ? null,
+      osConfig,
       ...
     }: {
       home.packages =
-        lib.optional (osConfig.networking.wireless.enable or false) pkgs.impala;
+        lib.optional
+        (osConfig.networking.wireless.enable
+          && !osConfig.networking.networkmanager.enable)
+        pkgs.impala;
     };
   };
 }

@@ -165,7 +165,7 @@
           ) {};
       };
 
-      stylix.targets.firefox = lib.mkIf cfg.enable {
+      stylix.targets.firefox = {
         profileNames = profiles |> lib.map (p: p.name);
         colorTheme.enable = true;
         colors.override = colors.override {base04 = colors.base02;};
@@ -175,7 +175,7 @@
         packages = [
           (pkgs.writeShellApplication {
             name = "fftabs";
-            runtimeInputs =[
+            runtimeInputs = [
               cfg.package
               pkgs.jq
               pkgs.gnused
@@ -197,13 +197,11 @@
         };
       };
 
-      xdg.mimeApps.defaultApplications = lib.mkIf cfg.enable (
-        lib.genAttrs [
-          "x-scheme-handler/http"
-          "x-scheme-handler/https"
-          "text/html"
-        ] (_: ["firefox.desktop"])
-      );
+      xdg.mimeApps.defaultApplications = lib.genAttrs [
+        "x-scheme-handler/http"
+        "x-scheme-handler/https"
+        "text/html"
+      ] (_: ["firefox.desktop"]);
     };
   };
 }
