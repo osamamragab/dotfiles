@@ -7,13 +7,11 @@
       lib,
       host,
       ...
-    }: let
-      secretsDir = ../../../secrets;
-    in {
+    }: {
       imports = [inputs.sops-nix.nixosModules.sops];
 
       sops = {
-        defaultSopsFile = "${secretsDir}/${host.name}.yaml";
+        defaultSopsFile = ../../../secrets/hosts + "/${host.name}.yaml";
         secrets =
           host.users
           |> lib.mapAttrs' (_: u:

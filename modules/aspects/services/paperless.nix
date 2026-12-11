@@ -1,16 +1,34 @@
 {
   den.aspects.services.paperless = {
-    nixos = {config, ...}: {
-      sops.secrets.services_paperless_admin_password = {
-        key = "services/paperless/admin_password";
+    nixos = {config, ...}: let
+      mkPaperlessSecret = key: {
+        inherit key;
+        sopsFile = ../../../secrets/services/paperless.yaml;
         mode = "0400";
         owner = config.users.users.paperless.name;
         group = config.users.users.paperless.group;
       };
+    in {
+      sops.secrets = {
+        paperless_admin_user = mkPaperlessSecret "admin_user";
+        paperless_admin_mail = mkPaperlessSecret "admin_mail";
+        paperless_admin_password = mkPaperlessSecret "admin_password";
+      };
+
+      sops.templates."paperless-admin-env" = {
+        content = ''
+          PAPERLESS_ADMIN_USER=${config.sops.placeholder.paperless_admin_user}
+          PAPERLESS_ADMIN_MAIL=${config.sops.placeholder.paperless_admin_mail}
+        '';
+        owner = config.users.users.paperless.name;
+        group = config.users.users.paperless.group;
+        mode = "0400";
+      };
 
       services.paperless = {
         enable = true;
-        passwordFile = config.sops.secrets.services_paperless_admin_password.path;
+        passwordFile = config.sops.secrets.paperless_admin_password.path;
+        environmentFile = config.sops.templates."paperless-admin-env".path;
         dataDir = "/srv/paperless";
         mediaDir = "/srv/paperless/media";
         consumptionDir = "/srv/paperless/consume";

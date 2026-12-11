@@ -33,23 +33,18 @@
     ];
 
     nixos = {
-      pkgs,
-      config,
-      ...
-    }: {
       services.openssh.openFirewall = true;
-      boot.initrd.availableKernelModules = [
-        "xhci_pci"
-        "ehci_pci"
-        "ahci"
-        "usb_storage"
-        "sd_mod"
-        "rtsx_usb_sdmmc"
-      ];
-    };
-
-    homeManager = {
-      programs.noctalia.settings.idle.behavior.suspend.enabled = false;
+      boot = {
+        kernelParams = ["mitigations=off"];
+        initrd.availableKernelModules = [
+          "xhci_pci"
+          "ehci_pci"
+          "ahci"
+          "usb_storage"
+          "sd_mod"
+          "rtsx_usb_sdmmc"
+        ];
+      };
     };
   };
 }

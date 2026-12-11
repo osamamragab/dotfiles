@@ -6,8 +6,9 @@
       config,
       ...
     }: {
-      sops.secrets.services_tor_bridges = {
-        key = "services/tor/bridges";
+      sops.secrets.tor_config = {
+        sopsFile = ../../../secrets/services/tor.yaml;
+        key = "config";
         mode = "0400";
         owner = config.users.users.tor.name;
         group = config.users.users.tor.group;
@@ -28,8 +29,8 @@
           };
         };
         settings = {
+          "%include" = [config.sops.secrets.tor_config.path];
           ClientTransportPlugin = "obfs4 exec ${lib.getExe' pkgs.obfs4 "lyrebird"}";
-          "%include" = [config.sops.secrets.services_tor_bridges.path];
         };
       };
 
