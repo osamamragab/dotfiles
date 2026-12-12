@@ -29,7 +29,7 @@
 
       services.paperless = {
         enable = true;
-        address = "0.0.0.0";
+        address = "127.0.0.1";
         port = 28981;
         passwordFile = config.sops.secrets.paperless_admin_password.path;
         environmentFile = config.sops.templates.paperless_env.path;

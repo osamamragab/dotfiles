@@ -1,11 +1,11 @@
 {
   den.aspects.network.avahi = {
-    nixos = {lib, ...}: {
+    nixos = {
       services.avahi = {
         enable = true;
         nssmdns4 = true;
         nssmdns6 = true;
-        openFirewall = lib.mkDefault true;
+        openFirewall = true;
         settings = {
           publish = {
             publish-hinfo = true;
