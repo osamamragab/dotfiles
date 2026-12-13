@@ -10,28 +10,7 @@
     }: let
       inherit (config.lib.stylix) colors;
       cfg = config.programs.firefox;
-      addonPackages = with pkgs.nur.repos.rycee.firefox-addons; [
-        multi-account-containers
-        foxyproxy-standard
-        noscript
-        ublock-origin
-        privacy-badger
-        private-relay
-        sponsorblock
-        dearrow
-        chrome-mask
-        clearurls
-        decentraleyes
-        istilldontcareaboutcookies
-        darkreader
-        vimium-c
-        wayback-machine
-        search-by-image
-        youtube-nonstop
-        cookie-editor
-        header-editor
-        visbug
-      ];
+      addons = pkgs.nur.repos.rycee.firefox-addons;
       profiles = [
         {
           id = 0;
@@ -73,7 +52,29 @@
         };
         extensions = {
           force = true;
-          packages = addonPackages;
+          packages = [
+            addons.multi-account-containers
+            addons.private-relay
+            addons.foxyproxy-standard
+            addons.noscript
+            addons.ublock-origin
+            addons.privacy-badger
+            addons.sponsorblock
+            addons.dearrow
+            addons.chrome-mask
+            addons.clearurls
+            addons.decentraleyes
+            addons.istilldontcareaboutcookies
+            addons.vimium-c
+            addons.darkreader
+            addons.cookie-editor
+            addons.header-editor
+            addons.visbug
+            addons.karakeep
+            addons.wayback-machine
+            addons.search-by-image
+            addons.youtube-nonstop
+          ];
         };
         arkenfox = {
           enable = true;

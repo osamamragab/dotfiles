@@ -33,6 +33,7 @@
       services.glance
       services.immich
       services.jellyfin
+      services.karakeep
       services.paperless
     ];
 
