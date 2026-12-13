@@ -11,7 +11,8 @@
     outputs = "dendritic";
     inputs = {
       nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-      den.url = "github:denful/den/v0.20.0";
+      gen.url = "github:sini/gen";
+      den.url = "github:denful/den";
       flake-file.url = "github:denful/flake-file";
       import-tree.url = "github:denful/import-tree";
       flake-parts.url = "github:hercules-ci/flake-parts";

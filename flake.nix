@@ -23,7 +23,7 @@
       url = "github:9001/copyparty";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    den = {url = "github:denful/den/v0.20.0";};
+    den = {url = "github:denful/den";};
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,6 +34,10 @@
     };
     flake-file = {url = "github:denful/flake-file";};
     flake-parts = {url = "github:hercules-ci/flake-parts";};
+    gen = {
+      url = "github:sini/gen";
+      inputs.import-tree.follows = "import-tree";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
