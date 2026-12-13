@@ -1,0 +1,45 @@
+{inputs, ...}: {
+  flake-file.inputs.copyparty = {
+    url = "github:9001/copyparty";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  den.aspects.services.copyparty = {
+    nixos = {
+      lib,
+      config,
+      ...
+    }: {
+      imports = [inputs.copyparty.nixosModules.default];
+
+      sops.secrets.copyparty_admin_password = {
+        key = "admin_password";
+        sopsFile = ../../../secrets/services/copyparty.yaml;
+        owner = "copyparty";
+        group = "copyparty";
+        mode = "0400";
+      };
+
+      services.copyparty = {
+        enable = true;
+        settings = {
+          i = "127.0.0.1";
+          p = 3923;
+          hist = "/var/cache/copyparty";
+          no-reload = true;
+          e2dsa = true;
+        };
+        accounts.admin.passwordFile = config.sops.secrets.copyparty_admin_password.path;
+        volumes."/" = {
+          path = "/srv/copyparty/data";
+          access.rwmd = ["admin"];
+        };
+      };
+
+      systemd = {
+        services.copyparty.serviceConfig.UMask = lib.mkForce "0007";
+        tmpfiles.rules = ["d /srv/copyparty 0755 copyparty copyparty -"];
+      };
+    };
+  };
+}
