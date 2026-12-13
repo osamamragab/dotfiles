@@ -1,22 +1,40 @@
 ;;; -*- lexical-binding: t; -*-
 
 (use-package flymake
-  :hook (prog-mode . flymake-mode)
+  :ensure nil
+  :hook
+  (emacs-lisp-mode . flymake-mode)
+  ;; (prog-mode . flymake-mode)
   :custom
   (flymake-no-changes-timeout 0.3)
   (flymake-start-on-save-buffer t)
   (flymake-show-diagnostics-at-end-of-line 'short))
 
 (use-package eldoc
+  :ensure nil
   :custom
   (eldoc-idle-delay 0.2)
   (eldoc-echo-area-use-multiline-p t))
 
 (use-package lsp-mode
+  :commands (lsp lsp-deferred)
   :init
   (setopt lsp-keymap-prefix "C-c l")
   (setopt lsp-enable-on-type-formatting nil)
-  :commands (lsp lsp-deferred)
+  (defun my/lsp-prog-mode-setup ()
+    (unless (derived-mode-p 'emacs-lisp-mode 'makefile-mode)
+      (lsp-deferred)))
+  (defun my/lsp-completion-setup ()
+    (setq-local completion-category-defaults
+      (assoc-delete-all 'lsp-capf completion-category-defaults)))
+  (defun my/lsp-breadcrumb-setup ()
+    (if lsp-headerline-breadcrumb-mode
+      (add-hook 'consult-after-jump-hook #'lsp-headerline-check-breadcrumb nil t)
+      (remove-hook 'consult-after-jump-hook #'lsp-headerline-check-breadcrumb t)))
+  :hook ((prog-mode . my/lsp-prog-mode-setup)
+          (lsp-mode . lsp-enable-which-key-integration)
+          (lsp-completion-mode . my/lsp-completion-setup)
+          (lsp-headerline-breadcrumb-mode . my/lsp-breadcrumb-setup))
   :custom
   (lsp-diagnostics-provider :flymake)
   (lsp-keep-workspace-alive nil)
@@ -31,21 +49,9 @@
   (lsp-enable-suggest-server-download nil)
   (lsp-clients-typescript-max-ts-server-memory (* 2 1024))
   :config
-  (advice-add 'lsp-tailwindcss--server-path :override
+  (advice-add 'lsp-tailwindcss--server-path :before-until
     (lambda ()
-      (or (executable-find "tailwindcss-language-server")
-        (lsp-tailwindcss--server-path))))
-  :hook
-  ((lsp-mode . lsp-enable-which-key-integration)
-    (lsp-completion-mode .
-      (lambda ()
-        (setq-local completion-category-defaults
-          (assoc-delete-all 'lsp-capf completion-category-defaults))))
-    (lsp-headerline-breadcrumb-mode .
-      (lambda ()
-        (if lsp-headerline-breadcrumb-mode
-          (add-hook 'consult-after-jump-hook #'lsp-headerline-check-breadcrumb nil t)
-          (remove-hook 'consult-after-jump-hook #'lsp-headerline-check-breadcrumb t))))))
+      (executable-find "tailwindcss-language-server"))))
 
 (use-package lsp-ui
   :after lsp-mode
@@ -61,20 +67,18 @@
 
 (use-package lsp-dart
   :after lsp-mode
-  :hook (dart-mode . my/lsp-dart)
-  :config
-  (defun my/lsp-dart ()
-    (when-let* ((root (getenv "FLUTTER_SDK")))
-      (setq-local lsp-dart-flutter-sdk-dir (directory-file-name (expand-file-name root))
-        lsp-dart-sdk-dir (expand-file-name "bin/cache/dart-sdk" root)))
-    (lsp-deferred))
   :custom
   (lsp-dart-main-code-lens t)
   (lsp-dart-test-code-lens t)
   (lsp-dart-closing-labels t)
   (lsp-dart-flutter-widget-guides nil)
-  (lsp-dart-dap-flutter-hot-reload-on-save t))
+  (lsp-dart-dap-flutter-hot-reload-on-save t)
+  :config
+  (when-let* ((root (getenv "FLUTTER_SDK")))
+    (setq lsp-dart-flutter-sdk-dir (directory-file-name (expand-file-name root))
+      lsp-dart-sdk-dir (expand-file-name "bin/cache/dart-sdk" root))))
 
-(use-package dap-mode)
+(use-package dap-mode
+  :after lsp-mode)
 
 (provide 'config/lsp)
