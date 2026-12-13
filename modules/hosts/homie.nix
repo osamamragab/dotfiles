@@ -57,7 +57,7 @@
       systemd.tmpfiles.rules = ["d /media 2770 root media -"];
       users.groups.media.members =
         (host.users |> lib.mapAttrsToList (_: u: u.userName))
-        ++ lib.optional (host.hasAspect den.aspects.services.copyparty) config.users.users.copyparty.name;
+        ++ lib.optional (host.hasAspect den.aspects.services.copyparty) config.services.copyparty.user;
     };
   };
 }

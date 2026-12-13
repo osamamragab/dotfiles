@@ -9,15 +9,18 @@
       lib,
       config,
       ...
-    }: {
+    }: let
+      cfg = config.services.copyparty;
+      user = config.users.users.${cfg.user};
+    in {
       imports = [inputs.copyparty.nixosModules.default];
 
       sops.secrets.copyparty_admin_password = {
         key = "admin_password";
         sopsFile = ../../../secrets/services/copyparty.yaml;
-        owner = "copyparty";
-        group = "copyparty";
         mode = "0400";
+        owner = user.name;
+        group = user.group;
       };
 
       services.copyparty = {
@@ -38,7 +41,9 @@
 
       systemd = {
         services.copyparty.serviceConfig.UMask = lib.mkForce "0007";
-        tmpfiles.rules = ["d /srv/copyparty 0755 copyparty copyparty -"];
+        tmpfiles.rules = [
+          "d /srv/copyparty 0755 ${user.name} ${user.group} -"
+        ];
       };
     };
   };

@@ -1,13 +1,23 @@
 {
   den.aspects.services.paperless = {
-    nixos = {config, ...}: let
-      mkPaperlessSecret = key: {
-        inherit key;
-        sopsFile = ../../../secrets/services/paperless.yaml;
+    nixos = {
+      lib,
+      config,
+      ...
+    }: let
+      cfg = config.services.paperless;
+      user = config.users.users.${cfg.user};
+      sopsAccessRules = {
         mode = "0400";
-        owner = config.users.users.paperless.name;
-        group = config.users.users.paperless.group;
+        owner = user.name;
+        group = user.group;
       };
+      mkPaperlessSecret = key:
+        sopsAccessRules
+        // {
+          inherit key;
+          sopsFile = ../../../secrets/services/paperless.yaml;
+        };
     in {
       sops.secrets = {
         paperless_base_url = mkPaperlessSecret "base_url";
@@ -16,16 +26,15 @@
         paperless_admin_password = mkPaperlessSecret "admin_password";
       };
 
-      sops.templates.paperless_env = {
-        content = ''
-          PAPERLESS_URL=${config.sops.placeholder.paperless_base_url}
-          PAPERLESS_ADMIN_USER=${config.sops.placeholder.paperless_admin_user}
-          PAPERLESS_ADMIN_MAIL=${config.sops.placeholder.paperless_admin_mail}
-        '';
-        owner = config.users.users.paperless.name;
-        group = config.users.users.paperless.group;
-        mode = "0400";
-      };
+      sops.templates.paperless_env =
+        sopsAccessRules
+        // {
+          content = ''
+            PAPERLESS_URL=${config.sops.placeholder.paperless_base_url}
+            PAPERLESS_ADMIN_USER=${config.sops.placeholder.paperless_admin_user}
+            PAPERLESS_ADMIN_MAIL=${config.sops.placeholder.paperless_admin_mail}
+          '';
+        };
 
       services.paperless = {
         enable = true;
@@ -41,11 +50,13 @@
         };
       };
 
-      systemd.tmpfiles.rules = [
-        "d /srv/paperless 0755 paperless paperless -"
-        "d /srv/paperless/media 0755 paperless paperless -"
-        "d /srv/paperless/consume 0755 paperless paperless -"
-      ];
+      systemd.tmpfiles.rules =
+        [
+          cfg.dataDir
+          cfg.mediaDir
+          cfg.consumptionDir
+        ]
+        |> lib.map (dir: "d ${dir} 0755 ${user.name} ${user.group} -");
     };
   };
 }
