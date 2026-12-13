@@ -30,6 +30,7 @@
       hardware.gpu.intel
       hardware.bluetooth
       services.tor
+      services.glance
       services.immich
       services.jellyfin
       services.paperless
