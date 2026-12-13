@@ -15,12 +15,16 @@
     in {
       imports = [inputs.copyparty.nixosModules.default];
 
-      sops.secrets.copyparty_admin_password = {
-        key = "admin_password";
-        sopsFile = ../../../secrets/services/copyparty.yaml;
-        mode = "0400";
-        owner = user.name;
-        group = user.group;
+      sops.secrets = let
+        options = {
+          sopsFile = ../../../secrets/services/copyparty.yaml;
+          mode = "0400";
+          owner = user.name;
+          group = user.group;
+        };
+        mkSecret = key: options // {inherit key;};
+      in {
+        copyparty_admin_password = mkSecret "admin_password";
       };
 
       services.copyparty = {
@@ -33,9 +37,15 @@
           e2dsa = true;
         };
         accounts.admin.passwordFile = config.sops.secrets.copyparty_admin_password.path;
-        volumes."/" = {
-          path = "/srv/copyparty/data";
-          access.rwmd = ["admin"];
+        volumes = {
+          "/" = {
+            path = "/srv/copyparty/data";
+            access.rwmd = ["admin"];
+          };
+          "/media" = {
+            path = "/media";
+            access.rwmd = ["admin"];
+          };
         };
       };
 
