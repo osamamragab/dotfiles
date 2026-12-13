@@ -58,7 +58,9 @@
   use-short-answers t
   native-comp-async-report-warnings-errors 'silent)
 
-(add-to-list 'trusted-content (file-truename (expand-file-name "~/src/")))
+(dolist (dir (list user-emacs-directory "~/src/"))
+  (add-to-list 'trusted-content
+    (abbreviate-file-name (file-name-as-directory (file-truename dir)))))
 
 (setopt select-enable-primary t
   select-enable-clipboard nil)
