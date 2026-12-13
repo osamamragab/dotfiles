@@ -9,6 +9,14 @@
     }: let
       userNames = host.users |> lib.mapAttrsToList (_: u: u.userName);
     in {
+      sops.secrets =
+        host.users
+        |> lib.mapAttrs' (_: u:
+          lib.nameValuePair "users_${u.userName}_password" {
+            key = "users/${u.userName}/password";
+            neededForUsers = true;
+          });
+
       users = {
         defaultUserShell = lib.mkDefault pkgs.bashInteractive;
         users = lib.genAttrs userNames (name: {

@@ -4,22 +4,12 @@
   den.aspects.core.sops = {
     nixos = {
       pkgs,
-      lib,
       host,
       ...
     }: {
       imports = [inputs.sops-nix.nixosModules.sops];
 
-      sops = {
-        defaultSopsFile = ../../../secrets/hosts + "/${host.name}.yaml";
-        secrets =
-          host.users
-          |> lib.mapAttrs' (_: u:
-            lib.nameValuePair "users_${u.userName}_password" {
-              key = "users/${u.userName}/password";
-              neededForUsers = true;
-            });
-      };
+      sops.defaultSopsFile = ../../../secrets/hosts + "/${host.name}.yaml";
 
       environment.systemPackages = [
         pkgs.age
