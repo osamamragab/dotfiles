@@ -27,6 +27,7 @@
         in {
           kvm.members = userNames;
           video.members = userNames;
+          render.members = userNames;
         };
       };
     };
