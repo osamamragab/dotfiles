@@ -36,7 +36,9 @@
         };
       };
 
-      users.users.jellyfin.extraGroups = ["video" "render"];
+      users.users.${cfg.user}.extraGroups =
+        ["video" "render"]
+        ++ lib.optional (config.users.groups ? "media") "media";
 
       systemd = {
         tmpfiles.rules = [

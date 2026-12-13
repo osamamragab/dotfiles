@@ -39,6 +39,8 @@
         };
       };
 
+      users.users.${cfg.user}.extraGroups = lib.optional (config.users.groups ? "media") "media";
+
       systemd = {
         services.copyparty.serviceConfig.UMask = lib.mkForce "0007";
         tmpfiles.rules = [

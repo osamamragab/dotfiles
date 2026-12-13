@@ -35,6 +35,10 @@
         machine-learning.enable = hasGraphics;
       };
 
+      users.users.${cfg.user}.extraGroups =
+        ["video" "render"]
+        ++ lib.optional (config.users.groups ? "media") "media";
+
       systemd = {
         tmpfiles.rules = [
           "d ${cfg.mediaLocation} 0755 ${user.name} ${user.group} -"
@@ -87,8 +91,6 @@
           };
         };
       };
-
-      users.users.immich.extraGroups = ["video" "render"];
     };
   };
 }

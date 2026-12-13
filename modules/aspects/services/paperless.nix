@@ -50,6 +50,8 @@
         };
       };
 
+      users.users.${cfg.user}.extraGroups = lib.optional (config.users.groups ? "media") "media";
+
       systemd.tmpfiles.rules =
         [
           cfg.dataDir
