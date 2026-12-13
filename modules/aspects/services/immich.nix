@@ -1,27 +1,26 @@
-{den, ...}: {
+{
   den.aspects.services.immich = {
     nixos = {
       pkgs,
       lib,
       config,
-      host,
       ...
     }: let
       cfg = config.services.immich;
       user = config.users.users.${cfg.user};
-      hasGraphics = host.hasAspect den.aspects.hardware.gpu.graphics;
-      mkImmichSecret = key: {
-        inherit key;
-        sopsFile = ../../../secrets/services/immich.yaml;
-        mode = "0400";
-        owner = user.name;
-        group = user.group;
-      };
     in {
-      sops.secrets = {
-        immich_admin_name = mkImmichSecret "admin_name";
-        immich_admin_email = mkImmichSecret "admin_email";
-        immich_admin_password = mkImmichSecret "admin_password";
+      sops.secrets = let
+        options = {
+          sopsFile = ../../../secrets/services/immich.yaml;
+          mode = "0400";
+          owner = user.name;
+          group = user.group;
+        };
+        mkSecret = key: options // {inherit key;};
+      in {
+        immich_admin_name = mkSecret "admin_name";
+        immich_admin_email = mkSecret "admin_email";
+        immich_admin_password = mkSecret "admin_password";
       };
 
       services.immich = {
@@ -32,7 +31,7 @@
         mediaLocation = "/srv/immich";
         database.enable = true;
         redis.enable = true;
-        machine-learning.enable = hasGraphics;
+        machine-learning.enable = true;
       };
 
       users.users.${cfg.user}.extraGroups =
