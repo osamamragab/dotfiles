@@ -33,6 +33,7 @@
       services.glance
       services.immich
       services.jellyfin
+      services.miniflux
       services.karakeep
       services.copyparty
       services.paperless
