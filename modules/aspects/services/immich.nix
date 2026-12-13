@@ -18,6 +18,10 @@
         };
         mkSecret = key: options // {inherit key;};
       in {
+        immich_base_url = {
+          inherit (options) sopsFile mode;
+          key = "base_url";
+        };
         immich_admin_name = mkSecret "admin_name";
         immich_admin_email = mkSecret "admin_email";
         immich_admin_password = mkSecret "admin_password";

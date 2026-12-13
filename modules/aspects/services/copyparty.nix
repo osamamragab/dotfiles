@@ -24,6 +24,10 @@
         };
         mkSecret = key: options // {inherit key;};
       in {
+        copyparty_base_url = {
+          inherit (options) sopsFile mode;
+          key = "base_url";
+        };
         copyparty_admin_password = mkSecret "admin_password";
       };
 

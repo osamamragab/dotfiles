@@ -7,34 +7,34 @@
     }: let
       cfg = config.services.paperless;
       user = config.users.users.${cfg.user};
-      sopsAccessRules = {
-        mode = "0400";
-        owner = user.name;
-        group = user.group;
-      };
-      mkPaperlessSecret = key:
-        sopsAccessRules
-        // {
-          inherit key;
-          sopsFile = ../../../secrets/services/paperless.yaml;
-        };
     in {
-      sops.secrets = {
-        paperless_base_url = mkPaperlessSecret "base_url";
-        paperless_admin_user = mkPaperlessSecret "admin_user";
-        paperless_admin_mail = mkPaperlessSecret "admin_mail";
-        paperless_admin_password = mkPaperlessSecret "admin_password";
-      };
-
-      sops.templates.paperless_env =
-        sopsAccessRules
-        // {
+      sops = let
+        options = {
+          sopsFile = ../../../secrets/services/paperless.yaml;
+          mode = "0400";
+          owner = user.name;
+          group = user.group;
+        };
+        mkSecret = key: options // {inherit key;};
+      in {
+        secrets = {
+          paperless_base_url = {
+            inherit (options) sopsFile mode;
+            key = "base_url";
+          };
+          paperless_admin_user = mkSecret "admin_user";
+          paperless_admin_mail = mkSecret "admin_mail";
+          paperless_admin_password = mkSecret "admin_password";
+        };
+        templates.paperless_env = {
+          inherit (options) mode owner group;
           content = ''
             PAPERLESS_URL=${config.sops.placeholder.paperless_base_url}
             PAPERLESS_ADMIN_USER=${config.sops.placeholder.paperless_admin_user}
             PAPERLESS_ADMIN_MAIL=${config.sops.placeholder.paperless_admin_mail}
           '';
         };
+      };
 
       services.paperless = {
         enable = true;

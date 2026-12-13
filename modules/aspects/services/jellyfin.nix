@@ -10,17 +10,22 @@
       cfg = config.services.jellyfin;
       user = config.users.users.${cfg.user};
       hasGraphics = host.hasAspect den.aspects.hardware.gpu.graphics;
-      mkJellyfinSecret = key: {
-        inherit key;
-        sopsFile = ../../../secrets/services/jellyfin.yaml;
-        mode = "0400";
-        owner = user.name;
-        group = user.group;
-      };
     in {
-      sops.secrets = {
-        jellyfin_admin_name = mkJellyfinSecret "admin_name";
-        jellyfin_admin_password = mkJellyfinSecret "admin_password";
+      sops.secrets = let
+        options = {
+          sopsFile = ../../../secrets/services/jellyfin.yaml;
+          mode = "0400";
+          owner = user.name;
+          group = user.group;
+        };
+        mkSecret = key: options // {inherit key;};
+      in {
+        jellyfin_base_url = {
+          inherit (options) sopsFile mode;
+          key = "base_url";
+        };
+        jellyfin_admin_name = mkSecret "admin_name";
+        jellyfin_admin_password = mkSecret "admin_password";
       };
 
       services.jellyfin = {
