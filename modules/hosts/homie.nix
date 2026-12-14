@@ -31,12 +31,12 @@
       hardware.bluetooth
       services.tor
       services.glance
+      services.shiori
       services.immich
       services.jellyfin
       services.miniflux
       services.copyparty
       services.paperless
-      services.linkwarden
     ];
 
     nixos = {
