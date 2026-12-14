@@ -31,6 +31,8 @@
             pipe-command-output = "[wl-copy] Control+Shift+c";
           };
           search-bindings = {
+            find-next = "Control+Shift+n";
+            find-prev = "Control+Shift+p";
             clipboard-paste = "Control+Shift+p";
             scrollback-up-line = "Control+Shift+k";
             scrollback-down-line = "Control+Shift+j";
