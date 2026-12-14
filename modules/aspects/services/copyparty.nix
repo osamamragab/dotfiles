@@ -28,7 +28,7 @@
           inherit (options) sopsFile mode;
           key = "base_url";
         };
-        copyparty_admin_password = mkSecret "admin_password";
+        copyparty_admin_password = mkSecret "admin/password";
       };
 
       services.copyparty = {

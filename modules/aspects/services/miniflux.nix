@@ -1,21 +1,42 @@
 {
-  den.aspects.services.miniflux = {
-    nixos = {config, ...}: {
-      sops = let
-        options = {
-          sopsFile = ../../../secrets/services/miniflux.yaml;
-          mode = "0400";
+  den.aspects.services.miniflux = let
+    sopsOptions = {
+      sopsFile = ../../../secrets/services/miniflux.yaml;
+      mode = "0400";
+    };
+    mkSecret = key: sopsOptions // {inherit key;};
+  in {
+    fever-authinfo = {
+      homeManager = {config, ...}: {
+        sops = {
+          secrets = {
+            miniflux_fever_url = mkSecret "fever/url";
+            miniflux_fever_username = mkSecret "fever/username";
+            miniflux_fever_password = mkSecret "fever/password";
+          };
+          templates."authinfo" = {
+            path = "${config.home.homeDirectory}/.authinfo";
+            mode = "0600";
+            content = let
+              p = config.sops.placeholder;
+            in ''
+              machine miniflux-fever-url server ${p.miniflux_fever_url}
+              machine ${p.miniflux_fever_url} login ${p.miniflux_fever_username} password ${p.miniflux_fever_password}
+            '';
+          };
         };
-        mkSecret = key: options // {inherit key;};
-      in {
+      };
+    };
+    nixos = {config, ...}: {
+      sops = {
         secrets = {
           miniflux_base_url = mkSecret "base_url";
           miniflux_api_token = mkSecret "api_token";
-          miniflux_admin_username = mkSecret "admin_username";
-          miniflux_admin_password = mkSecret "admin_password";
+          miniflux_admin_username = mkSecret "admin/username";
+          miniflux_admin_password = mkSecret "admin/password";
         };
         templates.miniflux_env = {
-          inherit (options) mode;
+          inherit (sopsOptions) mode;
           restartUnits = [config.systemd.services.miniflux.name];
           content = ''
             BASE_URL=${config.sops.placeholder.miniflux_base_url}

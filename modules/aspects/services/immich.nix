@@ -22,9 +22,9 @@
           inherit (options) sopsFile mode;
           key = "base_url";
         };
-        immich_admin_name = mkSecret "admin_name";
-        immich_admin_email = mkSecret "admin_email";
-        immich_admin_password = mkSecret "admin_password";
+        immich_admin_name = mkSecret "admin/name";
+        immich_admin_email = mkSecret "admin/email";
+        immich_admin_password = mkSecret "admin/password";
       };
 
       services.immich = {

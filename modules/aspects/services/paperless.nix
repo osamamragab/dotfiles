@@ -22,16 +22,16 @@
             inherit (options) sopsFile mode;
             key = "base_url";
           };
-          paperless_admin_user = mkSecret "admin_user";
-          paperless_admin_mail = mkSecret "admin_mail";
-          paperless_admin_password = mkSecret "admin_password";
+          paperless_admin_user = mkSecret "admin/user";
+          paperless_admin_email = mkSecret "admin/email";
+          paperless_admin_password = mkSecret "admin/password";
         };
         templates.paperless_env = {
           inherit (options) mode owner group;
           content = ''
             PAPERLESS_URL=${config.sops.placeholder.paperless_base_url}
             PAPERLESS_ADMIN_USER=${config.sops.placeholder.paperless_admin_user}
-            PAPERLESS_ADMIN_MAIL=${config.sops.placeholder.paperless_admin_mail}
+            PAPERLESS_ADMIN_MAIL=${config.sops.placeholder.paperless_admin_email}
           '';
         };
       };

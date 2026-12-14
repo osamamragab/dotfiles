@@ -24,8 +24,8 @@
           inherit (options) sopsFile mode;
           key = "base_url";
         };
-        jellyfin_admin_name = mkSecret "admin_name";
-        jellyfin_admin_password = mkSecret "admin_password";
+        jellyfin_admin_name = mkSecret "admin/name";
+        jellyfin_admin_password = mkSecret "admin/password";
       };
 
       services.jellyfin = {
