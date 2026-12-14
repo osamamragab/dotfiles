@@ -1,7 +1,13 @@
-{inputs, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   flake-file.inputs.emacs-overlay.url = "github:nix-community/emacs-overlay";
 
   den.aspects.applications.dev.editors.emacs = {
+    includes = [den.aspects.services.miniflux.fever-authinfo];
+
     nixos = {
       nixpkgs.overlays = [inputs.emacs-overlay.overlays.default];
     };

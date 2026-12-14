@@ -19,10 +19,7 @@
             mode = "0600";
             content = let
               p = config.sops.placeholder;
-            in ''
-              machine miniflux-fever-url server ${p.miniflux_fever_url}
-              machine ${p.miniflux_fever_url} login ${p.miniflux_fever_username} password ${p.miniflux_fever_password}
-            '';
+            in "machine miniflux-fever server ${p.miniflux_fever_url} login ${p.miniflux_fever_username} password ${p.miniflux_fever_password}";
           };
         };
       };

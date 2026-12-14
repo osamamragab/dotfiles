@@ -55,8 +55,7 @@
   create-lockfiles nil
   initial-scratch-message nil
   require-final-newline t
-  use-short-answers t
-  native-comp-async-report-warnings-errors 'silent)
+  use-short-answers t)
 
 (dolist (dir (list user-emacs-directory "~/src/"))
   (add-to-list 'trusted-content
