@@ -51,9 +51,9 @@
         ];
         services.jellyfin-bootstrap-admin = {
           description = "Complete the Jellyfin startup wizard";
-          wantedBy = ["multi-user.target"];
-          requires = ["jellyfin.service"];
-          after = ["jellyfin.service"];
+          wantedBy = [config.systemd.targets.multi-user.name];
+          requires = [config.systemd.services.jellyfin.name];
+          after = [config.systemd.services.jellyfin.name];
           path = [
             pkgs.coreutils
             pkgs.curl

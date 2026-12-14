@@ -70,7 +70,7 @@
             addons.cookie-editor
             addons.header-editor
             addons.visbug
-            addons.karakeep
+            addons.linkwarden
             addons.wayback-machine
             addons.search-by-image
             addons.youtube-nonstop

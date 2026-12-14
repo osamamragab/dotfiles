@@ -34,9 +34,9 @@
       services.immich
       services.jellyfin
       services.miniflux
-      services.karakeep
       services.copyparty
       services.paperless
+      services.linkwarden
     ];
 
     nixos = {

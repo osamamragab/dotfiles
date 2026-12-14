@@ -48,9 +48,9 @@
         ];
         services.immich-bootstrap-admin = {
           description = "Create the first Immich admin account";
-          wantedBy = ["multi-user.target"];
-          requires = ["immich-server.service"];
-          after = ["immich-server.service"];
+          wantedBy = [config.systemd.targets.multi-user.name];
+          requires = [config.systemd.services.immich-server.name];
+          after = [config.systemd.services.immich-server.name];
           path = [
             pkgs.coreutils
             pkgs.curl
