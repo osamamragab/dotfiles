@@ -54,14 +54,13 @@
         };
       };
 
-      programs.gpu-screen-recorder.enable =
-        cfg.settings.plugins.enabled
-        |> lib.elem "noctalia/screen_recorder";
+      programs.gpu-screen-recorder.enable = cfg.settings.plugins.enabled |> lib.elem "noctalia/screen_recorder";
     };
 
     homeManager = {
       pkgs,
       lib,
+      host,
       config,
       osConfig ? null,
       ...
@@ -181,7 +180,7 @@
           nightlight.enabled = true;
           location = {
             auto_locate = false;
-            address = "Cairo, Egypt";
+            address = host.settings.core.locale.location;
           };
           theme = {
             mode = "dark";
@@ -463,11 +462,7 @@
               major_interval = 4;
               visible = true;
             };
-            widget =
-              kanshiOutputs
-              |> lib.foldl' (
-                acc: output: acc // (mkWidgetsForOutput output)
-              ) {};
+            widget = kanshiOutputs |> lib.foldl' (acc: output: acc // (mkWidgetsForOutput output)) {};
           };
         };
       };

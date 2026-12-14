@@ -1,7 +1,23 @@
-{
+{lib, ...}: {
   den.aspects.core.locale = {
-    nixos = {lib, ...}: {
-      time.timeZone = lib.mkDefault "Africa/Cairo";
+    settings = {
+      location = lib.mkOption {
+        type = lib.types.str;
+        default = "Cairo, Egypt";
+        description = "Physical location of the host in `City, Country` format";
+      };
+      timeZone = lib.mkOption {
+        type = lib.types.str;
+        default = "Africa/Cairo";
+        description = "IANA time zone identifier for the host";
+      };
+    };
+    nixos = {
+      lib,
+      host,
+      ...
+    }: {
+      time.timeZone = host.settings.core.locale.timeZone;
 
       i18n = {
         defaultLocale = "en_US.UTF-8";
