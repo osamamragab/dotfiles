@@ -29,7 +29,10 @@
         enable = true;
         adminCredentialsFile = config.sops.templates.miniflux_env.path;
         createDatabaseLocally = true;
-        config.LISTEN_ADDR = "127.0.0.1:8180";
+        config = {
+          LISTEN_ADDR = "127.0.0.1:8180";
+          HTTP_CLIENT_MAX_BODY_SIZE = 50 * 1024 * 1024;
+        };
       };
     };
   };
