@@ -9,19 +9,21 @@ creation_rules:
     key_groups:
       - age:
         - *osama
+        - *xlab
         - *homie
+        - *boraiy
   - path_regex: secrets/hosts/xlab\.yaml$
     key_groups:
       - age:
         - *osama
         - *xlab
-  - path_regex: secrets/hosts/boraiy\.yaml$
-    key_groups:
-      - age:
-        - *osama
-        - *boraiy
   - path_regex: secrets/hosts/homie\.yaml$
     key_groups:
       - age:
         - *osama
         - *homie
+  - path_regex: secrets/hosts/boraiy\.yaml$
+    key_groups:
+      - age:
+        - *osama
+        - *boraiy
