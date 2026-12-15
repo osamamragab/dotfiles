@@ -33,7 +33,14 @@
         };
       };
 
-      home.sessionVariables.TERMINAL = lib.getExe cfg.package;
+      home = {
+        shellAliases = {
+          ssh = "ghostty +ssh --";
+        };
+        sessionVariables = {
+          TERMINAL = lib.getExe cfg.package;
+        };
+      };
 
       xdg.terminal-exec.settings.default = ["com.mitchellh.ghostty.desktop"];
     };
