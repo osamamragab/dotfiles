@@ -254,14 +254,16 @@
 
       accounts.email.accounts =
         accounts
-        |> lib.mapAttrs (_: account: {
+        |> lib.mapAttrs (name: account: {
           aerc = {
             enable = true;
             extraAccounts = let
-              outgoing =
+              smtpHost = config.accounts.email.accounts.${name}.smtp.host;
+              smtpUser =
                 if account.flavor == "gmail.com"
-                then "smtps://${lib.replaceString "@" "%40" account.address}@smtp.gmail.com"
-                else "smtps://${account.address}";
+                then lib.replaceString "@" "%40" account.address
+                else lib.removeSuffix "@${smtpHost}" account.address;
+              outgoing = "smtps://${smtpUser}@${smtpHost}";
               folderMapFile =
                 if account.flavor == "gmail.com"
                 then "folder-map-gmail.conf"
@@ -276,29 +278,31 @@
           };
         });
 
-      xdg.configFile."aerc/folder-map.conf".source = iniFormat.generate "aerc-folder-map.conf" {
-        globalSection = {
-          All = "not tag:archived and not tag:deleted and not tag:spam";
-          Inbox = "tag:inbox and not tag:archived and not tag:deleted and not tag:spam";
-          Todo = "tag:todo and not tag:archived and not tag:deleted";
-          Archive = "tag:archived";
-          Sent = "tag:sent";
-          Spam = "tag:spam";
+      xdg = {
+        mimeApps.defaultApplications = lib.genAttrs ["x-scheme-handler/mailto"] (_: ["aerc.desktop"]);
+        configFile = {
+          "aerc/folder-map.conf".source = iniFormat.generate "aerc-folder-map.conf" {
+            globalSection = {
+              All = "not tag:archived and not tag:deleted and not tag:spam";
+              Inbox = "tag:inbox and not tag:archived and not tag:deleted and not tag:spam";
+              Todo = "tag:todo and not tag:archived and not tag:deleted";
+              Archive = "tag:archived";
+              Sent = "tag:sent";
+              Spam = "tag:spam";
+            };
+          };
+          "aerc/folder-map-gmail.conf".source = iniFormat.generate "aerc-folder-map-gmail.conf" {
+            globalSection = {
+              Inbox = "INBOX";
+              All = "[Gmail]/All Mail";
+              Sent = "[Gmail]/Sent Mail";
+              Drafts = "[Gmail]/Drafts";
+              Spam = "[Gmail]/Spam";
+              Trash = "[Gmail]/Trash";
+            };
+          };
         };
       };
-
-      xdg.configFile."aerc/folder-map-gmail.conf".source = iniFormat.generate "aerc-folder-map-gmail.conf" {
-        globalSection = {
-          Inbox = "INBOX";
-          All = "[Gmail]/All Mail";
-          Sent = "[Gmail]/Sent Mail";
-          Drafts = "[Gmail]/Drafts";
-          Spam = "[Gmail]/Spam";
-          Trash = "[Gmail]/Trash";
-        };
-      };
-
-      xdg.mimeApps.defaultApplications = lib.genAttrs ["x-scheme-handler/mailto"] (_: ["aerc.desktop"]);
     };
   };
 }

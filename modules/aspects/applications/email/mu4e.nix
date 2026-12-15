@@ -1,4 +1,4 @@
-{den,...}:{
+{den, ...}: {
   den.aspects.applications.email.mu4e = {
     includes = [den.aspects.applications.email.mbsync];
 
@@ -19,13 +19,6 @@
         ++ (accounts
           |> lib.attrNames
           |> lib.filter (name: !(accounts.${name}.primary or false)));
-      smtpHostOf = name:
-        if accounts.${name}.flavor == "gmail.com"
-        then "smtp.gmail.com"
-        else
-          accounts.${name}.address
-          |> lib.splitString "@"
-          |> lib.last;
       context = name: account: let
         a = email.accounts.${name};
         gmail = account.flavor == "gmail.com";
@@ -42,6 +35,10 @@
           if gmail
           then folder "[Gmail]/Trash"
           else folder "Trash";
+        archive =
+          if gmail
+          then folder "[Gmail]/All Mail"
+          else folder "Archive";
       in ''
         (make-mu4e-context
          :name ${quote name}
@@ -53,19 +50,33 @@
          :vars
          '((user-mail-address . ${quote a.address})
            (user-full-name . ${quote a.realName})
-           (mu4e-user-mail-address-list . (${quote a.address}))
            (mu4e-sent-folder . ${quote sent})
            (mu4e-drafts-folder . ${quote drafts})
            (mu4e-trash-folder . ${quote trash})
-           (mu4e-compose-signature . ${quote "\n\n- ${a.realName}"})
-           (smtpmail-smtp-server . ${quote (smtpHostOf name)})
-           (smtpmail-smtp-service . 465)
-           (smtpmail-stream-type . ssl)
+           (mu4e-refile-folder . ${quote archive})
+           (mu4e-sent-messages-behavior . ${
+             if gmail
+             then "delete"
+             else "sent"
+           })
+           (message-signature . ${
+             if a.signature.showSignature == "append" && a.signature.text != ""
+             then quote a.signature.text
+             else "nil"
+           })
+           (smtpmail-smtp-server . ${quote a.smtp.host})
+           (smtpmail-smtp-service . ${quote a.smtp.port})
+           (smtpmail-stream-type . ${
+             if a.smtp.tls.useStartTls
+             then "starttls"
+             else "ssl"
+           })
            (smtpmail-smtp-user . ${quote a.address})))
       '';
     in
       lib.mkIf (accounts != {} && config.programs.emacs.enable) {
         programs.mu.enable = true;
+        accounts.email.accounts = lib.genAttrs accountNames (_: {mu.enable = true;});
 
         programs.emacs.extraPackages = epkgs: [epkgs.mu4e];
 
@@ -76,7 +87,7 @@
 
           (defvar my/mail-pass-accounts '(${
             accountNames
-            |> lib.map (name: "(${quote email.accounts.${name}.address} ${quote (smtpHostOf name)})")
+            |> lib.map (name: "(${quote email.accounts.${name}.address} ${quote email.accounts.${name}.smtp.host})")
             |> lib.concatStringsSep " "
           }))
 
@@ -93,8 +104,11 @@
             "auth-source backend that reads mail passwords from pass."
             (let ((entry (my/mail-pass--entry spec)))
               (when entry
-                (let ((secret (ignore-errors
-                                (car (process-lines ${quote passBin} "show" entry)))))
+                (let ((secret (condition-case nil
+                                  (car (process-lines ${quote passBin} "show" entry))
+                                (error
+                                 (message "pass: no secret for %s" entry)
+                                 nil))))
                   (when (and (stringp secret) (not (string= secret "")))
                     (list (list :host (plist-get spec :host)
                                 :port (plist-get spec :port)
@@ -113,18 +127,17 @@
           (add-to-list 'auth-sources 'pass-mail)
 
           (when (require 'mu4e nil t)
-            (setq mu4e-maildir ${quote email.maildirBasePath}
-                  mu4e-get-mail-command "mailsync"
+            (setq mu4e-get-mail-command "mailsync"
                   mu4e-update-interval nil
                   mu4e-change-filenames-when-moving t
                   message-send-mail-function 'smtpmail-send-it
                   mu4e-context-policy 'pick-first
                   mu4e-compose-context-policy 'ask-if-none
                   mu4e-contexts (list ${
-            accountNames
-            |> lib.map (name: context name accounts.${name})
-            |> lib.concatStringsSep " "
-          })))
+                    accountNames
+                    |> lib.map (name: context name accounts.${name})
+                    |> lib.concatStringsSep " "
+                  })))
         '';
       };
   };

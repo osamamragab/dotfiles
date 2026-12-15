@@ -43,6 +43,17 @@
                 useStartTls = false; # IMAPS, not STARTTLS
               };
             };
+            smtp = {
+              host =
+                if account.flavor == "gmail.com"
+                then "smtp.gmail.com"
+                else lib.last (lib.splitString "@" account.address);
+              port = 465;
+              tls = {
+                enable = true;
+                useStartTls = false; # smtps, not STARTTLS
+              };
+            };
           });
       };
     };

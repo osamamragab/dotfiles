@@ -11,9 +11,10 @@
       inherit (user.identity) accounts;
       cfg = config.programs.mbsync;
       mailDirPaths =
-        accounts
-        |> lib.mapAttrsToList (_: account: "'${email.maildirBasePath}/${account.address}'")
+        email.accounts
+        |> lib.mapAttrsToList (_: account: lib.escapeShellArg account.maildir.absPath)
         |> lib.concatStringsSep " ";
+      lockFile = "${config.xdg.cacheHome}/mailsync.lock";
     in {
       programs.mbsync.enable = true;
 
@@ -45,16 +46,11 @@
       home.packages = [
         (pkgs.writeShellApplication {
           name = "mailsync";
-          runtimeInputs = [cfg.package];
+          runtimeInputs = [cfg.package pkgs.coreutils pkgs.util-linux];
           text = ''
             ${lib.optionalString (mailDirPaths != "") "mkdir -p ${mailDirPaths}"}
-
-            pidof -sqx mbsync && {
-              echo "$(basename "$0"): already running" >&2
-              exit 1
-            }
-
-            exec mbsync -aV
+            mkdir -p ${lib.escapeShellArg (lib.dirOf lockFile)}
+            exec flock -n ${lib.escapeShellArg lockFile} mbsync -aV
           '';
         })
       ];
