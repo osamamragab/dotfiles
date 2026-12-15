@@ -4,18 +4,14 @@
       lib,
       config,
       ...
-    }: let
-      cfg = config.programs.ghostty;
-    in {
+    }: {
       programs.ghostty = {
         enable = true;
         systemd.enable = true;
         settings = {
-          gtk-single-instance = true;
-          window-inherit-font-size = true;
           cursor-style = "block";
           cursor-style-blink = false;
-          shell-integration-features = "no-cursor";
+          shell-integration-features = "no-cursor,ssh-env,ssh-terminfo";
           keybind = [
             "ctrl+shift+enter=new_window"
             "ctrl+shift+y=copy_to_clipboard"
@@ -33,14 +29,7 @@
         };
       };
 
-      home = {
-        shellAliases = {
-          ssh = "ghostty +ssh --";
-        };
-        sessionVariables = {
-          TERMINAL = lib.getExe cfg.package;
-        };
-      };
+      home.sessionVariables.TERMINAL = lib.getExe config.programs.ghostty.package;
 
       xdg.terminal-exec.settings.default = ["com.mitchellh.ghostty.desktop"];
     };
