@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; modes.el --- Major mode configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Language and filetype major mode setup.
+
+;;; Code:
 
 (use-package paren
   :ensure nil
@@ -6,18 +11,6 @@
   (setopt show-paren-delay 0
     show-paren-when-point-inside-paren t
     show-paren-when-point-in-periphery t))
-
-(use-package diff-mode
-  :ensure nil
-  :custom
-  (diff-refine nil))
-
-(use-package ediff
-  :ensure nil
-  :custom
-  (ediff-auto-refine 'nix)
-  (ediff-window-setup-function 'ediff-setup-windows-plain)
-  (ediff-split-window-function 'split-window-horizontally))
 
 (use-package nix-mode)
 
@@ -42,5 +35,5 @@
           ("\\.markdown\\'" . markdown-mode)
           ("README\\.md\\'" . gfm-mode)))
 
-
 (provide 'config/modes)
+;;; modes.el ends here

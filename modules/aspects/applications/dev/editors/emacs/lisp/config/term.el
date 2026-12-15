@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; term.el --- Terminal configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Ghostel terminal integration and scratch terminal helpers.
+
+;;; Code:
 
 (use-package ghostel
   :bind (:map ghostel-semi-char-mode-map
@@ -97,3 +102,4 @@ Outside a project, one terminal per `default-directory'."
              action))))))
 
 (provide 'config/term)
+;;; term.el ends here

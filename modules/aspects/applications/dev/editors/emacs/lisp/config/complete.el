@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; complete.el --- Completion configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Minibuffer and in-buffer completion setup.
+
+;;; Code:
 
 (use-package consult
   :demand t
@@ -102,3 +107,4 @@
   (add-hook 'completion-at-point-functions #'cape-dabbrev 40))
 
 (provide 'config/complete)
+;;; complete.el ends here

@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; theme.el --- Theme and modeline configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Visual theme, icons, and modeline setup.
+
+;;; Code:
 
 (use-package nerd-icons
   :demand t)
@@ -25,3 +30,4 @@
     (load-theme 'doom-nord t)))
 
 (provide 'config/theme)
+;;; theme.el ends here

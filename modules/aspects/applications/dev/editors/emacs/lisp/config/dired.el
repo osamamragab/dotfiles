@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; dired.el --- Dired and file browsing configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Dired, Dirvish, and perspective configuration.
+
+;;; Code:
 
 (use-package perspective
   :bind
@@ -31,3 +36,4 @@
   (dirvish-preview-dispatchers '(image gif video audio epub archive pdf)))
 
 (provide 'config/dired)
+;;; dired.el ends here

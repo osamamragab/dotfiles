@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; snippets.el --- Snippet configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Yasnippet and snippet completion setup.
+
+;;; Code:
 
 (use-package yasnippet
   :demand t
@@ -19,3 +24,4 @@
 (add-hook 'go-ts-mode-hook #'(lambda () (yas-activate-extra-mode 'go-mode)))
 
 (provide 'config/snippets)
+;;; snippets.el ends here

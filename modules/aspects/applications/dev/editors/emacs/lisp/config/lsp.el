@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; lsp.el --- LSP and diagnostics configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Language Server Protocol, Flymake, Eldoc, and DAP configuration.
+
+;;; Code:
 
 (use-package flymake
   :ensure nil
@@ -22,12 +27,15 @@
   (setopt lsp-keymap-prefix "C-c l")
   (setopt lsp-enable-on-type-formatting nil)
   (defun my/lsp-prog-mode-setup ()
+    "Start LSP for programming modes, excluding modes that should not use it."
     (unless (derived-mode-p 'emacs-lisp-mode 'makefile-mode)
       (lsp-deferred)))
   (defun my/lsp-completion-setup ()
+    "Adjust local completion defaults for LSP completion."
     (setq-local completion-category-defaults
       (assoc-delete-all 'lsp-capf completion-category-defaults)))
   (defun my/lsp-breadcrumb-setup ()
+    "Sync breadcrumb updates with Consult navigation hooks."
     (if lsp-headerline-breadcrumb-mode
       (add-hook 'consult-after-jump-hook #'lsp-headerline-check-breadcrumb nil t)
       (remove-hook 'consult-after-jump-hook #'lsp-headerline-check-breadcrumb t)))
@@ -82,3 +90,4 @@
   :after lsp-mode)
 
 (provide 'config/lsp)
+;;; lsp.el ends here

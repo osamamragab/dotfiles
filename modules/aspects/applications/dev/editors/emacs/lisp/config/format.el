@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; format.el --- Formatting and indentation configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Indentation defaults and automatic formatting with Apheleia.
+
+;;; Code:
 
 (setopt truncate-lines t
   indent-tabs-mode nil
@@ -15,3 +20,4 @@
     (add-to-list 'apheleia-mode-alist entry)))
 
 (provide 'config/format)
+;;; format.el ends here

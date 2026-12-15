@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; feed.el --- RSS feed configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Elfeed and feed protocol configuration.
+
+;;; Code:
 
 (use-package elfeed
   :ensure t
@@ -28,3 +33,4 @@
   (elfeed-protocol-enable))
 
 (provide 'config/feed)
+;;; feed.el ends here

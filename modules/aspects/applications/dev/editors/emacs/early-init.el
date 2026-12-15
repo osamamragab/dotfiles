@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; early-init.el --- Early Emacs initialization -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Early startup settings applied before package initialization.
+
+;;; Code:
 
 (setopt package-enable-at-startup nil
   inhibit-startup-screen t
@@ -55,3 +60,4 @@
 (set-fontset-font t 'emoji (font-spec :family "emoji") nil 'prepend)
 
 (setenv "LSP_USE_PLISTS" "true")
+;;; early-init.el ends here

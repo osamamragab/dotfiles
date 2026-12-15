@@ -1,9 +1,16 @@
-;;; -*- lexical-binding: t; -*-
+;;; llms.el --- LLM integration configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Configuration for GPTel and ECA LLM integrations.
+
+;;; Code:
 
 (use-package gptel
   :config
+  (defvar my/--openrouter-key nil
+    "Cached OpenRouter API key.")
   (defun my/openrouter-api-key ()
-    "Read OpenRouter API key from pass"
+    "Read the OpenRouter API key from pass."
     (or (bound-and-true-p my/--openrouter-key)
       (setopt my/--openrouter-key
         (string-trim
@@ -24,3 +31,4 @@
   :vc (:url "https://github.com/editor-code-assistant/eca-emacs" :rev :newest))
 
 (provide 'config/llms)
+;;; llms.el ends here

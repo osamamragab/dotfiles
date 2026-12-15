@@ -1,7 +1,14 @@
-;;; -*- lexical-binding: t; -*-
+;;; modal.el --- Modal editing configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Evil mode and modal editing keybindings.
+
+;;; Code:
 
 (use-package evil
   :demand t
+  :bind (:map evil-insert-state-map
+          ("C-h" . #'evil-delete-backward-char-and-join))
   :init
   (setopt evil-want-integration t
     evil-want-keybinding nil
@@ -15,21 +22,18 @@
     evil-kill-on-visual-paste nil
     evil-visual-update-x-selection-p nil)
   :config
-  (evil-mode 1)
   (evil-global-set-key 'motion "j" 'evil-next-visual-line)
   (evil-global-set-key 'motion "k" 'evil-previous-visual-line)
   (evil-set-initial-state 'messages-buffer-mode 'normal)
-  :bind
-  (:map evil-insert-state-map
-    ("C-h" . #'evil-delete-backward-char-and-join)))
+  (evil-mode 1))
 
 (use-package evil-collection
   :after (evil)
   :demand t
-  :config
-  (evil-collection-init)
   :custom
-  (evil-collection-want-unimpaired-p t))
+  (evil-collection-want-unimpaired-p t)
+  :config
+  (evil-collection-init))
 
 (use-package general
   :demand t
@@ -182,10 +186,10 @@
   :init
   (undo-fu-session-global-mode 1)
   :custom
-  (undo-fu-session-directory
-    (expand-file-name "undo-fu-session" user-emacs-directory)))
+  (undo-fu-session-directory (expand-file-name "undo-fu-session" user-emacs-directory)))
 
 (keymap-global-set "C-=" #'text-scale-increase)
 (keymap-global-set "C--" #'text-scale-decrease)
 
 (provide 'config/modal)
+;;; modal.el ends here

@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; pdf.el --- PDF viewing configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; PDF Tools viewing and keybindings.
+
+;;; Code:
 
 (use-package pdf-tools
   :magic ("%PDF" . pdf-view-mode)
@@ -34,3 +39,4 @@
     pdf-annot-activate-created-annotations t))
 
 (provide 'config/pdf)
+;;; pdf.el ends here

@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; treesitter.el --- Tree-sitter configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Tree-sitter grammars and tree-sitter major modes.
+
+;;; Code:
 
 (use-package treesit
   :ensure nil
@@ -25,3 +30,4 @@
   :mode "\\.svelte\\'")
 
 (provide 'config/treesitter)
+;;; treesitter.el ends here

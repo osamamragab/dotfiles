@@ -6,25 +6,27 @@
 ;;; Code:
 
 ;; satisfy the byte-compiler
-(defvar magit-status-mode-map)
 (defvar magit-log-mode-map)
 (defvar magit-diff-mode-map)
+(defvar magit-status-mode-map)
 
 (use-package magit
   :hook (git-commit-mode . evil-insert-state)
   :commands (magit-status
-             magit-git-current-branch
-             magit-display-buffer-fullframe-status-v1
-             magit-restore-window-configuration
-             magit-push)
+              magit-git-current-branch
+              magit-display-buffer-fullframe-status-v1
+              magit-restore-window-configuration
+              magit-push)
   :bind (:map magit-status-mode-map
-         ("p" . magit-push)
-         ("SPC" . nil)
-         :map magit-log-mode-map
-         ("SPC" . nil)
-         :map magit-diff-mode-map
-         ("SPC" . nil))
+          ("p" . magit-push)
+          ("SPC" . nil)
+          :map magit-log-mode-map
+          ("SPC" . nil)
+          :map magit-diff-mode-map
+          ("SPC" . nil))
   :custom
+  (magit-diff-refine-hunk 'all)
+  (magit-diff-refine-ignore-whitespace t)
   (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1)
   (magit-bury-buffer-function #'magit-restore-window-configuration))
 
@@ -47,8 +49,8 @@
 
 (use-package git-modes
   :mode (("/\\.gitignore\\'" . gitignore-mode)
-         ("/\\.gitconfig\\'" . gitconfig-mode)
-         ("/\\.gitattributes\\'" . gitattributes-mode)))
+          ("/\\.gitconfig\\'" . gitconfig-mode)
+          ("/\\.gitattributes\\'" . gitattributes-mode)))
 
 (provide 'config/git)
 ;;; git.el ends here

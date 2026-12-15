@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; init.el --- Emacs initialization -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Main Emacs initialization file.  Loads packages and config modules.
+
+;;; Code:
 
 (setopt use-package-always-defer t
   use-package-always-ensure t)
@@ -180,3 +185,4 @@
   (let ((file (expand-file-name "lisp/config/mu4e.el" user-emacs-directory)))
     (when (file-exists-p file)
       (load file nil 'nomessage t))))
+;;; init.el ends here

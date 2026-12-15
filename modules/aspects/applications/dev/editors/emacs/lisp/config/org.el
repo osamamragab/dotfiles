@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; org.el --- Org mode configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Configuration for Org mode, Org-roam, and related packages.
+
+;;; Code:
 
 (use-package org
   :ensure nil
@@ -103,3 +108,4 @@
     (add-to-list 'org-export-backends 'typst)))
 
 (provide 'config/org)
+;;; org.el ends here

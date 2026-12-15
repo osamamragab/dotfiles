@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t -*-
+;;; tramp.el --- TRAMP remote editing configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Remote file access and TRAMP performance tweaks.
+
+;;; Code:
 
 (use-package tramp
   :ensure nil
@@ -36,3 +41,4 @@
   :custom (auth-source-save-behavior nil))
 
 (provide 'config/tramp)
+;;; tramp.el ends here

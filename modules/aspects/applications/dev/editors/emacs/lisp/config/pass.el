@@ -1,4 +1,9 @@
-;;; -*- lexical-binding: t; -*-
+;;; pass.el --- Password store configuration -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Pass integration for password-store.
+
+;;; Code:
 
 (use-package pass
   :bind (:map pass-mode-map
@@ -13,3 +18,4 @@
 	   (inhibit-same-window . t))))
 
 (provide 'config/pass)
+;;; pass.el ends here
