@@ -8,6 +8,19 @@
   (org-directory "~/src/notes")
   (org-agenda-files (list (expand-file-name "agenda.org" org-directory)))
   (org-log-done 'time)
+  (org-refile-targets '((org-agenda-files :maxlevel . 3)))
+  (org-refile-use-outline-path 'file)
+  (org-outline-path-complete-in-steps nil)
+  (org-capture-templates
+    `(("t" "Task" entry
+        (file+headline ,(expand-file-name "agenda.org" org-directory) "Tasks")
+        "* TODO %?\n  %a")
+       ("n" "Note" entry
+        (file+headline ,(expand-file-name "notes.org" org-directory) "Notes")
+        "* %?\n  %U")
+       ("l" "Link" entry
+        (file+headline ,(expand-file-name "notes.org" org-directory) "Links")
+        "* %? :link:\n  %U\n  %a")))
   (org-startup-indented t)
   (org-hide-leading-stars t)
   (org-return-follows-link t)
@@ -69,7 +82,6 @@
   (org-roam-db-location (expand-file-name "org-roam.db" org-roam-directory))
   (org-roam-completion-everywhere t)
   (org-roam-database-connector 'sqlite-builtin)
-  (org-roam-v2-ack t)
   :config
   (unless (file-exists-p org-roam-directory)
 	(make-directory org-roam-directory t)))
