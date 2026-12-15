@@ -65,7 +65,7 @@
              else "nil"
            })
            (smtpmail-smtp-server . ${quote a.smtp.host})
-           (smtpmail-smtp-service . ${quote a.smtp.port})
+           (smtpmail-smtp-service . ${lib.toString a.smtp.port})
            (smtpmail-stream-type . ${
              if a.smtp.tls.useStartTls
              then "starttls"

@@ -6,20 +6,11 @@
       user,
       config,
       ...
-    }: let
-      inherit (config.accounts) email;
-      inherit (user.identity) accounts;
-      cfg = config.programs.mbsync;
-      mailDirPaths =
-        email.accounts
-        |> lib.mapAttrsToList (_: account: lib.escapeShellArg account.maildir.absPath)
-        |> lib.concatStringsSep " ";
-      lockFile = "${config.xdg.cacheHome}/mailsync.lock";
-    in {
+    }: {
       programs.mbsync.enable = true;
 
       accounts.email.accounts =
-        accounts
+        user.identity.accounts
         |> lib.mapAttrs (_: _: {
           mbsync = {
             enable = true;
@@ -46,11 +37,22 @@
       home.packages = [
         (pkgs.writeShellApplication {
           name = "mailsync";
-          runtimeInputs = [cfg.package pkgs.coreutils pkgs.util-linux];
-          text = ''
+          runtimeInputs = [
+            config.programs.mbsync.package
+            pkgs.coreutils
+            pkgs.util-linux
+          ];
+          text = let
+            mailDirPaths =
+              config.accounts.email.accounts
+              |> lib.mapAttrsToList (_: account: lib.escapeShellArg account.maildir.absPath)
+              |> lib.concatStringsSep " ";
+            lockFile = "${config.xdg.cacheHome}/mailsync.lock";
+          in ''
             ${lib.optionalString (mailDirPaths != "") "mkdir -p ${mailDirPaths}"}
             mkdir -p ${lib.escapeShellArg (lib.dirOf lockFile)}
-            exec flock -n ${lib.escapeShellArg lockFile} mbsync -aV
+            [ "$#" -eq 0 ] && exec flock -n ${lib.escapeShellArg lockFile} mbsync -aV
+            exec flock -w 60 ${lib.escapeShellArg lockFile} mbsync "$@"
           '';
         })
       ];

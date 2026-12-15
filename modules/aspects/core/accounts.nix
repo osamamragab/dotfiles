@@ -36,7 +36,10 @@
               host =
                 if account.flavor == "gmail.com"
                 then "imap.gmail.com"
-                else lib.last (lib.splitString "@" account.address);
+                else
+                  account.address
+                  |> lib.splitString "@"
+                  |> lib.last;
               port = 993;
               tls = {
                 enable = true;
@@ -47,7 +50,10 @@
               host =
                 if account.flavor == "gmail.com"
                 then "smtp.gmail.com"
-                else lib.last (lib.splitString "@" account.address);
+                else
+                  account.address
+                  |> lib.splitString "@"
+                  |> lib.last;
               port = 465;
               tls = {
                 enable = true;

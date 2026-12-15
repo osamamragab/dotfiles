@@ -11,8 +11,7 @@
     }: let
       accounts = user.identity.accounts;
       iniFormat = pkgs.formats.iniWithGlobalSection {};
-      mbsyncBin = lib.getExe config.programs.mbsync.package;
-      passBin = lib.getExe config.programs.password-store.package;
+      mailsyncBin = "${config.home.profileDirectory}/bin/mailsync";
     in {
       programs.aerc = {
         enable = true;
@@ -74,8 +73,8 @@
           };
           hooks = {
             mail-received = ''${lib.getExe pkgs.libnotify} -a "[$AERC_ACCOUNT/$AERC_FOLDER] New mail from $AERC_FROM_NAME" "$AERC_SUBJECT"'';
-            mail-added = ''${mbsyncBin} "$AERC_ACCOUNT:$AERC_FOLDER" &'';
-            mail-deleted = ''${mbsyncBin} "$AERC_ACCOUNT:$AERC_FOLDER" &'';
+            mail-added = ''${mailsyncBin} "$AERC_ACCOUNT:$AERC_FOLDER" &'';
+            mail-deleted = ''${mailsyncBin} "$AERC_ACCOUNT:$AERC_FOLDER" &'';
           };
           templates = {
             template-dirs = "${config.xdg.dataHome}/aerc/templates/";
@@ -264,33 +263,17 @@
                 then lib.replaceString "@" "%40" account.address
                 else lib.removeSuffix "@${smtpHost}" account.address;
               outgoing = "smtps://${smtpUser}@${smtpHost}";
-              folderMapFile =
-                if account.flavor == "gmail.com"
-                then "folder-map-gmail.conf"
-                else "folder-map.conf";
-              folderMap = "${config.xdg.configHome}/aerc/${folderMapFile}";
-            in {
-              inherit outgoing;
-              outgoing-cred-cmd = "${passBin} mail/${account.address} | sed 1q";
-              maildir-account-path = account.address;
-              folder-map = folderMap;
-            };
+            in
+              {inherit outgoing;}
+              // lib.optionalAttrs (account.flavor == "gmail.com") {
+                folder-map = "${config.xdg.configHome}/aerc/folder-map-gmail.conf";
+              };
           };
         });
 
       xdg = {
         mimeApps.defaultApplications = lib.genAttrs ["x-scheme-handler/mailto"] (_: ["aerc.desktop"]);
         configFile = {
-          "aerc/folder-map.conf".source = iniFormat.generate "aerc-folder-map.conf" {
-            globalSection = {
-              All = "not tag:archived and not tag:deleted and not tag:spam";
-              Inbox = "tag:inbox and not tag:archived and not tag:deleted and not tag:spam";
-              Todo = "tag:todo and not tag:archived and not tag:deleted";
-              Archive = "tag:archived";
-              Sent = "tag:sent";
-              Spam = "tag:spam";
-            };
-          };
           "aerc/folder-map-gmail.conf".source = iniFormat.generate "aerc-folder-map-gmail.conf" {
             globalSection = {
               Inbox = "INBOX";
