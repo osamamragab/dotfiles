@@ -43,11 +43,7 @@
         accounts.admin.passwordFile = config.sops.secrets.copyparty_admin_password.path;
         volumes = {
           "/" = {
-            path = "/srv/copyparty/data";
-            access.rwmd = ["admin"];
-          };
-          "/media" = {
-            path = "/media";
+            path = "/media/copyparty";
             access.rwmd = ["admin"];
           };
         };
@@ -57,8 +53,9 @@
 
       systemd = {
         services.copyparty.serviceConfig.UMask = lib.mkForce "0007";
+        services.copyparty.unitConfig.RequiresMountsFor = ["/media/copyparty"];
         tmpfiles.rules = [
-          "d /srv/copyparty 0755 ${user.name} ${user.group} -"
+          "d /media/copyparty 0750 ${user.name} ${user.group} -"
         ];
       };
     };

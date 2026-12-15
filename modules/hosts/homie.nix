@@ -14,7 +14,7 @@
         media = {
           device = "/dev/disk/by-id/ata-ST500VM000-1SD101_ZC614KPF";
           mountpoint = "/media";
-          postMountHook = "chown root:media /media && chmod 2770 /media";
+          postMountHook = "chown root:root /media && chmod 0755 /media";
         };
       };
     };
@@ -54,7 +54,7 @@
         "sd_mod"
       ];
 
-      systemd.tmpfiles.rules = ["d /media 2770 root media -"];
+      systemd.tmpfiles.rules = ["d /media 0755 root root -"];
       users.groups.media.members = host.users |> lib.mapAttrsToList (_: u: u.userName);
     };
   };

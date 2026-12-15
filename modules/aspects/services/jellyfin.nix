@@ -32,7 +32,7 @@
         enable = true;
         openFirewall = false;
         dataDir = "/srv/jellyfin";
-        cacheDir = "/srv/jellyfin/cache";
+        cacheDir = "/media/jellyfin/cache";
         forceEncodingConfig = true;
         hardwareAcceleration = lib.mkIf hasGraphics {
           enable = true;
@@ -48,6 +48,7 @@
       systemd = {
         tmpfiles.rules = [
           "d ${cfg.dataDir} 0755 ${user.name} ${user.group} -"
+          "d ${cfg.cacheDir} 0750 ${user.name} ${user.group} -"
         ];
         services.jellyfin-bootstrap-admin = {
           description = "Complete the Jellyfin startup wizard";

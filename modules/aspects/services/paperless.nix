@@ -43,8 +43,8 @@
         passwordFile = config.sops.secrets.paperless_admin_password.path;
         environmentFile = config.sops.templates.paperless_env.path;
         dataDir = "/srv/paperless";
-        mediaDir = "/srv/paperless/media";
-        consumptionDir = "/srv/paperless/consume";
+        mediaDir = "/media/paperless/media";
+        consumptionDir = "/media/paperless/consume";
         settings = {
           PAPERLESS_OCR_LANGUAGE = "eng";
         };
@@ -52,13 +52,14 @@
 
       users.users.${cfg.user}.extraGroups = lib.optional (config.users.groups ? "media") "media";
 
-      systemd.tmpfiles.rules =
-        [
-          cfg.dataDir
-          cfg.mediaDir
-          cfg.consumptionDir
-        ]
-        |> lib.map (dir: "d ${dir} 0755 ${user.name} ${user.group} -");
+      systemd.tmpfiles.rules = let
+        rule = mode: dir: "d ${dir} ${mode} ${user.name} ${user.group} -";
+      in [
+        (rule "0750" "/media/paperless")
+        (rule "0755" cfg.dataDir)
+        (rule "0750" cfg.mediaDir)
+        (rule "0750" cfg.consumptionDir)
+      ];
     };
   };
 }

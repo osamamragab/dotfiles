@@ -32,7 +32,7 @@
         host = "127.0.0.1";
         port = 2283;
         openFirewall = false;
-        mediaLocation = "/srv/immich";
+        mediaLocation = "/media/immich";
         database.enable = true;
         redis.enable = true;
         machine-learning.enable = true;
@@ -44,8 +44,9 @@
 
       systemd = {
         tmpfiles.rules = [
-          "d ${cfg.mediaLocation} 0755 ${user.name} ${user.group} -"
+          "d ${cfg.mediaLocation} 0750 ${user.name} ${user.group} -"
         ];
+        services.immich-server.unitConfig.RequiresMountsFor = [cfg.mediaLocation];
         services.immich-bootstrap-admin = {
           description = "Create the first Immich admin account";
           wantedBy = [config.systemd.targets.multi-user.name];
