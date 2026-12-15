@@ -1,5 +1,5 @@
 {lib, ...}: {
-  den.aspects.desktop.kanshi = {
+  den.aspects.applications.wayland.kanshi = {
     settings = {
       outputs = lib.mkOption {
         type = lib.types.attrsOf (lib.types.submodule {

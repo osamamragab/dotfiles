@@ -26,14 +26,14 @@
         };
       };
     };
-  };
 
-  den.aspects.network.syncthing.tray = {
-    homeManager = {
-      services.syncthing = {
-        tray = {
-          enable = true;
-          command = "syncthingtray --wait";
+    tray = {
+      homeManager = {
+        services.syncthing = {
+          tray = {
+            enable = true;
+            command = "syncthingtray --wait";
+          };
         };
       };
     };

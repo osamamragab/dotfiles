@@ -1,5 +1,5 @@
 {
-  den.aspects.desktop.fuzzel = {
+  den.aspects.applications.wayland.fuzzel = {
     homeManager = {
       lib,
       config,

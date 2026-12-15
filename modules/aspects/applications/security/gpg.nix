@@ -54,10 +54,6 @@
           program = lib.mkDefault "pinentry-curses";
         };
       };
-
-      home.packages =
-        [config.services.gpg-agent.pinentry.package]
-        ++ lib.optional (config.services.gpg-agent.pinentry.program == "pinentry-gnome3") pkgs.gcr_4;
     };
   };
 }

@@ -20,40 +20,67 @@
     };
   };
 
-  den.aspects.desktop.noctalia = {
-    nixos = {
+  den.aspects.applications.wayland.noctalia = let
+    getHomeManagerConfig = {
       lib,
       config,
-      host,
-      ...
-    }: let
-      hm =
-        config.home-manager.users
-        |> lib.filterAttrs (_: u: u.programs.noctalia.enable or false)
-        |> lib.attrNames
-        |> lib.head
-        |> (name: config.home-manager.users.${name});
-      cfg = hm.programs.noctalia;
-    in {
-      imports = [inputs.noctalia-greeter.nixosModules.default];
+    }:
+      config.home-manager.users
+      |> lib.filterAttrs (_: u: u.programs.noctalia.enable or false)
+      |> lib.attrNames
+      |> lib.head
+      |> (name: config.home-manager.users.${name});
+  in {
+    greeter = {
+      nixos = {
+        lib,
+        config,
+        host,
+        ...
+      }: let
+        hm = getHomeManagerConfig {inherit lib config;};
+        cfg = hm.programs.noctalia;
+      in {
+        imports = [inputs.noctalia-greeter.nixosModules.default];
 
-      services.displayManager.noctalia-greeter = {
-        enable = true;
-        greeter-args = "";
-        settings = {
-          cursor = lib.mkIf (hm.stylix.cursor != null) {
-            path = lib.toString hm.stylix.cursor.package;
-            size = hm.stylix.cursor.size;
-            theme = hm.stylix.cursor.name;
+        services.displayManager.noctalia-greeter = {
+          enable = true;
+          greeter-args = "";
+          settings = {
+            cursor = lib.mkIf (hm.stylix.cursor != null) {
+              path = lib.toString hm.stylix.cursor.package;
+              size = hm.stylix.cursor.size;
+              theme = hm.stylix.cursor.name;
+            };
+            keyboard =
+              host.settings.desktop.keyboard
+              |> lib.filterAttrs (_: v: v != "");
+            idle.timeout = cfg.settings.idle.behavior.lock.timeout;
+            appearance.hide_logo = true;
           };
-          keyboard =
-            host.settings.desktop.keyboard
-            |> lib.filterAttrs (_: v: v != "");
-          idle.timeout = cfg.settings.idle.behavior.lock.timeout;
-          appearance.hide_logo = true;
         };
       };
 
+      homeManager = {
+        lib,
+        config,
+        ...
+      }: {
+        programs.noctalia.settings.shell.greeter_sync = lib.mkIf config.programs.noctalia.enable {
+          auto_sync = true;
+          privilege_command = "pkexec";
+        };
+      };
+    };
+
+    nixos = {
+      lib,
+      config,
+      ...
+    }: let
+      hm = getHomeManagerConfig {inherit lib config;};
+      cfg = hm.programs.noctalia;
+    in {
       programs.gpu-screen-recorder.enable = cfg.settings.plugins.enabled |> lib.elem "noctalia/screen_recorder";
     };
 
@@ -68,7 +95,6 @@
       cfg = config.programs.noctalia;
       plugins = cfg.settings.plugins.enabled;
       ppcBin = lib.getExe' pkgs.power-profiles-daemon "powerprofilesctl";
-      bukuBin = lib.getExe pkgs.buku;
       kanshiBin = lib.getExe' config.services.kanshi.package "kanshictl";
       kanshiOutputs =
         config.services.kanshi.settings
@@ -203,10 +229,6 @@
             date_format = "%A, %F";
             polkit_agent = true;
             shadow.alpha = 0.15;
-            greeter_sync = {
-              auto_sync = true;
-              privilege_command = "pkexec";
-            };
             panel = {
               open_near_click_control_center = true;
               open_near_click_session = true;
@@ -259,15 +281,6 @@
                   freeform = false;
                   command = " pass menu -l";
                   exec = "pass menu {selection}";
-                };
-                bookmarks = {
-                  label = "Bookmarks";
-                  glyph = "bookmark";
-                  prefix = "boo";
-                  global = false;
-                  freeform = false;
-                  command = "${bukuBin} --nostdin -p -f 4 | sed 's/\t/ /g'";
-                  exec = "echo '{selection}' | cut -d ' ' -f 1 | xargs -r buku --nostdin -o";
                 };
                 power-profiles = lib.mkIf (osConfig.services.power-profiles-daemon.enable or false) {
                   label = "Power Profiles";

@@ -1,11 +1,21 @@
-{inputs, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   flake-file.inputs.mangowm.url = "github:mangowm/mango";
 
   den.aspects.desktop.mango = {
+    includes = with den.aspects; [
+      desktop.xdg
+      applications.wayland.noctalia
+      applications.wayland.noctalia.greeter
+      applications.security.gnome-keyring
+    ];
+
     nixos = {
       programs.mango.enable = true;
       programs.dconf.enable = true;
-      services.gnome.gnome-keyring.enable = true;
       services.logind.settings.Login.HandlePowerKey = "ignore";
     };
 
@@ -434,16 +444,6 @@
             ++ lib.optional (osConfig.services.keyd.enable or false) (lib.getExe' pkgs.keyd "keyd-application-mapper")
             ++ lib.optional (config.programs.noctalia.enable or false) noctaliaBin;
         };
-      };
-
-      services.gpg-agent.pinentry = {
-        package = pkgs.pinentry-gnome3;
-        program = "pinentry-gnome3";
-      };
-
-      services.gnome-keyring = {
-        enable = true;
-        components = [];
       };
 
       xdg.portal = {
