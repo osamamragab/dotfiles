@@ -11,7 +11,7 @@
       accounts = user.identity.accounts;
       email = config.accounts.email;
       quote = lib.toJSON;
-      passBin = lib.getExe config.programs.password-store.package;
+      mailsyncBin = "${config.home.profileDirectory}/bin/mailsync";
       accountNames =
         (accounts
           |> lib.attrNames
@@ -85,29 +85,43 @@
 
           (require 'auth-source)
 
+          ;; (user, smtp host, the account's passwordCommand as one shell command)
           (defvar my/mail-pass-accounts '(${
             accountNames
-            |> lib.map (name: "(${quote email.accounts.${name}.address} ${quote email.accounts.${name}.smtp.host})")
+            |> lib.map (name: let
+              a = email.accounts.${name};
+              command = lib.concatStringsSep " " a.passwordCommand;
+            in "(${quote a.address} ${quote a.smtp.host} ${quote command})")
             |> lib.concatStringsSep " "
           }))
 
-          (defun my/mail-pass--entry (spec)
-            "Return the pass entry for SPEC, or nil when it is not a configured account."
-            (let ((user (plist-get spec :user))
-                  (host (plist-get spec :host)))
-              (when (and (stringp user)
-                         (stringp host)
-                         (member (list user host) my/mail-pass-accounts))
-                (concat "mail/" user))))
+          (defun my/mail-pass--command (user host)
+            "Return the password command configured for USER at HOST, or nil."
+            (let (found)
+              (dolist (spec my/mail-pass-accounts found)
+                (when (and (equal (nth 0 spec) user)
+                           (equal (nth 1 spec) host))
+                  (setq found (nth 2 spec))))))
+
+          (defun my/mail-pass--secret (command)
+            "Run COMMAND through a shell and return its first line, or nil."
+            (with-temp-buffer
+              (when (eq 0 (call-process shell-file-name nil (list t nil) nil
+                                        shell-command-switch command))
+                (goto-char (point-min))
+                (let ((secret (buffer-substring-no-properties
+                               (point-min) (line-end-position))))
+                  (unless (string= secret "") secret)))))
 
           (defun my/mail-pass-search (&rest spec)
-            "auth-source backend that reads mail passwords from pass."
-            (let ((entry (my/mail-pass--entry spec)))
-              (when entry
+            "auth-source backend that runs each account's passwordCommand."
+            (let ((command (my/mail-pass--command (plist-get spec :user)
+                                                  (plist-get spec :host))))
+              (when command
                 (let ((secret (condition-case nil
-                                  (car (process-lines ${quote passBin} "show" entry))
+                                  (my/mail-pass--secret command)
                                 (error
-                                 (message "pass: no secret for %s" entry)
+                                 (message "pass: no secret for %s" (plist-get spec :user))
                                  nil))))
                   (when (and (stringp secret) (not (string= secret "")))
                     (list (list :host (plist-get spec :host)
@@ -126,8 +140,11 @@
           (add-hook 'auth-source-backend-parser-functions #'my/mail-pass-backend)
           (add-to-list 'auth-sources 'pass-mail)
 
-          (when (require 'mu4e nil t)
-            (setq mu4e-get-mail-command "mailsync"
+          ;; lazy: mu4e is autoloaded, so M-x mu4e still works
+          (autoload 'mu4e "mu4e" "If mu4e is not running yet, start it." t)
+
+          (with-eval-after-load 'mu4e
+            (setq mu4e-get-mail-command ${quote (lib.escapeShellArg mailsyncBin)}
                   mu4e-update-interval nil
                   mu4e-change-filenames-when-moving t
                   message-send-mail-function 'smtpmail-send-it
