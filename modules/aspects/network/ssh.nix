@@ -1,4 +1,8 @@
-{lib, den, ...}: {
+{
+  lib,
+  den,
+  ...
+}: {
   den.aspects.network.ssh = {
     user = {host, ...}: {
       openssh.authorizedKeys.keys =
@@ -15,9 +19,7 @@
       lib,
       host,
       ...
-    }: let
-      userNames = host.users |> lib.mapAttrsToList (_: u: u.userName);
-    in {
+    }: {
       services.openssh = {
         enable = true;
         openFirewall = lib.mkDefault false;
@@ -27,14 +29,14 @@
           PasswordAuthentication = false;
           KbdInteractiveAuthentication = false;
           PermitRootLogin = "no";
-          AllowUsers = userNames;
+          AllowUsers = host.users |> lib.mapAttrsToList (_: u: u.userName);
           MaxAuthTries = 3;
           PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
         };
       };
     };
 
-    homeManager = {pkgs, ...}: {
+    homeManager = {
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;

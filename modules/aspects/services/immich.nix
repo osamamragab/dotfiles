@@ -43,9 +43,15 @@
         ++ lib.optional (config.users.groups ? "media") "media";
 
       systemd = {
-        tmpfiles.rules = [
-          "d ${cfg.mediaLocation} 0750 ${user.name} ${user.group} -"
-        ];
+        tmpfiles.settings = {
+          "05-immich-media" = {
+            ${cfg.mediaLocation}.d = {
+              mode = "0750";
+              user = user.name;
+              group = user.group;
+            };
+          };
+        };
         services.immich-server.unitConfig.RequiresMountsFor = [cfg.mediaLocation];
         services.immich-bootstrap-admin = {
           description = "Create the first Immich admin account";

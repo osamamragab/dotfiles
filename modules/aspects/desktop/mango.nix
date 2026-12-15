@@ -1,6 +1,6 @@
 {
-  den,
   inputs,
+  den,
   ...
 }: {
   flake-file.inputs.mangowm.url = "github:mangowm/mango";

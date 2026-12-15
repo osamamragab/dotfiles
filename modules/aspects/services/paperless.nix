@@ -52,14 +52,27 @@
 
       users.users.${cfg.user}.extraGroups = lib.optional (config.users.groups ? "media") "media";
 
-      systemd.tmpfiles.rules = let
-        rule = mode: dir: "d ${dir} ${mode} ${user.name} ${user.group} -";
-      in [
-        (rule "0750" "/media/paperless")
-        (rule "0755" cfg.dataDir)
-        (rule "0750" cfg.mediaDir)
-        (rule "0750" cfg.consumptionDir)
-      ];
+      systemd.tmpfiles.settings = {
+        "05-paperless-data" = {
+          ${cfg.dataDir}.d = {
+            mode = "0755";
+            user = user.name;
+            group = user.group;
+          };
+        };
+        "05-paperless-media" =
+          lib.genAttrs [
+            (lib.dirOf cfg.mediaDir)
+            cfg.mediaDir
+            cfg.consumptionDir
+          ] (_: {
+            d = {
+              mode = "0750";
+              user = user.name;
+              group = user.group;
+            };
+          });
+      };
     };
   };
 }

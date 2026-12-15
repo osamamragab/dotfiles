@@ -42,6 +42,7 @@
     nixos = {
       lib,
       host,
+      config,
       ...
     }: {
       services.tailscale.useRoutingFeatures = "server";
@@ -54,8 +55,17 @@
         "sd_mod"
       ];
 
-      systemd.tmpfiles.rules = ["d /media 0755 root root -"];
       users.groups.media.members = host.users |> lib.mapAttrsToList (_: u: u.userName);
+
+      systemd.tmpfiles.settings = {
+        "05-media-drive" = {
+          "/media".d = {
+            mode = "0755";
+            user = "root";
+            group = config.users.groups.media.name;
+          };
+        };
+      };
     };
   };
 }

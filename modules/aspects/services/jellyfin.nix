@@ -32,7 +32,7 @@
         enable = true;
         openFirewall = false;
         dataDir = "/srv/jellyfin";
-        cacheDir = "/media/jellyfin/cache";
+        cacheDir = "/srv/jellyfin/cache";
         forceEncodingConfig = true;
         hardwareAcceleration = lib.mkIf hasGraphics {
           enable = true;
@@ -46,10 +46,20 @@
         ++ lib.optional (config.users.groups ? "media") "media";
 
       systemd = {
-        tmpfiles.rules = [
-          "d ${cfg.dataDir} 0755 ${user.name} ${user.group} -"
-          "d ${cfg.cacheDir} 0750 ${user.name} ${user.group} -"
-        ];
+        tmpfiles.settings = {
+          "05-jellyfin-data" = {
+            ${cfg.dataDir}.d = {
+              mode = "0755";
+              user = user.name;
+              group = user.group;
+            };
+            ${cfg.cacheDir}.d = {
+              mode = "0750";
+              user = user.name;
+              group = user.group;
+            };
+          };
+        };
         services.jellyfin-bootstrap-admin = {
           description = "Complete the Jellyfin startup wizard";
           wantedBy = [config.systemd.targets.multi-user.name];
