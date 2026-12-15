@@ -118,15 +118,15 @@ in {
                     default = config.name;
                     description = "User's full/display name";
                   };
-                  email = lib.mkOption {
+                  gpgKey = lib.mkOption {
                     type = lib.types.nullOr lib.types.str;
-                    default = let
-                      primary = lib.filter (account: config.accounts.${account}.primary) (lib.attrNames config.accounts);
-                    in
-                      if primary == []
-                      then null
-                      else config.accounts.${builtins.head primary}.address;
-                    description = "User's primary email address, taken from the account marked primary";
+                    default = null;
+                    description = "User's GPG key ID";
+                  };
+                  sshKey = lib.mkOption {
+                    type = lib.types.nullOr lib.types.str;
+                    default = null;
+                    description = "User's SSH public key";
                   };
                   accounts = lib.mkOption {
                     type = lib.types.attrsOf (lib.types.submodule {
@@ -149,16 +149,6 @@ in {
                     });
                     default = {};
                     description = "Email accounts, keyed by account name";
-                  };
-                  gpgKey = lib.mkOption {
-                    type = lib.types.nullOr lib.types.str;
-                    default = null;
-                    description = "User's GPG key ID";
-                  };
-                  sshKey = lib.mkOption {
-                    type = lib.types.nullOr lib.types.str;
-                    default = null;
-                    description = "User's SSH public key";
                   };
                 };
               });
