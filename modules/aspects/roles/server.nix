@@ -3,10 +3,6 @@
     includes = with den.aspects; [
       roles.default
 
-      applications.security.gpg
-      applications.security.password-store
-      applications.security.utils
-
       applications.dev.shell.tmux
 
       virtualization.containers

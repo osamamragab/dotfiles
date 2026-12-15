@@ -12,7 +12,6 @@
       desktop.mango
       desktop.theme
       desktop.appimage
-      desktop.email
       desktop.udiskie
 
       applications.wayland.utils
@@ -36,6 +35,10 @@
 
       applications.browsers.firefox
       applications.browsers.chromium
+
+      applications.email.mbsync
+      applications.email.aerc
+      applications.email.mu4e
 
       applications.messaging.discord
       applications.messaging.telegram

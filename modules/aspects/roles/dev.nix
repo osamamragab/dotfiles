@@ -32,9 +32,6 @@
       applications.dev.documentation.info
       applications.dev.documentation.nixos
       applications.dev.documentation.tldr
-
-      applications.security.gpg
-      applications.security.utils
     ];
   };
 }

@@ -9,6 +9,7 @@
       core.utils
       core.locale
       core.security
+      core.accounts
 
       hardware.firmware
       hardware.performance
@@ -36,6 +37,10 @@
       applications.shell.fastfetch
       applications.shell.search
       applications.shell.utils
+
+      applications.security.gpg
+      applications.security.password-store
+      applications.security.utils
 
       den.aspects.applications.dev.git
       den.aspects.applications.dev.editors.vis

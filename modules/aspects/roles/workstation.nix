@@ -4,10 +4,6 @@
       roles.default
       roles.desktop
 
-      applications.security.gpg
-      applications.security.utils
-      applications.security.password-store
-
       applications.media.cad
       applications.media.lmms
       applications.media.printing
