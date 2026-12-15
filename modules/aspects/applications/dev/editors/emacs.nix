@@ -18,8 +18,6 @@
       config,
       ...
     }: let
-      cfg = config.programs.emacs;
-      scfg = config.services.emacs;
       configPath = ./emacs;
     in {
       programs.emacs = {
@@ -35,8 +33,7 @@
       };
 
       services.emacs = {
-        enable = cfg.enable;
-        package = cfg.package;
+        enable = true;
         defaultEditor = lib.mkDefault true;
         client = {
           enable = true;
@@ -52,6 +49,10 @@
       };
 
       home = {
+        shellAliases = {
+          e = "emacs";
+          emacs = "emacsclient -cna emacs";
+        };
         packages = [
           pkgs.shellcheck
           (pkgs.aspellWithDicts (d: [d.en]))
@@ -66,22 +67,19 @@
           pkgs.epub-thumbnailer
           pkgs.ffmpegthumbnailer
         ];
-        shellAliases =
-          {emacs = "emacsclient -cna emacs";}
-          // lib.optionalAttrs scfg.defaultEditor {e = "emacs";};
-        file.".config/emacs" = {
+      };
+
+      xdg = {
+        configFile."emacs" = {
           source = configPath;
           recursive = true;
         };
-      };
-
-      xdg.mimeApps.defaultApplications = lib.mkIf scfg.defaultEditor (
-        lib.genAttrs [
+        mimeApps.defaultApplications = lib.genAttrs [
           "text/plain"
           "text/x-c"
           "text/x-shellscript"
-        ] (_: ["emacsclient.desktop"])
-      );
+        ] (_: ["emacsclient.desktop"]);
+      };
     };
   };
 }

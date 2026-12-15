@@ -1,126 +1,19 @@
-{
-  den.aspects.desktop.email = {
+{den, ...}: {
+  den.aspects.applications.email.aerc = {
+    includes = [den.aspects.applications.email.mbsync];
+
     homeManager = {
-      pkgs,
-      lib,
       config,
+      lib,
+      pkgs,
+      user,
       ...
     }: let
-      name = "Osama Ragab";
-      gpgKey = "4F5D73863FBDBED9";
-      email = config.accounts.email;
+      accounts = user.identity.accounts;
       iniFormat = pkgs.formats.iniWithGlobalSection {};
-      passBin = lib.getExe config.programs.password-store.package;
-      mkEmailAccount = {
-        address,
-        flavor ? "plain",
-        primary ? false,
-      }: {
-        inherit primary address flavor;
-        realName = name;
-        userName = address;
-        maildir.path = address;
-        passwordCommand = "${passBin} mail/${address} | sed 1q";
-        gpg = {
-          key = gpgKey;
-          signByDefault = true;
-        };
-        signature = {
-          command = ''printf "\n\n- ${name}\n"'';
-          showSignature = "append";
-        };
-        imap = {
-          host =
-            if flavor == "gmail.com"
-            then "imap.gmail.com"
-            else lib.last (lib.splitString "@" address);
-          port = 993;
-          tls = {
-            enable = true;
-            useStartTls = false; # IMAPS, not STARTTLS
-          };
-        };
-        mbsync = {
-          enable = true;
-          create = "both";
-          expunge = "both";
-          patterns = ["*"];
-          extraConfig = {
-            account = {
-              AuthMechs = "LOGIN";
-            };
-            channel = {
-              CopyArrivalDate = "yes";
-              MaxMessages = 0;
-              ExpireUnread = "no";
-              SyncState = "*";
-            };
-            local = {
-              Subfolders = "Verbatim";
-            };
-          };
-        };
-        aerc = {
-          enable = true;
-          extraAccounts = let
-            outgoing =
-              if flavor == "gmail.com"
-              then "smtps://${lib.replaceString "@" "%40" address}@smtp.gmail.com"
-              else "smtps://${address}";
-            folderMapFile =
-              if flavor == "gmail.com"
-              then "folder-map-gmail.conf"
-              else "folder-map.conf";
-            folderMap = "${config.xdg.configHome}/aerc/${folderMapFile}";
-          in {
-            inherit outgoing;
-            outgoing-cred-cmd = "${passBin} mail/${address} | sed 1q";
-            maildir-account-path = address;
-            folder-map = folderMap;
-          };
-        };
-      };
       mbsyncBin = lib.getExe config.programs.mbsync.package;
-      mailDirPaths =
-        email.accounts
-        |> lib.mapAttrsToList (k: v: "'${email.maildirBasePath}/${v.address}'")
-        |> lib.concatStringsSep " ";
-      mailSyncScript = pkgs.writeShellScript "mailsync" ''
-        set -eu
-
-        mkdir -p ${mailDirPaths}
-
-        pidof -sqx mbsync && {
-          echo "$(basename "$0"): already running" >&2
-          exit 1
-        }
-
-        exec ${mbsyncBin} -aV
-      '';
+      passBin = lib.getExe config.programs.password-store.package;
     in {
-      accounts.email = {
-        maildirBasePath = "${config.xdg.dataHome}/mail";
-        accounts = {
-          main = mkEmailAccount {
-            primary = true;
-            address = "theosamaragab@gmail.com";
-            flavor = "gmail.com";
-          };
-          alt = mkEmailAccount {
-            address = "iosamaify@gmail.com";
-            flavor = "gmail.com";
-          };
-          disroot = mkEmailAccount {
-            address = "osamaragab@disroot.org";
-            flavor = "plain";
-          };
-          uni = mkEmailAccount {
-            address = "osamamuhammad@std.mans.edu.eg";
-            flavor = "gmail.com";
-          };
-        };
-      };
-
       programs.aerc = {
         enable = true;
         extraConfig = {
@@ -198,7 +91,7 @@
             postpone = "Drafts";
             folders-sort = "Inbox";
             cache-headers = true;
-            check-mail-cmd = lib.toString mailSyncScript;
+            check-mail-cmd = "mailsync";
           };
         };
         extraBinds = {
@@ -217,7 +110,7 @@
           };
           messages = {
             q = ":quit<Enter>";
-            u = ":exec ${lib.toString mailSyncScript}<Enter>";
+            u = ":exec mailsync<Enter>";
             ld = ":modify-labels +deleted<Enter>";
             j = ":next<Enter>";
             "<Down>" = ":next<Enter>";
@@ -359,33 +252,51 @@
         };
       };
 
-      xdg.configFile."aerc/folder-map.conf" = {
-        source = iniFormat.generate "aerc-folder-map.conf" {
-          globalSection = {
-            All = "not tag:archived and not tag:deleted and not tag:spam";
-            Inbox = "tag:inbox and not tag:archived and not tag:deleted and not tag:spam";
-            Todo = "tag:todo and not tag:archived and not tag:deleted";
-            Archive = "tag:archived";
-            Sent = "tag:sent";
-            Spam = "tag:spam";
+      accounts.email.accounts =
+        accounts
+        |> lib.mapAttrs (_: account: {
+          aerc = {
+            enable = true;
+            extraAccounts = let
+              outgoing =
+                if account.flavor == "gmail.com"
+                then "smtps://${lib.replaceString "@" "%40" account.address}@smtp.gmail.com"
+                else "smtps://${account.address}";
+              folderMapFile =
+                if account.flavor == "gmail.com"
+                then "folder-map-gmail.conf"
+                else "folder-map.conf";
+              folderMap = "${config.xdg.configHome}/aerc/${folderMapFile}";
+            in {
+              inherit outgoing;
+              outgoing-cred-cmd = "${passBin} mail/${account.address} | sed 1q";
+              maildir-account-path = account.address;
+              folder-map = folderMap;
+            };
           };
+        });
+
+      xdg.configFile."aerc/folder-map.conf".source = iniFormat.generate "aerc-folder-map.conf" {
+        globalSection = {
+          All = "not tag:archived and not tag:deleted and not tag:spam";
+          Inbox = "tag:inbox and not tag:archived and not tag:deleted and not tag:spam";
+          Todo = "tag:todo and not tag:archived and not tag:deleted";
+          Archive = "tag:archived";
+          Sent = "tag:sent";
+          Spam = "tag:spam";
         };
       };
 
-      xdg.configFile."aerc/folder-map-gmail.conf" = {
-        source = iniFormat.generate "aerc-folder-map-gmail.conf" {
-          globalSection = {
-            Inbox = "INBOX";
-            All = "[Gmail]/All Mail";
-            Sent = "[Gmail]/Sent Mail";
-            Drafts = "[Gmail]/Drafts";
-            Spam = "[Gmail]/Spam";
-            Trash = "[Gmail]/Trash";
-          };
+      xdg.configFile."aerc/folder-map-gmail.conf".source = iniFormat.generate "aerc-folder-map-gmail.conf" {
+        globalSection = {
+          Inbox = "INBOX";
+          All = "[Gmail]/All Mail";
+          Sent = "[Gmail]/Sent Mail";
+          Drafts = "[Gmail]/Drafts";
+          Spam = "[Gmail]/Spam";
+          Trash = "[Gmail]/Trash";
         };
       };
-
-      programs.mbsync.enable = true;
 
       xdg.mimeApps.defaultApplications = lib.genAttrs ["x-scheme-handler/mailto"] (_: ["aerc.desktop"]);
     };

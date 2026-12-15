@@ -109,9 +109,9 @@ in {
               description = "Per-aspect typed user settings";
             };
           }
-          ({config, ...}: {
+          {
             options.identity = lib.mkOption {
-              type = lib.types.submodule {
+              type = lib.types.submodule ({config, ...}: {
                 options = {
                   name = lib.mkOption {
                     type = lib.types.str;
@@ -120,8 +120,35 @@ in {
                   };
                   email = lib.mkOption {
                     type = lib.types.nullOr lib.types.str;
-                    default = null;
-                    description = "User's primary email address";
+                    default = let
+                      primary = lib.filter (account: config.accounts.${account}.primary) (lib.attrNames config.accounts);
+                    in
+                      if primary == []
+                      then null
+                      else config.accounts.${builtins.head primary}.address;
+                    description = "User's primary email address, taken from the account marked primary";
+                  };
+                  accounts = lib.mkOption {
+                    type = lib.types.attrsOf (lib.types.submodule {
+                      options = {
+                        address = lib.mkOption {
+                          type = lib.types.str;
+                          description = "Email address; also the maildir name and the pass entry (`mail/<address>`)";
+                        };
+                        primary = lib.mkOption {
+                          type = lib.types.bool;
+                          default = false;
+                          description = "Whether this is the default account, and the source of `identity.email`";
+                        };
+                        flavor = lib.mkOption {
+                          type = lib.types.enum ["plain" "gmail.com"];
+                          default = "plain";
+                          description = "home-manager account flavor";
+                        };
+                      };
+                    });
+                    default = {};
+                    description = "Email accounts, keyed by account name";
                   };
                   gpgKey = lib.mkOption {
                     type = lib.types.nullOr lib.types.str;
@@ -134,11 +161,11 @@ in {
                     description = "User's SSH public key";
                   };
                 };
-              };
+              });
               default = {};
               description = "User identity information";
             };
-          })
+          }
         ];
       };
     };

@@ -176,4 +176,7 @@
 
 (when (eq system-type 'gnu/linux)
   (require 'config/pdf)
-  (require 'config/pass))
+  (require 'config/pass)
+  (let ((file (expand-file-name "lisp/config/mu4e.el" user-emacs-directory)))
+    (when (file-exists-p file)
+      (load file nil 'nomessage t))))
