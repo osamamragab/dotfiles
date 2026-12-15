@@ -1,5 +1,5 @@
 {
-  den.aspects.desktop.foot = {
+  den.aspects.applications.terminals.foot = {
     homeManager = {
       lib,
       config,
@@ -31,8 +31,8 @@
             pipe-command-output = "[wl-copy] Control+Shift+c";
           };
           search-bindings = {
-            find-next = "Control+Shift+n";
-            find-prev = "Control+Shift+p";
+            find-next = "Control+n";
+            find-prev = "Control+p";
             clipboard-paste = "Control+Shift+p";
             scrollback-up-line = "Control+Shift+k";
             scrollback-down-line = "Control+Shift+j";
@@ -48,14 +48,11 @@
         };
       };
 
-      home.sessionVariables = {
-        TERMINAL = let
-          exe = lib.getExe' cfg.package;
-        in
-          if cfg.server.enable
-          then exe "footclient"
-          else exe "foot";
-      };
+      home.sessionVariables.TERMINAL = lib.mkDefault (
+        if cfg.server.enable
+        then lib.getExe' cfg.package "footclient"
+        else lib.getExe' cfg.package "foot"
+      );
 
       xdg.terminal-exec.settings.default =
         if cfg.server.enable

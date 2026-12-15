@@ -4,7 +4,9 @@
       programs.bat = {
         enable = true;
         config = {
-          map-syntax = "*.hurl:HTTP Request and Response";
+          map-syntax = [
+            "*.hurl:HTTP Request and Response"
+          ];
         };
       };
     };
