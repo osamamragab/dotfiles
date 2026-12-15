@@ -14,7 +14,7 @@
       };
       desktop = {
         keyboard.layout = "us,ara";
-        kanshi = {
+        monitors = {
           outputs."LVDS-1".mode = "1366x768";
           profiles.default."LVDS-1" = "enable";
         };

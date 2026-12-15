@@ -1,5 +1,5 @@
 {
-  den.aspects.desktop.utils = {
+  den.aspects.applications.wayland.utils = {
     homeManager = {pkgs, ...}: {
       home.packages = [
         pkgs.wl-clipboard

@@ -4,9 +4,26 @@
     system = "x86_64-linux";
     users.osama.identity = {
       name = "Osama Ragab";
-      email = "theosamaragab@gmail.com";
       gpgKey = "4F5D73863FBDBED9";
       sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILIgsbWIOfq9autOqHLrP8PCoTrAOG50BPDSbWjoCQzC";
+      accounts = {
+        main = {
+          primary = true;
+          address = "theosamaragab@gmail.com";
+          flavor = "gmail.com";
+        };
+        alt = {
+          address = "iosamaify@gmail.com";
+          flavor = "gmail.com";
+        };
+        disroot = {
+          address = "osamaragab@disroot.org";
+        };
+        uni = {
+          address = "osamamuhammad@std.mans.edu.eg";
+          flavor = "gmail.com";
+        };
+      };
     };
     settings = {
       disk.btrfs = {
@@ -20,7 +37,7 @@
       };
       desktop = {
         keyboard.layout = "us,ara";
-        kanshi = {
+        monitors = {
           outputs = {
             "eDP-1" = {
               mode = "1920x1080";
