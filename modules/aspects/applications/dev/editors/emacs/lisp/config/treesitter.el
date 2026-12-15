@@ -17,10 +17,11 @@
 (use-package zig-ts-mode
   :mode "\\.zig\\'")
 
-(use-package svelte-ts-mode
-  :mode "\\.svelte\\'")
-
 (use-package markdown-ts-mode
   :mode "\\.\\(?:md\\|markdown\\)\\'")
+
+(use-package svelte-ts-mode
+  :vc (:url "https://github.com/leafOfTree/svelte-ts-mode" :rev :newest)
+  :mode "\\.svelte\\'")
 
 (provide 'config/treesitter)
