@@ -2,6 +2,7 @@ keys:
   - &osama age1unuc4glvgcd32kcyf70v99tq26d90jzmxnjq94equ42944pkgywse03l68
   - &xlab age18kggdyxwuxpf7elpndcgs4fjqqld8ywtqvmam77l4l9juq7lwywst6wxfd
   - &boraiy age1dwgzf7f5c236hhffryq6mxzwq5je0ed09av7r8up79ausyqfdqpqkf3cs4
+  - &x-boraiy age1ttfk0lqeltgdltrc7e62sn30kwcyyaqm5wxtz0gxuepxrrks73kqe842ng
   - &homie age1d86hnfc4vlggh7558w5vk74u079y3cxt7eetepeyjnzpf09vkfcqygklu0
 
 creation_rules:
@@ -12,6 +13,7 @@ creation_rules:
         - *xlab
         - *homie
         - *boraiy
+        - *x-boraiy
   - path_regex: secrets/hosts/xlab\.yaml$
     key_groups:
       - age:
@@ -27,3 +29,4 @@ creation_rules:
       - age:
         - *osama
         - *boraiy
+        - *x-boraiy
