@@ -43,8 +43,8 @@
 (add-hook 'prog-mode-hook #'display-fill-column-indicator-mode)
 
 ;; (electric-pair-mode 1)
+;; (global-hl-line-mode 1)
 (save-place-mode 1)
-(global-hl-line-mode 1)
 (column-number-mode 1)
 (global-auto-revert-mode 1)
 (winner-mode 1)
