@@ -21,6 +21,8 @@
       applications.terminals.foot
       applications.terminals.ghostty
 
+      applications.dev.editors.emacs
+
       applications.media.utils
       applications.media.imv
       applications.media.mpv
