@@ -7,15 +7,16 @@
       host,
       ...
     }: let
+      cfg = config.services.keyd;
       userNames = host.users |> lib.mapAttrsToList (_: u: u.userName);
       mkSettings = settings:
-        settings |> lib.recursiveUpdate (config.services.keyd.keyboards.default.settings or {});
+        settings |> lib.recursiveUpdate (cfg.keyboards.default.settings or {});
     in {
       services.keyd = {
         enable = true;
         keyboards = {
           default = {
-            ids = ["*"];
+            ids = ["k:*"];
             settings = {
               main = {
                 capslock = "overload(control, esc)";
@@ -23,7 +24,7 @@
             };
           };
           redragon-k613 = {
-            ids = ["258a:002a"];
+            ids = ["k:258a:002a"];
             settings = mkSettings {
               main = {
                 esc = "`";
@@ -33,7 +34,7 @@
         };
       };
 
-      systemd.services.keyd.serviceConfig.CapabilityBoundingSet = "CAP_SETGID";
+      systemd.services.keyd.serviceConfig.CapabilityBoundingSet = ["CAP_SETGID"];
 
       users.groups.keyd.members = userNames;
       users.groups.input.members = userNames;
