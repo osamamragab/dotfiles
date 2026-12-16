@@ -21,11 +21,11 @@
         (file+headline ,(expand-file-name "agenda.org" org-directory) "Tasks")
         "* TODO %?\n  %a")
        ("n" "Note" entry
-        (file+headline ,(expand-file-name "notes.org" org-directory) "Notes")
-        "* %?\n  %U")
+         (file+headline ,(expand-file-name "notes.org" org-directory) "Notes")
+         "* %?\n  %U")
        ("l" "Link" entry
-        (file+headline ,(expand-file-name "notes.org" org-directory) "Links")
-        "* %? :link:\n  %U\n  %a")))
+         (file+headline ,(expand-file-name "notes.org" org-directory) "Links")
+         "* %? :link:\n  %U\n  %a")))
   (org-startup-indented t)
   (org-hide-leading-stars t)
   (org-return-follows-link t)
@@ -53,6 +53,14 @@
   (setopt
     org-modern-star 'replace
     org-modern-replace-stars '("●" "○" "◆" "◇" "▸")))
+
+(use-package org-appear
+  :hook (org-mode . org-appear-mode)
+  :custom
+  (org-appear-autolinks t)
+  (org-appear-autoemphasis t)
+  (org-appear-autosubmarkers t)
+  (org-appear-trigger 'always))
 
 (use-package toc-org
   :after org
