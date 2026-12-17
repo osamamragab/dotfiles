@@ -16,7 +16,7 @@
         enable = true;
         keyboards = {
           default = {
-            ids = ["k:*"];
+            ids = ["*"];
             settings = {
               main = {
                 capslock = "overload(control, esc)";
@@ -34,7 +34,7 @@
         };
       };
 
-      systemd.services.keyd.serviceConfig.CapabilityBoundingSet = ["CAP_SETGID"];
+      systemd.services.keyd.serviceConfig.CapabilityBoundingSet = lib.mkAfter ["CAP_SETGID"];
 
       users.groups.keyd.members = userNames;
       users.groups.input.members = userNames;
