@@ -62,6 +62,42 @@
   (org-appear-autosubmarkers t)
   (org-appear-trigger 'always))
 
+(use-package hide-mode-line)
+
+(use-package visual-fill-column
+  :custom
+  (visual-fill-column-width 110)
+  (visual-fill-column-center-text t))
+
+(use-package org-present
+  :init
+  (defun my/org-present-enter ()
+    (org-display-inline-images)
+    ;; (org-present-big)
+    ;; (org-present-hide-cursor)
+    (org-present-read-only)
+    (hide-mode-line-mode 1)
+    (visual-line-mode 1)
+    (visual-fill-column-mode 1)
+    (display-line-numbers-mode 0))
+  (defun my/org-present-slide ()
+    (message "slide")
+    (org-overview)
+    (org-show-entry)
+    (org-show-children))
+  (defun my/org-present-quit ()
+    (org-remove-inline-images)
+    ;; (org-present-small)
+    ;; (org-present-show-cursor)
+    (org-present-read-write)
+    (hide-mode-line-mode 0)
+    (visual-fill-column-mode 0)
+    (visual-line-mode 0)
+    (display-line-numbers-mode 1))
+  :hook ((org-present-mode . my/org-present-enter)
+          (org-present-mode-quit . my/org-present-quit)
+          (org-present-after-navigate . my/org-present-slide)))
+
 (use-package toc-org
   :after org
   :commands toc-org-enable
