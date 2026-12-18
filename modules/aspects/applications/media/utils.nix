@@ -2,10 +2,11 @@
   den.aspects.applications.media.utils = {
     nixos = {pkgs, ...}: {
       environment.systemPackages = [
-        pkgs.typst
-        pkgs.pandoc
         pkgs.ffmpeg
         pkgs.imagemagick
+        pkgs.pandoc
+        pkgs.typst
+        pkgs.qpdf
         pkgs.exiftool
         pkgs.qrencode
         pkgs.zbar
