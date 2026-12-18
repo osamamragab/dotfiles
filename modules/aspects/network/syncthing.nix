@@ -29,11 +29,9 @@
 
     tray = {
       homeManager = {
-        services.syncthing = {
-          tray = {
-            enable = true;
-            command = "syncthingtray --wait";
-          };
+        services.syncthing.tray = {
+          enable = true;
+          command = "syncthingtray --wait";
         };
       };
     };

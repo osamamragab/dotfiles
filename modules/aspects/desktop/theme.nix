@@ -13,6 +13,7 @@
 
       home.packages = [
         pkgs.dejavu_fonts
+        pkgs.liberation_ttf
         pkgs.noto-fonts
         pkgs.noto-fonts-cjk-sans
         pkgs.noto-fonts-cjk-serif
