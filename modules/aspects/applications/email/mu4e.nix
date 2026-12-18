@@ -55,22 +55,22 @@
            (mu4e-trash-folder . ${quote trash})
            (mu4e-refile-folder . ${quote archive})
            (mu4e-sent-messages-behavior . ${
-             if gmail
-             then "delete"
-             else "sent"
-           })
+          if gmail
+          then "delete"
+          else "sent"
+        })
            (message-signature . ${
-             if a.signature.showSignature == "append" && a.signature.text != ""
-             then quote a.signature.text
-             else "nil"
-           })
+          if a.signature.showSignature == "append" && a.signature.text != ""
+          then quote a.signature.text
+          else "nil"
+        })
            (smtpmail-smtp-server . ${quote a.smtp.host})
            (smtpmail-smtp-service . ${lib.toString a.smtp.port})
            (smtpmail-stream-type . ${
-             if a.smtp.tls.useStartTls
-             then "starttls"
-             else "ssl"
-           })
+          if a.smtp.tls.useStartTls
+          then "starttls"
+          else "ssl"
+        })
            (smtpmail-smtp-user . ${quote a.address})))
       '';
     in
@@ -90,7 +90,7 @@
             accountNames
             |> lib.map (name: let
               a = email.accounts.${name};
-              command = lib.concatStringsSep " " a.passwordCommand;
+              command = a.passwordCommand |> lib.concatStringsSep " ";
             in "(${quote a.address} ${quote a.smtp.host} ${quote command})")
             |> lib.concatStringsSep " "
           }))
@@ -151,10 +151,10 @@
                   mu4e-context-policy 'pick-first
                   mu4e-compose-context-policy 'ask-if-none
                   mu4e-contexts (list ${
-                    accountNames
-                    |> lib.map (name: context name accounts.${name})
-                    |> lib.concatStringsSep " "
-                  })))
+            accountNames
+            |> lib.map (name: context name accounts.${name})
+            |> lib.concatStringsSep " "
+          })))
         '';
       };
   };

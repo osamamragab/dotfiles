@@ -32,6 +32,17 @@
           AllowUsers = host.users |> lib.mapAttrsToList (_: u: u.userName);
           MaxAuthTries = 3;
           PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+          PerSourcePenaltyExemptList =
+            [
+              "127.0.0.0/8"
+              "::1"
+              "10.0.0.0/8"
+              "172.16.0.0/12"
+              "192.168.0.0/16"
+              "100.64.0.0/10"
+              "fc00::/7"
+            ]
+            |> lib.concatStringsSep ",";
         };
       };
     };
