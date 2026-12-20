@@ -101,8 +101,7 @@
 (use-package toc-org
   :after org
   :commands toc-org-enable
-  :hook
-  (org-mode . toc-org-enable))
+  :hook (org-mode . toc-org-enable))
 
 (use-package hl-todo
   :hook
