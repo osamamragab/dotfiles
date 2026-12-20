@@ -28,7 +28,7 @@
   (evil-mode 1))
 
 (use-package evil-collection
-  :after (evil)
+  :after evil
   :demand t
   :custom
   (evil-collection-want-unimpaired-p t)
@@ -37,14 +37,34 @@
 
 (use-package general
   :demand t
+  :init
+  (evil-define-operator my/evil-yank-to-system (beg end type register yank-handler)
+    "Save the characters in motion into the kill-ring and the system clipboard."
+    :move-point nil
+    :repeat nil
+    (interactive "<R><x><y>")
+    (let ((select-enable-clipboard t))
+      (evil-yank beg end type register yank-handler)))
+  (defun my/kill-other-buffers ()
+    "Kill all other buffers."
+    (interactive)
+    (dolist (buf (delq (current-buffer) (buffer-list)))
+      (unless (string-match-p "\\`[ *]" (buffer-name buf))
+        (kill-buffer buf))))
+  (defun my/substitute-word-under-cursor ()
+    "Populate an ex substitute command for the symbol at point,
+    cursor left ready to edit the replacement."
+    (interactive)
+    (let ((word (or (thing-at-point 'symbol t) "")))
+      (minibuffer-with-setup-hook
+        (lambda () (goto-char (- (point-max) 3)))
+        (evil-ex (format "%%s/\\<%s\\>/%s/gI" word word)))))
   :config
   (general-evil-setup t)
-
   (general-create-definer leader
     :states '(normal visual)
     :keymaps 'override
     :prefix "SPC")
-
   (leader
     "y"     '(my/evil-yank-to-system :which-key "yank to clipboard")
     "Y"     (kbd "\"+y$")
@@ -120,58 +140,31 @@
     "g d s" '(magit-diff-staged :which-key "Diff Staged")
     "g d u" '(magit-diff-unstaged :which-key "Diff Unstaged")
     "g d f" '(magit-diff-buffer-file :which-key "Diff Current File"))
-
   (general-define-key
     :states 'visual
     "p" (kbd "\"_dP")
     "J" '(move-text-down :which-key "Move Down")
     "K" '(move-text-up :which-key "Move Up"))
-
   (general-define-key
     :states 'normal
-    "g l" '(consult-line :which-key "Go to Line")
     "g t" '(next-buffer :which-key "Next Buffer")
     "g T" '(previous-buffer :which-key "Previous Buffer")
     "g d" '(lsp-find-definition :which-key "Go to Definition (lsp)")
     "g r" '(lsp-find-references :which-key "Go to References (lsp)")
-    "g i" '(lsp-find-implementation :which-key "Go to Implementation (lsp)"))
-
-  (evil-define-operator my/evil-yank-to-system (beg end type register yank-handler)
-    "Save the characters in motion into the kill-ring and the system clipboard."
-    :move-point nil
-    :repeat nil
-    (interactive "<R><x><y>")
-    (let ((select-enable-clipboard t))
-      (evil-yank beg end type register yank-handler)))
-
-  (defun my/kill-other-buffers ()
-    "Kill all other buffers."
-    (interactive)
-    (dolist (buf (delq (current-buffer) (buffer-list)))
-      (unless (string-match-p "\\`[ *]" (buffer-name buf))
-        (kill-buffer buf))))
-
-  (defun my/substitute-word-under-cursor ()
-    "Populate an ex substitute command for the symbol at point,
-    cursor left ready to edit the replacement."
-    (interactive)
-    (let ((word (or (thing-at-point 'symbol t) "")))
-      (minibuffer-with-setup-hook
-        (lambda () (goto-char (- (point-max) 3)))
-        (evil-ex (format "%%s/\\<%s\\>/%s/gI" word word))))))
+    "g i" '(lsp-find-implementation :which-key "Go to Implementation (lsp)")))
 
 (use-package evil-easymotion
-  :after (evil))
+  :after evil)
 
 (use-package evil-surround
-  :after (evil)
+  :after evil
   :config
   (global-evil-surround-mode 1))
 
 (use-package evil-lion
-  :after (evil)
+  :after evil
   :config
-  (evil-lion-mode))
+  (evil-lion-mode 1))
 
 (use-package move-text)
 
@@ -185,9 +178,7 @@
 
 (use-package undo-fu-session
   :init
-  (undo-fu-session-global-mode 1)
-  :custom
-  (undo-fu-session-directory (expand-file-name "undo-fu-session" user-emacs-directory)))
+  (undo-fu-session-global-mode 1))
 
 (keymap-global-set "C-=" #'text-scale-increase)
 (keymap-global-set "C--" #'text-scale-decrease)

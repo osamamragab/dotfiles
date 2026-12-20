@@ -15,11 +15,6 @@
   (tramp-connection-timeout        30)
   (remote-file-name-inhibit-cache  30)
   (remote-file-name-inhibit-locks  t)
-  (dired-listing-switches          "-al --group-directories-first")
-  (tramp-auto-save-directory
-    (expand-file-name "tramp-auto-save/" user-emacs-directory))
-  (tramp-persistency-file-name
-    (expand-file-name "tramp-persistency" user-emacs-directory))
   :config
   ;; Use "dumb" as the remote term for all hosts
   (add-to-list 'tramp-connection-properties

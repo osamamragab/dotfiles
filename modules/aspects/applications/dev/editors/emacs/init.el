@@ -78,6 +78,7 @@
                                (region-end))))
 
 (use-package gcmh
+  :demand t
   :init
   (setopt native-comp-jit-compilation t
     gc-cons-threshold (* 100 1024 1024)
@@ -91,10 +92,11 @@
 (use-package no-littering
   :demand t
   :init
-  (setopt no-littering-etc-directory (expand-file-name "etc/" user-emacs-directory)
-	no-littering-var-directory "~/.local/share/emacs/"))
+  (setopt no-littering-etc-directory (expand-file-name "config/" user-emacs-directory)
+	no-littering-var-directory (expand-file-name "data/" user-emacs-directory)))
 
 (use-package envrc
+  :demand t
   :hook (after-init . envrc-global-mode)
   :bind (:map envrc-mode-map
           ("C-c e" . envrc-command-map)))
