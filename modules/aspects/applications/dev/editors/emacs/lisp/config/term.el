@@ -22,7 +22,9 @@
 
 (use-package ghostel-project
   :ensure nil
-  :after ghostel
+  :bind (:map project-prefix-map
+          ("m" . ghostel-project)
+          ("M" . ghostel-project-list-buffers))
   :config
   (add-to-list 'project-switch-commands '(ghostel-project "Ghostel") t)
   (add-to-list 'project-switch-commands '(ghostel-project-list-buffers "Ghostel buffers") t)
@@ -31,11 +33,9 @@
 
 (use-package ghostel-compile
   :ensure nil
-  :after ghostel
   :hook (after-init . ghostel-compile-global-mode))
 
 (use-package consult-ghostel
-  :after (ghostel consult)
   :hook (after-init . consult-ghostel-mode)
   :bind (("C-x m" . consult-ghostel)
           :map project-prefix-map

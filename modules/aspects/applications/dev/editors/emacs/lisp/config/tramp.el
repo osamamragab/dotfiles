@@ -7,7 +7,6 @@
 
 (use-package tramp
   :ensure nil
-  :demand t
   :custom
   (tramp-use-file-notifications    nil)
   (tramp-default-method            "sshx")

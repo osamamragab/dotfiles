@@ -97,6 +97,7 @@
     (add-to-list 'dabbrev-ignored-buffer-modes m)))
 
 (use-package cape
+  :demand t
   :custom
   (lsp-completion-provider :capf)
   :config
