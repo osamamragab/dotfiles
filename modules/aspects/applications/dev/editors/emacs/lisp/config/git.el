@@ -32,7 +32,8 @@
 
 (use-package magit-section)
 
-(use-package forge)
+(use-package forge
+  :commands forge-dispatch)
 
 (use-package git-gutter
   :commands (global-git-gutter-mode)
@@ -43,6 +44,7 @@
 
 (use-package git-gutter-fringe
   :after git-gutter
+  :demand t
   :config
   (define-fringe-bitmap 'git-gutter-fr:added [224] nil nil '(center repeated))
   (define-fringe-bitmap 'git-gutter-fr:modified [224] nil nil '(center repeated))

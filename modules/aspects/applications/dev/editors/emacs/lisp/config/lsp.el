@@ -62,7 +62,6 @@
       (executable-find "tailwindcss-language-server"))))
 
 (use-package lsp-ui
-  :after lsp-mode
   :commands lsp-ui-mode
   :custom
   (lsp-ui-doc-enable t)
@@ -83,11 +82,11 @@
   (lsp-dart-dap-flutter-hot-reload-on-save t)
   :config
   (when-let* ((root (getenv "FLUTTER_SDK")))
-    (setq lsp-dart-flutter-sdk-dir (directory-file-name (expand-file-name root))
+    (setopt lsp-dart-flutter-sdk-dir (directory-file-name (expand-file-name root))
       lsp-dart-sdk-dir (expand-file-name "bin/cache/dart-sdk" root))))
 
 (use-package dap-mode
-  :after lsp-mode)
+  :commands dap-debug)
 
 (provide 'config/lsp)
 ;;; lsp.el ends here

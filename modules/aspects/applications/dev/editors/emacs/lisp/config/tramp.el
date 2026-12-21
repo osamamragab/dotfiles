@@ -28,11 +28,5 @@
         (apply orig-fn args)))
     (advice-add 'project-try-vc :around #'my/tramp-disable-project-vc)))
 
-(use-package autorevert
-  :custom (auto-revert-remote-files nil))
-
-(use-package auth-source
-  :custom (auth-source-save-behavior nil))
-
 (provide 'config/tramp)
 ;;; tramp.el ends here

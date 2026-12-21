@@ -16,11 +16,6 @@
   :demand t
   :after yasnippet)
 
-(use-package yasnippet-capf
-  :demand t
-  :custom
-  (yasnippet-capf-lookup-by 'key))
-
 (add-hook 'go-ts-mode-hook #'(lambda () (yas-activate-extra-mode 'go-mode)))
 
 (provide 'config/snippets)

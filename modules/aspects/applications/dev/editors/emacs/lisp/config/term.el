@@ -37,9 +37,11 @@
 
 (use-package ghostel-org
   :ensure nil
-  :after org)
+  :after org
+  :demand t)
 
 (use-package consult-ghostel
+  :if (locate-library "consult-ghostel")
   :hook (after-init . consult-ghostel-mode)
   :bind (("C-x m" . consult-ghostel)
           :map project-prefix-map

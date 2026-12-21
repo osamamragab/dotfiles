@@ -136,7 +136,6 @@
 
 (use-package org-roam-ui
   :commands (org-roam-ui-mode org-roam-ui-open)
-  :after org-roam
   :config
   (setopt org-roam-ui-sync-theme t
     org-roam-ui-follow t

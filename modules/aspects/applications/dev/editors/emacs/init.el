@@ -78,13 +78,12 @@
                                (region-end))))
 
 (use-package gcmh
-  :demand t
+  :hook (after-init . gcmh-mode)
   :init
   (setopt native-comp-jit-compilation t
     gc-cons-threshold (* 100 1024 1024)
     read-process-output-max (* 4 1024 1024)
     redisplay-skip-fontification-on-input t)
-  :hook (after-init . gcmh-mode)
   :custom
   (gcmh-idle-delay 5)
   (gcmh-high-cons-threshold (* 16 1024 1024)))
@@ -96,7 +95,6 @@
 	no-littering-var-directory (expand-file-name "data/" user-emacs-directory)))
 
 (use-package envrc
-  :demand t
   :hook (after-init . envrc-global-mode)
   :bind (:map envrc-mode-map
           ("C-c e" . envrc-command-map)))
@@ -104,9 +102,22 @@
 (use-package which-key
   :defer 0
   :diminish which-key-mode
+  :custom
+  (which-key-idle-delay 0.3)
   :config
-  (setopt which-key-idle-delay 0.3)
   (which-key-mode 1))
+
+(use-package autorevert
+  :ensure nil
+  :custom
+  (auto-revert-verbose nil)
+  (auto-revert-remote-files nil)
+  (global-auto-revert-non-file-buffers t))
+
+(use-package auth-source
+  :ensure nil
+  :custom
+  (auth-source-save-behavior nil))
 
 (use-package recentf
   :ensure nil
@@ -186,5 +197,5 @@
   (require 'config/pass)
   (let ((file (expand-file-name "lisp/config/mu4e.el" user-emacs-directory)))
     (when (file-exists-p file)
-      (load file nil 'nomessage t))))
+      (load file t 'nomessage))))
 ;;; init.el ends here

@@ -11,7 +11,7 @@
   :custom
   (persp-mode-prefix-key (kbd "C-c C-p"))
   :init
-  (persp-mode))
+  (persp-mode 1))
 
 (use-package dired
   :ensure nil
