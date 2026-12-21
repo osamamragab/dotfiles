@@ -80,8 +80,7 @@
     (visual-line-mode 1)
     (visual-fill-column-mode 1)
     (display-line-numbers-mode 0))
-  (defun my/org-present-slide ()
-    (message "slide")
+  (defun my/org-present-slide (&rest _)
     (org-overview)
     (org-show-entry)
     (org-show-children))
@@ -95,8 +94,9 @@
     (visual-line-mode 0)
     (display-line-numbers-mode 1))
   :hook ((org-present-mode . my/org-present-enter)
-          (org-present-mode-quit . my/org-present-quit)
-          (org-present-after-navigate . my/org-present-slide)))
+          (org-present-mode-quit . my/org-present-quit))
+  :config
+  (add-to-list 'org-present-after-navigate-functions #'my/org-present-slide))
 
 (use-package toc-org
   :after org
@@ -110,12 +110,15 @@
 
 (use-package org-download
   :after org
-  :hook ((org-mode   . org-download-enable)
-          (dired-mode . org-download-enable))
+  :hook (org-mode . org-download-enable)
   :config
   (setopt org-download-heading-lvl nil
     org-download-timestamp "%Y%m%d-%H%M%S_"
     org-download-image-dir (expand-file-name "attachments" org-directory)))
+
+;; The :hook above sits inside :after org, so it does not run until org
+;; loads.  Dired integration has to be in place at init.
+(add-hook 'dired-mode-hook #'org-download-enable)
 
 (use-package org-roam
   :hook (org-mode . org-roam-db-autosync-mode)
@@ -144,7 +147,6 @@
 
 (use-package ox-typst
   :after org
-  :commands (org-export-dispatch)
   :init
   (with-eval-after-load 'org
     (add-to-list 'org-export-backends 'typst)))

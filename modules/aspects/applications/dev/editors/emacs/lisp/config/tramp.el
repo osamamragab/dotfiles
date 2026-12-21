@@ -8,7 +8,6 @@
 (use-package tramp
   :ensure nil
   :custom
-  (tramp-use-file-notifications    nil)
   (tramp-default-method            "sshx")
   (tramp-verbose                   1)
   (tramp-connection-timeout        30)

@@ -154,15 +154,20 @@
     "g i" '(lsp-find-implementation :which-key "Go to Implementation (lsp)")))
 
 (use-package evil-easymotion
-  :after evil)
+  :after evil
+  :demand t
+  :config
+  (evilem-default-keybindings "C-c j"))
 
 (use-package evil-surround
   :after evil
+  :demand t
   :config
   (global-evil-surround-mode 1))
 
 (use-package evil-lion
   :after evil
+  :demand t
   :config
   (evil-lion-mode 1))
 
@@ -183,7 +188,8 @@
   (undo-fu-allow-undo-in-region nil))
 
 (use-package undo-fu-session
-  :init
+  :demand t
+  :config
   (undo-fu-session-global-mode 1))
 
 (keymap-global-set "C-=" #'text-scale-increase)

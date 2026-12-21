@@ -10,7 +10,8 @@
   ("C-x C-b" . persp-list-buffers)
   :custom
   (persp-mode-prefix-key (kbd "C-c C-p"))
-  :init
+  :demand t
+  :config
   (persp-mode 1))
 
 (use-package dired
@@ -24,8 +25,7 @@
   (dired-auto-revert-buffer t))
 
 (use-package dirvish
-  :init
-  (dirvish-override-dired-mode)
+  :demand t
   :custom
   (dirvish-attributes '(nerd-icons subtree-state file-size))
   (dirvish-use-mode-line nil)
@@ -33,7 +33,9 @@
   (dirvish-header-line-format '(:left (path) :right (free-space)))
   (dirvish-hide-details '(dirvish))
   (dirvish-reuse-session 'open)
-  (dirvish-preview-dispatchers '(image gif video audio epub archive pdf)))
+  (dirvish-preview-dispatchers '(image gif video audio epub archive pdf))
+  :config
+  (dirvish-override-dired-mode 1))
 
 (provide 'config/dired)
 ;;; dired.el ends here

@@ -30,17 +30,16 @@
   (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1)
   (magit-bury-buffer-function #'magit-restore-window-configuration))
 
-(use-package magit-section)
-
 (use-package forge
-  :commands forge-dispatch)
+  :after magit
+  :demand t)
 
 (use-package git-gutter
-  :commands (global-git-gutter-mode)
-  :init
-  (global-git-gutter-mode 1)
+  :demand t
   :custom
-  (git-gutter:update-interval 0.2))
+  (git-gutter:update-interval 0.2)
+  :config
+  (global-git-gutter-mode 1))
 
 (use-package git-gutter-fringe
   :after git-gutter

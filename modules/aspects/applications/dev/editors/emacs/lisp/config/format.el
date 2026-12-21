@@ -12,7 +12,6 @@
 (add-hook 'before-save-hook #'delete-trailing-whitespace)
 
 (use-package apheleia
-  :commands apheleia-format-buffer
   :config
   (add-to-list 'apheleia-formatters '(alejandra "alejandra" "--quiet"))
   (dolist (entry '((emacs-lisp-mode . lisp-indent)

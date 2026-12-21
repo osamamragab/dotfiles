@@ -29,19 +29,19 @@
     ("M-o" . embark-export)))
 
 (use-package embark-consult
-  :after (embark consult)
-  :hook
-  (embark-collect-mode . consult-preview-at-point-mode))
+  :demand t)
 
 (use-package vertico
   :after consult
-  :init
-  (vertico-mode 1)
+  :demand t
   :custom
-  (vertico-cycle t))
+  (vertico-cycle t)
+  :config
+  (vertico-mode 1))
 
 (use-package orderless
   :after consult
+  :demand t
   :custom
   (orderless-matching-styles '(orderless-literal orderless-regexp orderless-flex))
   (completion-styles '(orderless partial-completion basic))
@@ -50,13 +50,12 @@
   (completion-category-overrides '((file (styles partial-completion)))))
 
 (use-package marginalia
-  :init
+  :demand t
+  :config
   (marginalia-mode 1))
 
 (use-package corfu
   :demand t
-  :init
-  (global-corfu-mode 1)
   :bind
   (("C-SPC" . completion-at-point)
     (:map corfu-map
@@ -76,9 +75,9 @@
   (corfu-popupinfo-delay '(2.0 . 0.5))
   :config
   (setopt text-mode-ispell-word-completion nil)
+  (global-corfu-mode 1)
   (corfu-history-mode 1)
   (corfu-popupinfo-mode -1)
-  (savehist-mode 1)
   (add-to-list 'savehist-additional-variables 'corfu-history)
   (with-eval-after-load 'evil
     (keymap-set evil-insert-state-map "C-SPC" 'completion-at-point)))

@@ -121,9 +121,9 @@
 
 (use-package recentf
   :ensure nil
-  :init
-  (recentf-mode 1)
+  :demand t
   :config
+  (recentf-mode 1)
   (setopt recentf-max-menu-items 25
 	recentf-max-saved-items 100)
   (dolist (path '("\\.git/" "/tmp/" "/nix/store/" "\\.gpg/"))
@@ -134,9 +134,9 @@
 
 (use-package savehist
   :ensure nil
-  :init
-  (savehist-mode 1)
+  :demand t
   :config
+  (savehist-mode 1)
   (setopt history-length 1000
     history-delete-duplicates t
     savehist-save-minibuffer-history t
