@@ -1,10 +1,6 @@
 {
   den.aspects.applications.dev.utils = {
-    homeManager = {
-      pkgs,
-      config,
-      ...
-    }: {
+    homeManager = {pkgs, ...}: {
       home = {
         packages = [
           # TODO: split
@@ -18,6 +14,7 @@
           pkgs.socat
           pkgs.strace
           pkgs.ltrace
+          pkgs.avrdude
           pkgs.grex
           pkgs.sqlmap
           pkgs.tokei
