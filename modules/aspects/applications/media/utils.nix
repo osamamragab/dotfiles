@@ -11,6 +11,7 @@
         pkgs.qrencode
         pkgs.zbar
         pkgs.buku
+        pkgs.rclone
       ];
     };
 
