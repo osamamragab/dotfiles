@@ -23,8 +23,12 @@
       programs.emacs = {
         enable = true;
         package = pkgs.emacsWithPackagesFromUsePackage {
-          package = pkgs.emacs-unstable-pgtk;
-          config = configPath + "/init.el";
+          package = pkgs.emacs-pgtk;
+          config =
+            configPath
+            |> lib.filesystem.listFilesRecursive
+            |> lib.filter (f: lib.toString f |> lib.hasSuffix ".el")
+            |> lib.concatMapStringsSep "\n" lib.readFile;
           alwaysEnsure = true;
           extraEmacsPackages = epkgs: [
             epkgs.treesit-grammars.with-all-grammars
