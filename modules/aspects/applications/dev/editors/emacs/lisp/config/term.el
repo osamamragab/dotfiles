@@ -35,6 +35,10 @@
   :ensure nil
   :hook (after-init . ghostel-compile-global-mode))
 
+(use-package ghostel-org
+  :ensure nil
+  :after org)
+
 (use-package consult-ghostel
   :hook (after-init . consult-ghostel-mode)
   :bind (("C-x m" . consult-ghostel)
