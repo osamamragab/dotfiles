@@ -28,7 +28,10 @@
                  google/gemma-3-27b-it:free))))
 
 (use-package eca
-  :vc (:url "https://github.com/editor-code-assistant/eca-emacs" :rev :newest))
+  :hook (prog-mode . eca-completion-mode)
+  :bind (("M-\\" . eca-complete)
+         :map eca-completion-map
+         ("C-\\" . eca-completion-accept)))
 
 (provide 'config/llms)
 ;;; llms.el ends here
