@@ -1,4 +1,4 @@
-{
+{den, ...}: {
   den.aspects.core.users = {
     nixos = {
       pkgs,
@@ -7,27 +7,30 @@
       config,
       ...
     }: let
+      hasSops = host.hasAspect den.aspects.core.sops;
       userNames = host.users |> lib.mapAttrsToList (_: u: u.userName);
     in {
-      sops.secrets =
+      sops.secrets = lib.mkIf hasSops (
         host.users
         |> lib.mapAttrs' (_: u:
           lib.nameValuePair "users_${u.userName}_password" {
             key = "users/${u.userName}/password";
             neededForUsers = true;
-          });
+          })
+      );
 
       users = {
+        mutableUsers = lib.mkDefault false;
         defaultUserShell = lib.mkDefault pkgs.bashInteractive;
+        groups = lib.genAttrs userNames (_: {});
         users = lib.genAttrs userNames (name: {
           name = lib.mkDefault name;
           group = name;
           isNormalUser = lib.mkDefault true;
           useDefaultShell = lib.mkDefault true;
           extraGroups = ["wheel"];
-          hashedPasswordFile = config.sops.secrets."users_${name}_password".path;
+          hashedPasswordFile = lib.mkIf hasSops config.sops.secrets."users_${name}_password".path;
         });
-        groups = lib.genAttrs userNames (_: {});
       };
     };
   };

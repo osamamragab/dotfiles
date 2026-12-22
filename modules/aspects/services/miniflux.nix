@@ -1,4 +1,4 @@
-{
+{den, ...}: {
   den.aspects.services.miniflux = let
     sopsOptions = {
       sopsFile = ../../../secrets/services/miniflux.yaml;
@@ -7,22 +7,28 @@
     mkSecret = key: sopsOptions // {inherit key;};
   in {
     fever-authinfo = {
-      homeManager = {config, ...}: {
-        sops = {
-          secrets = {
-            miniflux_fever_url = mkSecret "fever/url";
-            miniflux_fever_username = mkSecret "fever/username";
-            miniflux_fever_password = mkSecret "fever/password";
-          };
-          templates."authinfo" = {
-            path = "${config.home.homeDirectory}/.authinfo";
-            mode = "0600";
-            content = let
-              p = config.sops.placeholder;
-            in "machine miniflux-fever server ${p.miniflux_fever_url} login ${p.miniflux_fever_username} password ${p.miniflux_fever_password}";
+      homeManager = {
+        lib,
+        config,
+        host,
+        ...
+      }:
+        lib.mkIf (host.hasAspect den.aspects.core.sops) {
+          sops = {
+            secrets = {
+              miniflux_fever_url = mkSecret "fever/url";
+              miniflux_fever_username = mkSecret "fever/username";
+              miniflux_fever_password = mkSecret "fever/password";
+            };
+            templates."authinfo" = {
+              path = "${config.home.homeDirectory}/.authinfo";
+              mode = "0600";
+              content = let
+                p = config.sops.placeholder;
+              in "machine miniflux-fever server ${p.miniflux_fever_url} login ${p.miniflux_fever_username} password ${p.miniflux_fever_password}";
+            };
           };
         };
-      };
     };
     nixos = {config, ...}: {
       sops = {
