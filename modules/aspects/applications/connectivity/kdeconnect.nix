@@ -14,7 +14,12 @@
       };
     };
 
-    homeManager = {
+    homeManager = {pkgs, ...}: {
+      home.packages = [
+        pkgs.kdePackages.krdp
+        pkgs.kdePackages.krdc
+      ];
+
       services.kdeconnect = {
         enable = true;
         indicator = true;
