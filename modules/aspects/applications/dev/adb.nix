@@ -1,5 +1,5 @@
 {
-  den.aspects.hardware.adb = {
+  den.aspects.applications.dev.adb = {
     nixos = {
       pkgs,
       lib,

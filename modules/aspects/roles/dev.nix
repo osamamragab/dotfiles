@@ -4,8 +4,8 @@
       roles.default
 
       hardware.i2c
-      hardware.adb
 
+      applications.dev.adb
       applications.dev.utils
 
       applications.dev.editors.emacs
