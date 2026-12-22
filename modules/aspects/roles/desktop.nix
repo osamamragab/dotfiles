@@ -19,7 +19,7 @@
       applications.wayland.kanshi
 
       applications.terminals.foot
-      applications.terminals.ghostty
+      # applications.terminals.ghostty
 
       applications.dev.editors.emacs
 
