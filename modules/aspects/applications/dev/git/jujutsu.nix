@@ -22,7 +22,7 @@
           };
           signing = {
             behaviour = "own";
-            key = gitSettings.user.signingKey or null;
+            key = lib.mkIf ((gitSettings.user or {}) ? signingKey) gitSettings.user.signingKey;
             backend = lib.getAttr gitSettings.gpg.format backendMap;
             backends = {
               gpg.program = gitSettings.gpg.openpgp.program;
