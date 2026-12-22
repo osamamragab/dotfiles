@@ -177,6 +177,7 @@
 (add-to-list 'load-path (expand-file-name "lisp/" user-emacs-directory))
 
 (require 'config/theme)
+(require 'config/tree-sitter)
 (require 'config/modal)
 (require 'config/complete)
 (require 'config/snippets)
@@ -188,7 +189,6 @@
 (require 'config/tramp)
 (require 'config/modes)
 (require 'config/format)
-(require 'config/treesitter)
 (require 'config/feed)
 (require 'config/llms)
 
