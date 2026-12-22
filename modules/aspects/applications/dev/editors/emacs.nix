@@ -29,6 +29,22 @@
             |> lib.filesystem.listFilesRecursive
             |> lib.filter (f: lib.toString f |> lib.hasSuffix ".el")
             |> lib.concatMapStringsSep "\n" lib.readFile;
+          # make lsp-mode use plists.
+          override = _: epkgs:
+            lib.genAttrs [
+              "lsp-mode"
+              "lsp-ui"
+              "lsp-dart"
+              "lsp-treemacs"
+              "dap-mode"
+            ] (name:
+              epkgs.${name}.overrideAttrs (old: {
+                env =
+                  (old.env or {})
+                  // {
+                    LSP_USE_PLISTS = "true";
+                  };
+              }));
           alwaysEnsure = true;
           extraEmacsPackages = epkgs: [
             epkgs.treesit-grammars.with-all-grammars
