@@ -384,6 +384,7 @@
           lockscreen = {
             blur_intensity = 0.0;
             tint_intensity = 0.3;
+            grace_period_seconds = 5;
           };
           lockscreen_widgets = {
             enabled = true;
