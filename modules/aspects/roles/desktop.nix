@@ -34,6 +34,7 @@
       applications.media.graphics
       applications.media.libreoffice
       applications.media.jellyfin-client
+      applications.media.metrolist
 
       applications.browsers.firefox
       applications.browsers.chromium

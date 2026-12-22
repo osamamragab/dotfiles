@@ -1072,6 +1072,26 @@
         "type": "github"
       }
     },
+    "metrolist": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797940728,
+        "narHash": "sha256-n6BvmtymLNPW74n2D2YudBtNVVjKaq9VE+5cD6mUNRo=",
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist",
+        "rev": "287f35b9fbce81c9538f95542a85145406c873df",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist",
+        "type": "github"
+      }
+    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -1280,6 +1300,7 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "mangowm": "mangowm",
+        "metrolist": "metrolist",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
