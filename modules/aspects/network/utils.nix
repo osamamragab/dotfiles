@@ -9,9 +9,10 @@
         pkgs.netcat
         pkgs.tcpdump
         pkgs.ethtool
-        pkgs.dnsutils
+        pkgs.bind
         pkgs.inetutils
         pkgs.traceroute
+        pkgs.sshfs-fuse
         pkgs.speedtest-cli
       ];
     };
