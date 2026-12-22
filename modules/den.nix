@@ -81,6 +81,7 @@ in {
 
   den = {
     reservedKeys = ["settings"];
+    migrations.user-host-content.acknowledged = true;
     default.includes = [
       den.batteries.self'
       den.batteries.inputs'
