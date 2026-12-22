@@ -12,6 +12,7 @@
         pkgs.zbar
         pkgs.buku
         pkgs.rclone
+        pkgs.freerdp
       ];
     };
 
