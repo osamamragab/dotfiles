@@ -1,6 +1,7 @@
 {
   den.aspects.applications.terminals.foot = {
     homeManager = {
+      pkgs,
       lib,
       config,
       ...
@@ -58,6 +59,24 @@
         if cfg.server.enable
         then ["footclient.desktop" "foot.desktop"]
         else ["foot.desktop"];
+
+      home.file = let
+        # support xdg-terminal-exec arguments.
+        # https://codeberg.org/dnkl/foot/pulls/2414
+        desktopEntries = pkgs.runCommandLocal "foot-desktop-entries" {} ''
+          for entry in foot footclient; do
+            install -Dm644 "${cfg.package}/share/applications/$entry.desktop" "$out/$entry.desktop"
+            printf "\n%s\n" \
+              "X-TerminalArgExec=--" \
+              "X-TerminalArgAppId=--app-id=" \
+              "X-TerminalArgTitle=--title=" \
+              "X-TerminalArgDir=--working-directory=" >>"$out/$entry.desktop"
+          done
+        '';
+      in {
+        "${config.xdg.dataHome}/applications/foot.desktop".source = "${desktopEntries}/foot.desktop";
+        "${config.xdg.dataHome}/applications/footclient.desktop".source = "${desktopEntries}/footclient.desktop";
+      };
     };
   };
 }
