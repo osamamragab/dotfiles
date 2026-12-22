@@ -13,8 +13,8 @@
       sops.secrets = lib.mkIf hasSops (
         host.users
         |> lib.mapAttrs' (_: u:
-          lib.nameValuePair "users_${u.userName}_password" {
-            key = "users/${u.userName}/password";
+          lib.nameValuePair "users_${u.userName}_password_hash" {
+            key = "users/${u.userName}/password_hash";
             neededForUsers = true;
           })
       );
@@ -29,7 +29,7 @@
           isNormalUser = lib.mkDefault true;
           useDefaultShell = lib.mkDefault true;
           extraGroups = ["wheel"];
-          hashedPasswordFile = lib.mkIf hasSops config.sops.secrets."users_${name}_password".path;
+          hashedPasswordFile = lib.mkIf hasSops config.sops.secrets."users_${name}_password_hash".path;
         });
       };
     };
