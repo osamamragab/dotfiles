@@ -2,7 +2,7 @@
   den.aspects.roles.laptop = {
     includes = with den.aspects; [
       network.wireless
-      hardware.laptop
+      hardware.power
       hardware.bluetooth
     ];
   };

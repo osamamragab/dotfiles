@@ -1,5 +1,5 @@
 {
-  den.aspects.hardware.laptop = {
+  den.aspects.hardware.power = {
     nixos = {lib, ...}: {
       networking.networkmanager.wifi = {
         powersave = true;
