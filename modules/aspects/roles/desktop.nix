@@ -40,8 +40,8 @@
       applications.browsers.chromium
 
       applications.email.mbsync
-      applications.email.aerc
       applications.email.mu4e
+      # applications.email.aerc
 
       applications.messaging.discord
       applications.messaging.telegram
