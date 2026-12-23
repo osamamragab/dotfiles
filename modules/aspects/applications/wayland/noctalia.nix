@@ -127,6 +127,7 @@
             launcher_position = "end";
           };
           shell = {
+            setup_wizard_enabled = false;
             clipboard_auto_paste = "ctrl_shift_v";
             date_format = "%A, %F";
             polkit_agent = true;
