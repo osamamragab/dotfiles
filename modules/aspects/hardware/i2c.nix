@@ -1,6 +1,7 @@
 {
   den.aspects.hardware.i2c = {
     nixos = {
+      pkgs,
       lib,
       host,
       ...
@@ -11,6 +12,10 @@
       };
 
       users.groups.i2c.members = host.users |> lib.mapAttrsToList (_: u: u.userName);
+
+      environment.systemPackages = [
+        pkgs.i2c-tools
+      ];
     };
   };
 }
