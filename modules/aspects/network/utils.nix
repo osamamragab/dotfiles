@@ -2,17 +2,22 @@
   den.aspects.network.utils = {
     nixos = {pkgs, ...}: {
       environment.systemPackages = [
-        pkgs.lsof
+        pkgs.ethtool
         pkgs.curl
         pkgs.wget
         pkgs.rsync
-        pkgs.nmap
-        pkgs.netcat
-        pkgs.tcpdump
-        pkgs.ethtool
-        pkgs.bind
+        pkgs.rclone
+        pkgs.dig
         pkgs.inetutils
         pkgs.traceroute
+        pkgs.mtr
+        pkgs.netcat
+        pkgs.nmap
+        pkgs.lsof
+        pkgs.tcpdump
+        pkgs.socat
+        pkgs.nfs-utils
+        pkgs.cifs-utils
         pkgs.sshfs-fuse
         pkgs.speedtest-cli
       ];

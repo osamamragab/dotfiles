@@ -4,6 +4,7 @@
       environment.systemPackages = [
         pkgs.coreutils
         pkgs.findutils
+        pkgs.util-linux
         pkgs.git
         pkgs.nvi
         pkgs.file
@@ -14,12 +15,17 @@
         pkgs.gnutar
         pkgs.bc
         pkgs.lsof
+        pkgs.lshw
         pkgs.btop
         pkgs.iotop
         pkgs.iftop
+        pkgs.strace
+        pkgs.ltrace
+        pkgs.hwinfo
         pkgs.psmisc
         pkgs.pciutils
         pkgs.usbutils
+        pkgs.dmidecode
         pkgs.lm_sensors
       ];
     };

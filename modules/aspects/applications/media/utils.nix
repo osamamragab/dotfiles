@@ -11,7 +11,6 @@
         pkgs.qrencode
         pkgs.zbar
         pkgs.buku
-        pkgs.rclone
         pkgs.freerdp
       ];
     };
