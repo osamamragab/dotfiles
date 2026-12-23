@@ -6,6 +6,7 @@
         pkgs.curl
         pkgs.wget
         pkgs.rsync
+        pkgs.nmap
         pkgs.netcat
         pkgs.tcpdump
         pkgs.ethtool
