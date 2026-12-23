@@ -81,14 +81,19 @@
   den.aspects.xlab = {
     includes = with den.aspects; [
       roles.dev
-      roles.laptop
       roles.desktop
       roles.workstation
-      disk.btrfs
+
+      network.wireless
+
+      hardware.bluetooth
+      hardware.power
       hardware.zswap
       hardware.cpu.intel
       hardware.gpu.intel
       hardware.gpu.amd
+
+      disk.btrfs
     ];
 
     nixos = {pkgs, ...}: {

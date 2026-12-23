@@ -24,12 +24,17 @@
 
   den.aspects.boraiy = {
     includes = with den.aspects; [
-      roles.laptop
       roles.desktop
-      disk.btrfs
+
+      network.wireless
+
+      hardware.bluetooth
+      hardware.power
       hardware.zram
       hardware.cpu.intel
       hardware.gpu.intel
+
+      disk.btrfs
     ];
 
     nixos = {

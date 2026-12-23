@@ -87,7 +87,6 @@ in {
       den.batteries.inputs'
       den.batteries.hostname
       den.batteries.define-user
-      den.aspects.roles.default
     ];
     schema = {
       host.imports = [

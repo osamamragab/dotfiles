@@ -3,7 +3,7 @@
     includes = [den.aspects.applications.dev.documentation.base];
 
     nixos = {
-      documentation. nixos = {
+      documentation.nixos = {
         enable = true;
         checkRedirects = true;
         includeAllModules = true;

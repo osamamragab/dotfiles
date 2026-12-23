@@ -3,10 +3,6 @@
     includes = [den.aspects.applications.dev.documentation.base];
 
     homeManager = {
-      lib,
-      config,
-      ...
-    }: {
       programs.tealdeer = {
         enable = true;
         enableAutoUpdates = false;

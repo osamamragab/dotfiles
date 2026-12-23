@@ -44,6 +44,9 @@
 
       applications.dev.git
       applications.dev.editors.vis
+
+      applications.dev.documentation.man
+      applications.dev.documentation.info
     ];
   };
 }
