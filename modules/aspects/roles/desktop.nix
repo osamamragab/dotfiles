@@ -31,6 +31,7 @@
       applications.media.yt-dlp
       applications.media.zathura
       applications.media.archives
+      applications.media.printing
       applications.media.graphics
       applications.media.libreoffice
       applications.media.jellyfin-client
@@ -46,6 +47,7 @@
       applications.messaging.discord
       applications.messaging.telegram
 
+      applications.connectivity.rustdesk
       applications.connectivity.kdeconnect
     ];
   };

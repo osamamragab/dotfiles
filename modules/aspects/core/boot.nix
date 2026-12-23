@@ -7,9 +7,7 @@
           tmpfsSize = lib.mkDefault "50%";
           cleanOnBoot = lib.mkDefault true;
         };
-        kernelParams = [
-          "boot.shell_on_fail"
-        ];
+        kernelParams = ["boot.shell_on_fail"];
         blacklistedKernelModules = ["pcspkr" "snd_pcsp"];
         initrd = {
           compressor = "zstd";

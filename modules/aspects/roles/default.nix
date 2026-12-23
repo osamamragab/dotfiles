@@ -42,8 +42,8 @@
       applications.security.password-store
       applications.security.utils
 
-      den.aspects.applications.dev.git
-      den.aspects.applications.dev.editors.vis
+      applications.dev.git
+      applications.dev.editors.vis
     ];
   };
 }

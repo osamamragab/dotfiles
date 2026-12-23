@@ -2,6 +2,8 @@
   den.aspects.roles.dev = {
     includes = with den.aspects; [
       roles.default
+      roles.virtualization
+      roles.documentation
 
       hardware.i2c
 
@@ -27,11 +29,6 @@
       applications.dev.lang.rust
       applications.dev.lang.python
       applications.dev.lang.javascript
-
-      applications.dev.documentation.man
-      applications.dev.documentation.info
-      applications.dev.documentation.nixos
-      applications.dev.documentation.tldr
     ];
   };
 }
