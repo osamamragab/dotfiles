@@ -25,7 +25,6 @@
   :commands (lsp lsp-deferred)
   :init
   (setopt lsp-keymap-prefix "C-c l")
-  (setopt lsp-enable-on-type-formatting nil)
   (defun my/lsp-prog-mode-setup ()
     "Start LSP for programming modes, excluding modes that should not use it."
     (unless (derived-mode-p 'emacs-lisp-mode 'makefile-mode)
@@ -44,6 +43,7 @@
           (lsp-completion-mode . my/lsp-completion-setup)
           (lsp-headerline-breadcrumb-mode . my/lsp-breadcrumb-setup))
   :custom
+  (lsp-enable-on-type-formatting nil)
   (lsp-diagnostics-provider :flymake)
   (lsp-keep-workspace-alive nil)
   (lsp-log-io nil)
@@ -52,10 +52,11 @@
   (lsp-enable-symbol-highlighting t)
   (lsp-enable-links t)
   (lsp-headerline-breadcrumb-enable t)
-  (lsp-tailwindcss-add-on-mode t)
-  (lsp-tailwindcss-skip-config-check t)
   (lsp-enable-suggest-server-download nil)
   (lsp-clients-typescript-max-ts-server-memory (* 2 1024))
+  (lsp-nix-nixd-formatting-command ["nix" "fmt" "--" "--"])
+  (lsp-tailwindcss-add-on-mode t)
+  (lsp-tailwindcss-skip-config-check t)
   :config
   (advice-add 'lsp-tailwindcss--server-path :before-until
     (lambda ()

@@ -13,10 +13,10 @@
 
 (use-package apheleia
   :config
-  (add-to-list 'apheleia-formatters '(alejandra "alejandra" "--quiet"))
+  (add-to-list 'apheleia-formatters '(nix-fmt "nix" "fmt" "--" "--"))
   (dolist (entry '((emacs-lisp-mode . lisp-indent)
-                    (nix-mode       . alejandra)
-                    (nix-ts-mode    . alejandra)))
+                    (nix-mode       . nix-fmt)
+                    (nix-ts-mode    . nix-fmt)))
     (add-to-list 'apheleia-mode-alist entry)))
 
 (provide 'config/format)
