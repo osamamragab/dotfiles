@@ -8,18 +8,39 @@
   };
 
   den.aspects.desktop.theme = {
+    nixos = {pkgs, ...}: {
+      fonts = {
+        enableDefaultPackages = true;
+        fontDir.enable = true;
+        fontconfig = {
+          enable = true;
+          useEmbeddedBitmaps = true;
+          defaultFonts = {
+            monospace = ["Iosevka"];
+            sansSerif = ["Inter"];
+            serif = ["Literata"];
+            emoji = ["Noto Color Emoji"];
+          };
+        };
+        packages = [
+          pkgs.iosevka-bin
+          pkgs.inter
+          pkgs.literata
+          pkgs.corefonts
+          pkgs.vista-fonts
+          pkgs.dejavu_fonts
+          pkgs.liberation_ttf
+          pkgs.noto-fonts
+          pkgs.noto-fonts-cjk-sans
+          pkgs.noto-fonts-cjk-serif
+          pkgs.noto-fonts-color-emoji
+          pkgs.nerd-fonts.symbols-only
+        ];
+      };
+    };
+
     homeManager = {pkgs, ...}: {
       imports = [inputs.stylix.homeModules.default];
-
-      home.packages = [
-        pkgs.dejavu_fonts
-        pkgs.liberation_ttf
-        pkgs.noto-fonts
-        pkgs.noto-fonts-cjk-sans
-        pkgs.noto-fonts-cjk-serif
-        pkgs.noto-fonts-color-emoji
-        pkgs.nerd-fonts.symbols-only
-      ];
 
       home.pointerCursor.enable = true;
       gtk.enable = true;
@@ -40,17 +61,17 @@
             terminal = 13;
             applications = 12;
           };
-          serif = {
-            package = pkgs.iosevka-bin.override {variant = "Etoile";};
-            name = "Iosevka Etoile";
-          };
-          sansSerif = {
-            package = pkgs.iosevka-bin.override {variant = "Aile";};
-            name = "Iosevka Aile";
-          };
           monospace = {
             package = pkgs.iosevka-bin;
             name = "Iosevka";
+          };
+          sansSerif = {
+            package = pkgs.inter;
+            name = "Inter";
+          };
+          serif = {
+            package = pkgs.literata;
+            name = "Literata";
           };
           emoji = {
             package = pkgs.noto-fonts-color-emoji;
