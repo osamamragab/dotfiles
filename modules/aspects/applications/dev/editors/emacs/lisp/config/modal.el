@@ -118,6 +118,7 @@
     "o d"   '(dirvish :which-key "Dirvish")
     "o p"   '(pass :which-key "Pass")
     "o f"   '(elfeed :which-key "Elfeed")
+    "o m"   '(mu4e :which-key "mu4e")
     "C"     '(org-capture :which-key "Org Capture")
     "n r i" '(org-roam-capture :which-key "Org Roam Capture")
     "n r f" '(org-roam-node-find :which-key "Org Roam Find")
