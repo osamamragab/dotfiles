@@ -64,12 +64,12 @@
               menu -p "Password Fields: $sel"
             )" || exit $?
             case "$field" in
-            password) pass="$(echo "$content" | sed 1q)" ;;
-            otp) pass="$(menu otp code "$sel")" ;;
-            *) pass="$(echo "$content" | sed -n "s/^$field\s\+\?:\s\+\?\(.*\)/\1/p")" ;;
+            password) value="$(echo "$content" | sed 1q)" ;;
+            otp) value="$(pass otp "$sel")" || exit $? ;;
+            *) value="$(echo "$content" | sed -n "s/^$field\s\+\?:\s\+\?\(.*\)/\1/p")" ;;
             esac
 
-            printf "%s" "$pass" | wl-copy --sensitive --type text/plain --foreground --trim-newline
+            printf "%s" "$value" | wl-copy --sensitive --type text/plain --foreground --trim-newline
             notify-send -a "$app" "$sel" "$field copied to clipboard"
           '';
         });
