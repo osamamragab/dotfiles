@@ -16,9 +16,6 @@
           address = "iosamaify@gmail.com";
           flavor = "gmail.com";
         };
-        disroot = {
-          address = "osamaragab@disroot.org";
-        };
         uni = {
           address = "osamamuhammad@std.mans.edu.eg";
           flavor = "gmail.com";
