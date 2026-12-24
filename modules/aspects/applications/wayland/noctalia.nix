@@ -183,7 +183,7 @@
                   prefix = "pass";
                   global = false;
                   freeform = false;
-                  command = " pass menu -l";
+                  command = "pass menu -l";
                   exec = "pass menu {selection}";
                 };
                 power-profiles = let

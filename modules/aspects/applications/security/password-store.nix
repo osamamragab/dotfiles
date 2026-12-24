@@ -35,23 +35,41 @@
           ];
           runtimeEnv = {inherit (cfg.settings) PASSWORD_STORE_DIR;};
           text = ''
-            pass_list() {
-              find "$PASSWORD_STORE_DIR" \
-                -type f \
-                -name "*.gpg" \
-                -printf "%P\n" |
-                sed 's/\.gpg$//'
+            state_file="''${XDG_STATE_HOME:-$HOME/.local/state}/pass-menu/usage"
+
+            recent_list() {
+              all="$(mktemp)"
+              used="$(mktemp)"
+              find "$PASSWORD_STORE_DIR" -type f -name "*.gpg" -printf "%P\n" |
+                sed 's/\.gpg$//' |
+                LC_ALL=C sort >"$all"
+              [ -f "$state_file" ] && grep -Fx -f "$all" "$state_file" >"$used" || true
+              cat "$used"
+              LC_ALL=C sort -o "$used" "$used"
+              LC_ALL=C comm -23 "$all" "$used"
+              rm -f "$all" "$used"
+            }
+
+            recent_refresh() {
+              mkdir -p "''${state_file%/*}"
+              rest="$(mktemp)"
+              [ -f "$state_file" ] && grep -Fx -v -- "$1" "$state_file" >"$rest" || true
+              out="$(mktemp)"
+              printf '%s\n' "$1" >"$out"
+              cat "$rest" >>"$out"
+              mv "$out" "$state_file"
+              rm -f "$rest"
             }
 
             case "''${1:-}" in
             -l | -list | --list)
-              pass_list
+              recent_list
               exit 0
               ;;
             esac
 
             app="$(basename "$0")"
-            sel="''${1:-$(pass_list | menu -p "Passwords")}" || exit 1
+            sel="''${1:-$(recent_list | menu -p "Passwords")}" || exit 1
             content="$(pass "$sel")" || {
               ec=$?
               echo "$app: pass command failed" >&2
@@ -63,6 +81,9 @@
               sed "1s/.*/password/;s/otpauth:\/\/.*/otp/;s/^\([^:]*\)\s*:\s*.*/\1/" |
               menu -p "Password Fields: $sel"
             )" || exit $?
+
+            recent_refresh "$sel"
+
             case "$field" in
             password) value="$(echo "$content" | sed 1q)" ;;
             otp) value="$(pass otp "$sel")" || exit $? ;;
