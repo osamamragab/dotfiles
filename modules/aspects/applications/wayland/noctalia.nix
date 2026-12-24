@@ -280,6 +280,7 @@
             };
             battery = {
               device = "auto";
+              show_label = false;
               warning_color = "error";
             };
             media = {
