@@ -25,7 +25,6 @@
       roles.server
 
       hardware.zram
-      hardware.audio
       hardware.cpu.intel
       hardware.gpu.intel
 

@@ -24,12 +24,8 @@
 
   den.aspects.boraiy = {
     includes = with den.aspects; [
-      roles.desktop
+      roles.laptop
 
-      network.wireless
-
-      hardware.bluetooth
-      hardware.power
       hardware.zram
       hardware.cpu.intel
       hardware.gpu.intel

@@ -80,14 +80,9 @@
 
   den.aspects.xlab = {
     includes = with den.aspects; [
-      roles.dev
-      roles.desktop
       roles.workstation
+      roles.laptop
 
-      network.wireless
-
-      hardware.bluetooth
-      hardware.power
       hardware.zswap
       hardware.cpu.intel
       hardware.gpu.intel
