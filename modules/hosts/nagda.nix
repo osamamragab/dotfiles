@@ -10,6 +10,13 @@
       roles.live
     ];
 
+    excludes = with den.aspects; [
+      core.sops
+      core.users.password
+      network.tailscale
+      services.miniflux.fever-authinfo
+    ];
+
     nixos = {
       lib,
       modulesPath,
@@ -24,8 +31,14 @@
         squashfsCompression = "zstd -Xcompression-level 3";
       };
 
-      users.users.x.initialPassword = "x";
+      users = {
+        mutableUsers = lib.mkForce true;
+        users.x.initialPassword = "x";
+      };
+
       services.getty.autologinUser = lib.mkForce "x";
+
+      networking.firewall.enable = lib.mkForce false;
       security.sudo.wheelNeedsPassword = lib.mkForce false;
     };
   };

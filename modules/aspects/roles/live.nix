@@ -14,15 +14,6 @@
       applications.dev.shell.direnv
       applications.dev.editors.emacs
       applications.dev.editors.vis
-      applications.dev.networking.utils
-      applications.dev.networking.wireshark
-    ];
-
-    excludes = with den.aspects; [
-      core.sops
-      core.users.password
-      network.tailscale
-      services.miniflux.fever-authinfo
     ];
 
     nixos = {
@@ -30,9 +21,11 @@
       lib,
       ...
     }: {
-      users.mutableUsers = lib.mkForce true;
-      hardware.enableAllHardware = lib.mkForce true;
-      networking.firewall.enable = lib.mkForce false;
+      hardware = {
+        enableAllHardware = lib.mkForce true;
+        enableAllFirmware = lib.mkForce true;
+        enableRedistributableFirmware = lib.mkForce true;
+      };
 
       environment.systemPackages = [
         pkgs.nixos-install-tools
