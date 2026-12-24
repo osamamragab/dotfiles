@@ -175,6 +175,7 @@
           scratchpad_cross_monitor = 1;
           single_scratchpad = 1;
           xwayland_persistence = 1;
+          allow_lock_transparent = 1;
           allow_shortcuts_inhibit = 1;
 
           # keyboard
