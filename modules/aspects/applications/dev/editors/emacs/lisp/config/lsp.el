@@ -45,6 +45,7 @@
   :custom
   (lsp-enable-on-type-formatting nil)
   (lsp-diagnostics-provider :flymake)
+  (lsp-enable-file-watchers nil)
   (lsp-keep-workspace-alive nil)
   (lsp-log-io nil)
   (lsp-enable-xref t)
