@@ -56,10 +56,10 @@
         imageScalingMode = "stretch";
         fonts = {
           sizes = {
+            terminal = 13;
             popups = 11;
             desktop = 11;
-            terminal = 13;
-            applications = 12;
+            applications = 11;
           };
           monospace = {
             package = pkgs.iosevka-bin;
