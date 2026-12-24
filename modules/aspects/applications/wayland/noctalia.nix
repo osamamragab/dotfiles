@@ -127,8 +127,9 @@
             launcher_position = "end";
           };
           shell = {
+            readline_shortcuts = true;
             setup_wizard_enabled = false;
-            clipboard_auto_paste = "ctrl_shift_v";
+            clipboard_auto_paste = "off";
             date_format = "%A, %F";
             polkit_agent = true;
             shadow.alpha = 0.15;
@@ -170,7 +171,7 @@
               filename_pattern = "screenshot_%Y%m%d-%H%M%S";
             };
             launcher = {
-              auto_paste = "ctrl_shift_v";
+              auto_paste = "off";
               sort_by_usage = true;
               provider_prefix = "/";
               fetch_exchange_rates = false;
@@ -210,7 +211,6 @@
                     prefix = "disp";
                     global = false;
                     freeform = false;
-
                     command = "printf '${profiles}'";
                     exec = "${kanshiBin} switch '{selection}'";
                   };
