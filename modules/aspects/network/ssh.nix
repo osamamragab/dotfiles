@@ -4,16 +4,14 @@
   ...
 }: {
   den.aspects.network.ssh = {
-    user = {host, ...}: {
-      openssh.authorizedKeys.keys =
-        den.hosts
-        |> lib.attrValues
-        |> lib.concatMap lib.attrValues
-        |> lib.filter (h: h.hostName != host.hostName)
-        |> lib.concatMap (h: lib.attrValues (h.users or {}))
-        |> lib.map (u: u.identity.sshKey or null)
-        |> lib.filter (k: k != null);
-    };
+    provides.to-users.user.openssh.authorizedKeys.keys =
+      den.hosts
+      |> lib.attrValues
+      |> lib.concatMap lib.attrValues
+      |> lib.concatMap (h: lib.attrValues (h.users or {}))
+      |> lib.map (u: u.identity.sshKey or null)
+      |> lib.filter (k: k != null)
+      |> lib.unique;
 
     nixos = {
       lib,
